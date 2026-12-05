@@ -49,3 +49,8 @@ TypeScript, Node.js runtime tương thích với AWS, AWS SDK v3, Powertools, Je
 ## Trạng thái
 
 Đang chuẩn bị tài liệu, chưa có ứng dụng, chưa triển khai AWS và chưa có kết quả kiểm thử. Cấu trúc và tham số kỹ thuật là đề xuất đến khi xác nhận ở tuần 1. Repo public: dùng dữ liệu giả lập, giữ bằng chứng gốc chứa Account ID, region và thời gian để nộp riêng. Không đưa credentials lên GitHub.
+
+## Theo dõi tiến độ và giờ công
+
+- [32 GitHub Issues](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues) là backlog theo task ID.
+- [Worklog guide](docs/worklogs/README.md), [pending entries](docs/worklogs/PENDING.md), [summary](docs/worklogs/SUMMARY.md). Ghi phút thực tế mỗi phiên, không cộng thời gian AI tự chạy. Chạy `python scripts/summarize_worklogs.py --write` để tổng hợp.
