@@ -30,3 +30,10 @@
 - Phân biệt test local, AWS thật và mô phỏng; không đánh dấu PASS nếu thiếu minh chứng. Không bịa giờ công, logs, chi phí, số liệu hay trạng thái deploy.
 - Worklog ghi phần AI hỗ trợ, phần sinh viên tự kiểm tra/sửa và tài liệu tham khảo. Sinh viên phải giải thích được mọi cấu hình và đoạn code khi vấn đáp.
 - Bàn giao: task ID, files thay đổi, lý do, tests/evidence, blocker, chi phí/tài nguyên nếu có, nội dung AI-assisted; không tự chuyển task kế tiếp ngoài phạm vi.
+
+## Bắt buộc ghi worklog khi sinh viên báo làm nhiệm vụ
+
+- Đọc docs/worklogs/README.md, PENDING.md và weekly log trước khi ghi; map đúng task ID/issue, người thực hiện, ngày thực tế, phút đã xác nhận, evidence, AI-assisted và trạng thái.
+- Mỗi khi sinh viên báo đã làm/bắt đầu/kết thúc task, ghi tiến độ thực tế ngay (confirmed session hoặc pending), không đợi hết tuần; không coi yêu cầu agent làm thay là giờ sinh viên. Khi thiếu giờ hoặc lịch chính thức, lưu pending và hỏi ngắn phần thiếu; không bịa giờ hoặc lấy thời gian AI/commit làm giờ công.
+- Dùng session ID duy nhất, tránh trùng; chuyển pending sang tuần thực tế một lần khi có xác nhận. Cập nhật SUMMARY bằng python scripts/summarize_worklogs.py --write, kiểm tra --check và ghi issue comment liên quan. Không tự đóng issue nếu acceptance criteria chưa đạt; không tự merge PR ngoài quyền đã giao.
+- Worklog repo là nguồn bền vững giữa các phiên chat; không dựa vào trí nhớ hoặc tự theo dõi hoạt động ngoài chat. Báo rõ nếu chưa thể ghi GitHub.

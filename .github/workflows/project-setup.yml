@@ -1,0 +1,28 @@
+name: Initialize project milestones and verify worklogs
+on:
+  push:
+    branches: ['docs/worklog-tracking']
+    paths:
+      - '.github/workflows/project-setup.yml'
+      - 'scripts/setup_milestones.py'
+      - 'scripts/summarize_worklogs.py'
+      - 'tests/test_summarize_worklogs.py'
+      - 'docs/worklogs/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  setup:
+    if: github.repository == 'y0unglewis/aws-lambda-powertools-order-processing'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test worklog summary
+        run: |
+          python3 -m unittest discover -s tests -p 'test_summarize_worklogs.py'
+          python3 scripts/summarize_worklogs.py --check
+      - name: Initialize milestones (repository metadata only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/setup_milestones.py
