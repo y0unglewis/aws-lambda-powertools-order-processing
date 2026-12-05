@@ -13,7 +13,7 @@
 ```bash
 git switch develop
 git pull --ff-only origin develop
-git switch -c feature/w2-03-order-api
+git switch -c feature/w2-04-order-api
 # sửa code, chạy kiểm thử, xem git diff
 git add <changed-files>
 git commit -m "feat: implement order submission API"
