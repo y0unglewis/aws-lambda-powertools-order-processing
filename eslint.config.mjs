@@ -11,6 +11,7 @@ export default [
   },
   {
     files: ["tests/unit/**/*.cjs"],
+    rules: { "@typescript-eslint/no-require-imports": "off" },
     languageOptions: {
       globals: { require: "readonly", describe: "readonly", test: "readonly", expect: "readonly" },
     },

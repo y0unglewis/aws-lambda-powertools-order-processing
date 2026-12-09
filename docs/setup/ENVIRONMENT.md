@@ -4,10 +4,10 @@
 
 | Tool | Requirement | Purpose |
 |---|---|---|
-| Node.js | 22 LTS, latest security patch in 22.x | Local runtime; planned Lambda runtime nodejs22.x |
+| Node.js | 22 LTS (>=22.13), latest security patch in 22.x | Local runtime; planned Lambda runtime nodejs22.x |
 | npm | 10+ compatible with Node 22 | Install locked dependencies |
 | TypeScript | 5.9.3 | Strict typechecking and compile to JavaScript |
-| ESLint | 9.x | Code checks |
+| ESLint | 10.x | Code checks |
 | Jest | 30.x | Local unit tests |
 | Git | Current supported version | Branches and PRs |
 | AWS CLI | v2 | Later Learner Lab preflight/deployment |
