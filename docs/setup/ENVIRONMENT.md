@@ -69,3 +69,11 @@ Installing the CLI and checking aws --version is enough for this task. W1-08 wil
 ## AI-assisted record
 
 2026-12-09: ChatGPT prepared the development configuration, local region smoke tests, CI and Windows instructions at the student's request. The student has not confirmed installing/running the tools or reviewing the code. No student minutes recorded; no AWS resources deployed. W1-06 and W2-01 are not closed.
+
+## Verified CI evidence (2026-12-09)
+
+- Initial run [48212115632](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/actions/runs/48212115632) failed because the TypeScript lint rule disallowed CommonJS test imports. Fixed only in the test scope; migrated ESLint 9 (EOL) to 10.
+- Bootstrap run [48212271744](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/actions/runs/48212271744): Node 22.23.5, npm 10.9.9; lockfile v3 generated and committed; install, typecheck, lint, build, 4 Jest unit tests, 4 Python worklog tests and summary check passed. Lock resolved TypeScript 5.9.3, ESLint 10.16.0, Jest 30.5.2, typescript-eslint 8.75.0.
+- npm reported deprecated transitive glob dependencies; these are development dependencies. Deprecation warnings are not a completed security assessment. Check audit output separately before adding deployment dependencies. No claim of zero vulnerabilities.
+- The one-time lockfile bootstrap workflow was removed after generating the lock. Persistent CI has contents: read only; no AWS access.
+- Student Windows machine, AWS CLI and Learner Lab remain unverified. This CI evidence does not satisfy the student local acceptance or AWS deployment requirements. No student minutes inferred.
