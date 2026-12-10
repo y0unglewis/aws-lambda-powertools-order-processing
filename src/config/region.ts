@@ -1,4 +1,4 @@
-// The lecturer permits only these regions. This helper makes no AWS calls.
+// Chỉ sử dụng các khu vực AWS được giảng viên cho phép; hàm này không gọi AWS.
 export type LabRegion = "us-east-1" | "us-west-2";
 
 export function validateLabRegion(region: string | undefined): LabRegion {
