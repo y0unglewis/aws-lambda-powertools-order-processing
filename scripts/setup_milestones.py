@@ -8,8 +8,13 @@ import re
 import subprocess
 
 REPO = "y0unglewis/aws-lambda-powertools-order-processing"
-TITLES = ["Week 1 - Foundation", "Week 2 - Baseline",
-          "Week 3 - Reliability", "Week 4 - Evaluation and Submission"]
+TITLES = ["Tuần 1 - Nền tảng", "Tuần 2 - Phiên bản cơ sở",
+          "Tuần 3 - Độ tin cậy", "Tuần 4 - Đánh giá và nộp bài"]
+OLD_TITLES = ["Week 1 - Foundation", "Week 2 - Baseline",
+              "Week 3 - Reliability", "Week 4 - Evaluation and Submission"]
+# Mốc cuối ngày UTC+7 chỉ dùng để theo dõi GitHub, không phải giờ đóng form.
+DUE_DATES = ["2026-12-11T16:59:59Z", "2026-12-18T16:59:59Z",
+             "2026-12-25T16:59:59Z", "2027-01-01T16:59:59Z"]
 
 
 def api(path, *args):
@@ -28,12 +33,24 @@ def main():
     prefix = f"repos/{REPO}"
     milestones = {m["title"]: m for m in pages(f"{prefix}/milestones?state=all&per_page=100")}
     numbers = {}
-    for week, title in enumerate(TITLES, 1):
-        if title not in milestones:
-            milestones[title] = api(f"{prefix}/milestones", "--method", "POST",
-                                    "-f", f"title={title}",
-                                    "-f", "description=Phase 1; due date pending lecturer confirmation")
-        numbers[week] = milestones[title]["number"]
+    for week, (title, old_title, due_date) in enumerate(zip(TITLES, OLD_TITLES, DUE_DATES), 1):
+        if title in milestones and old_title in milestones:
+            raise SystemExit("Trùng mốc tiến độ; cần kiểm tra thủ công")
+        milestone = milestones.get(title) or milestones.get(old_title)
+        if not milestone:
+            raise SystemExit("Thiếu mốc tiến độ; không tự tạo thêm")
+        number = milestone["number"]
+        if number != week:
+            raise SystemExit("Mã mốc tiến độ không khớp; cần kiểm tra thủ công")
+        description = "Hạn báo cáo tuần theo lịch giảng viên; giờ đóng form chưa xác nhận."
+        if milestone["title"] != title or milestone.get("due_on") != due_date or milestone.get("description") != description:
+            api(f"{prefix}/milestones/{number}", "--method", "PATCH",
+                "-f", f"title={title}", "-f", f"due_on={due_date}",
+                "-f", f"description={description}")
+        updated = api(f"{prefix}/milestones/{number}")
+        if updated["title"] != title or updated.get("due_on") != due_date:
+            raise SystemExit("Không xác minh được mốc tiến độ")
+        numbers[week] = number
     issues = pages(f"{prefix}/issues?state=all&per_page=100")
     count = 0
     for issue in issues:
@@ -47,7 +64,7 @@ def main():
         if current != desired:
             api(f"{prefix}/issues/{issue['number']}", "--method", "PATCH", "-F", f"milestone={desired}")
         count += 1
-    print(f"Verified/assigned {count} task issues to four milestones")
+    print(f"Đã xác minh {count} nhiệm vụ thuộc bốn mốc tiến độ")
     if count != 32:
         raise SystemExit("Expected 32 task issues; review repository")
 

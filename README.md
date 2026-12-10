@@ -41,6 +41,7 @@ TypeScript, Node.js runtime tương thích với AWS, AWS SDK v3, Powertools, Je
 | [SECURITY.md](SECURITY.md) | Bảo mật repo public |
 | [PROJECT_REQUIREMENTS.md](docs/PROJECT_REQUIREMENTS.md) | Yêu cầu GVHD và nghiệm thu |
 | [AWS_LAB_RULES.md](docs/AWS_LAB_RULES.md) | Giới hạn AWS và cleanup |
+| [REPORT_SCHEDULE.md](docs/REPORT_SCHEDULE.md) | Lịch thực hiện và hạn báo cáo |
 | [ROADMAP.md](docs/ROADMAP.md) | Kế hoạch 4 tuần |
 | [TASK_BREAKDOWN.md](docs/TASK_BREAKDOWN.md) | Danh sách nhiệm vụ, điều kiện phụ thuộc và tiêu chí nghiệm thu |
 | [WORKLOG_TEMPLATE.md](docs/WORKLOG_TEMPLATE.md) | Nhật ký cá nhân |
