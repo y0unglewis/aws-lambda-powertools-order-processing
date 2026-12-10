@@ -1,29 +1,27 @@
 ---
-name: Project task
-about: Track one Phase 1 task with acceptance criteria and worklog evidence
+name: Nhiệm vụ đồ án
+about: Theo dõi nhiệm vụ, tiêu chí nghiệm thu và minh chứng nhật ký
 title: "[W?-??] "
 labels: ""
 assignees: ""
 ---
 
-## Task
+## Nhiệm vụ
 
-- Task ID:
-- Week:
-- Priority: P0/P1/P2
-- Owner:
-- Estimated solo hours:
-- Dependencies:
-- Status: TODO
+- Mã nhiệm vụ:
+- Tuần:
+- Ưu tiên: P0/P1/P2
+- Giờ dự kiến:
+- Phụ thuộc:
+- Trạng thái: TODO
 
-## Acceptance criteria
+## Tiêu chí nghiệm thu
 
 - [ ] 
-- [ ] Evidence and worklog recorded; AI-assisted disclosure if applicable.
+- [ ] Có minh chứng, nhật ký và khai báo AI theo quy định duyệt nếu có sử dụng.
 
-## Session log
+## Nhật ký thực hiện
 
-Comment after each session: session ID / date / contributor / confirmed minutes or PENDING / work / evidence. Weekly worklog is the source of truth. Do not add estimated time as actual time.
+Ghi mã phiên, ngày, số phút đã xác nhận hoặc PENDING, công việc và minh chứng. Nhật ký tuần là nguồn chính thức về số giờ. Không lấy giờ dự kiến làm giờ thực tế.
 
-## Blockers
-
+## Vướng mắc

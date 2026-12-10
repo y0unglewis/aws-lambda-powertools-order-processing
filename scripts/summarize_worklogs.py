@@ -1,4 +1,4 @@
-"""Summarize confirmed student worklog sessions; no network or AWS access."""
+"""Tổng hợp các phiên làm việc đã xác nhận; không truy cập mạng hoặc AWS."""
 import argparse
 import re
 from collections import defaultdict
@@ -7,12 +7,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FILE = re.compile(r"week-0([1-4])-([A-Za-z0-9-]+)\.md$")
-HEADER = ["Session ID", "Ngày", "Task ID", "Phút thực tế", "Công việc", "Evidence"]
+HEADER = ["Mã phiên", "Ngày", "Mã nhiệm vụ", "Phút thực tế", "Công việc", "Minh chứng"]
 
 
 def read_sessions(path, valid_tasks, seen):
     text = path.read_text(encoding="utf-8")
-    section = re.search(r"^## Sessions\s*\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+    section = re.search(r"^## Phiên làm việc\s*\n(.*?)(?=^## |\Z)", text, re.M | re.S)
     if not section:
         raise ValueError(f"{path.name}: missing Sessions section")
     rows = [line.strip().strip("|").split("|") for line in section.group(1).splitlines()
@@ -54,14 +54,14 @@ def render(root):
         for task, minutes in read_sessions(path, tasks, seen):
             totals[week - 1] += minutes
             per_task[task, login] += minutes
-    lines = ["# Worklog Summary", "",
-             "Tự động tổng hợp từ các file weekly worklog. Chỉ tính phút thực tế đã xác nhận; 0 phút ghi nhận không có nghĩa là không làm việc. Mốc >=480 phút từng tuần.", "",
+    lines = ["# Tổng hợp giờ công", "",
+             "Tự động tổng hợp từ các tệp nhật ký tuần. Chỉ tính phút thực tế đã xác nhận; 0 phút ghi nhận không có nghĩa là không làm việc. Mốc >=480 phút từng tuần.", "",
              "| Sinh viên | Tuần 1 | Tuần 2 | Tuần 3 | Tuần 4 | Tổng | Tuần đủ 8h |",
              "|---|---:|---:|---:|---:|---:|---:|"]
     for login, totals in sorted(weekly.items()):
         values = " | ".join(map(str, totals))
         lines.append(f"| {login} | {values} | {sum(totals)} | {sum(v >= 480 for v in totals)}/4 |")
-    lines += ["", "## Theo task (phút)", "", "| Task ID | Sinh viên | Phút |", "|---|---|---:|"]
+    lines += ["", "## Theo nhiệm vụ (phút)", "", "| Mã nhiệm vụ | Sinh viên | Phút |", "|---|---|---:|"]
     for (task, login), minutes in sorted(per_task.items()):
         lines.append(f"| {task} | {login} | {minutes} |")
     lines += ["", f"Tổng phiên đã xác nhận: {len(seen)}.", "",
