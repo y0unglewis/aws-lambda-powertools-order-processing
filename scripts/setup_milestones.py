@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tạo bốn mốc tiến độ và liên kết các Issue hiện có, không tạo trùng.
+"""Cập nhật bốn mốc tiến độ hiện có và kiểm tra liên kết Issue, không tạo trùng.
 Cần gh CLI đã đăng nhập với quyền ghi Issue. Không truy cập AWS.
 """
 import json
@@ -12,9 +12,9 @@ TITLES = ["Tuần 1 - Nền tảng", "Tuần 2 - Phiên bản cơ sở",
           "Tuần 3 - Độ tin cậy", "Tuần 4 - Đánh giá và nộp bài"]
 OLD_TITLES = ["Week 1 - Foundation", "Week 2 - Baseline",
               "Week 3 - Reliability", "Week 4 - Evaluation and Submission"]
-# Mốc cuối ngày UTC+7 chỉ dùng để theo dõi GitHub, không phải giờ đóng form.
-DUE_DATES = ["2026-12-11T16:59:59Z", "2026-12-18T16:59:59Z",
-             "2026-12-25T16:59:59Z", "2027-01-01T16:59:59Z"]
+# GitHub chuẩn hóa hạn mốc tiến độ về ngày UTC; không phải giờ đóng form.
+DUE_DATES = ["2026-12-11T00:00:00Z", "2026-12-18T00:00:00Z",
+             "2026-12-25T00:00:00Z", "2027-01-01T00:00:00Z"]
 
 
 def api(path, *args):
@@ -43,12 +43,12 @@ def main():
         if number != week:
             raise SystemExit("Mã mốc tiến độ không khớp; cần kiểm tra thủ công")
         description = "Hạn báo cáo tuần theo lịch giảng viên; giờ đóng form chưa xác nhận."
-        if milestone["title"] != title or milestone.get("due_on") != due_date or milestone.get("description") != description:
+        if milestone["title"] != title or (milestone.get("due_on") or "")[:10] != due_date[:10] or milestone.get("description") != description:
             api(f"{prefix}/milestones/{number}", "--method", "PATCH",
                 "-f", f"title={title}", "-f", f"due_on={due_date}",
                 "-f", f"description={description}")
         updated = api(f"{prefix}/milestones/{number}")
-        if updated["title"] != title or updated.get("due_on") != due_date:
+        if updated["title"] != title or (updated.get("due_on") or "")[:10] != due_date[:10]:
             raise SystemExit("Không xác minh được mốc tiến độ")
         numbers[week] = number
     issues = pages(f"{prefix}/issues?state=all&per_page=100")
