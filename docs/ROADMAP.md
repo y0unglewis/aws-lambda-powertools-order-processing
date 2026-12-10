@@ -1,13 +1,13 @@
 # Kế hoạch — Giai đoạn 1
 
-4 tuần tính từ ngày bắt đầu do GVHD xác nhận. Tối thiểu 8 giờ/tuần theo yêu cầu giảng viên. Thời gian dự kiến 40 giờ (10/10/12/8); không phải số giờ đã thực hiện.
+Bắt đầu 04/12/2026. Xem [lịch báo cáo](REPORT_SCHEDULE.md) và các mốc phản biện, hội đồng. Tối thiểu 8 giờ/tuần theo yêu cầu giảng viên. Thời gian dự kiến 40 giờ (10/10/12/8); không phải số giờ đã thực hiện.
 
-| Tuần | Mục tiêu | Điều kiện nghiệm thu / đầu ra |
-|---|---|---|
-| 1 | Nền tảng | Repo rules, kiến thức, architecture/data contracts, quyền/budget lab, tags, worklog |
-| 2 | Phiên bản cơ sở | API -> SQS -> Lambda -> DynamoDB chạy trên AWS; fixtures, baseline tag v0.1.0-baseline, evidence |
-| 3 | Xử lý lỗi và độ tin cậy | Powertools Idempotency, retry/backoff, DLQ, batch, logger/metrics, security, tests; v0.2.0-reliable |
-| 4 | Đánh giá và nộp bài | Before/After, số liệu, cost, cleanup, report/diagram, worklogs, video <=10 phút, v1.0.0 |
+| Tuần | Hạn báo cáo | Mục tiêu | Điều kiện nghiệm thu / đầu ra |
+|---|---|---|---|
+| 1 | 11/12/2026 | Nền tảng | Repo rules, kiến thức, architecture/data contracts, quyền/budget lab, tags, worklog |
+| 2 | 18/12/2026 | Phiên bản cơ sở | API -> SQS -> Lambda -> DynamoDB chạy trên AWS; fixtures, baseline tag v0.1.0-baseline, evidence |
+| 3 | 25/12/2026 | Xử lý lỗi và độ tin cậy | Powertools Idempotency, retry/backoff, DLQ, batch, logger/metrics, security, tests; v0.2.0-reliable |
+| 4 | 01/01/2027 | Đánh giá và nộp bài | Before/After, số liệu, cost, cleanup, report/diagram, worklogs, video <=10 phút, v1.0.0 |
 
 ## Điều kiện nghiệm thu từng tuần
 

@@ -1,7 +1,8 @@
 # Nhật ký công việc — Tuần 1
 
 - Sinh viên: y0unglewis
-- Khoảng thời gian chính thức (UTC+7): [từ ngày – đến ngày; chờ xác nhận GVHD]
+- Khoảng ngày ghi nhật ký (UTC+7, quy ước nội bộ): 04/12/2026–11/12/2026
+- Hạn báo cáo: 11/12/2026
 - Mục tiêu tuần:
 
 ## Phiên làm việc
@@ -9,7 +10,7 @@
 | Mã phiên | Ngày | Mã nhiệm vụ | Phút thực tế | Công việc | Minh chứng |
 |---|---|---|---:|---|---|
 
-Chỉ ghi phút thực tế đã xác nhận (số nguyên dương), không tính AI tự chạy hoặc thời gian nghỉ. Mã phiên duy nhất, ví dụ `w01-login-001`. Ngày ISO YYYY-MM-DD; không dùng ký tự `|` trong ô. Nếu thiếu ngày/giờ, ghi tạm tại [PENDING.md](PENDING.md), không điền giả. Ghi theo **tuần thực tế thực hiện**, không mặc định theo mã nhiệm vụ. Tổng giờ tự động tính qua script; mục tiêu >=480 phút/tuần/sinh viên.
+Tính thời gian thực tế dành cho nghiên cứu, thảo luận với AI, soạn và điều chỉnh yêu cầu, đọc hiểu, rà soát, kiểm thử, sửa mã, nghiệm thu và hợp nhất PR. Chỉ loại trừ thời gian AI tự thực thi khi không trực tiếp tham gia và thời gian nghỉ. Không tính trùng, không lấy thời gian CI/commit làm giờ công; chỉ cộng số phút đã xác nhận. Chỉ ghi phút thực tế đã xác nhận (số nguyên dương). Mã phiên duy nhất, ví dụ `w01-login-001`. Ngày ISO YYYY-MM-DD; không dùng ký tự `|` trong ô. Nếu thiếu ngày/giờ, ghi tạm tại [PENDING.md](PENDING.md), không điền giả. Ghi theo **tuần thực tế thực hiện**, không mặc định theo mã nhiệm vụ. Tổng giờ tự động tính qua script; mục tiêu >=480 phút/tuần/sinh viên.
 
 ## Công việc được AI hỗ trợ
 

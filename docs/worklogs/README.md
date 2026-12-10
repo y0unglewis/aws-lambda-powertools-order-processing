@@ -4,6 +4,8 @@ Nguồn chính thức cho số giờ sinh viên: nhật ký tuần đã xác nh�
 
 ## Cách ghi mỗi phiên
 
+Tính thời gian thực tế dành cho nghiên cứu, thảo luận với AI, soạn và điều chỉnh yêu cầu, đọc hiểu, rà soát, kiểm thử, sửa mã, nghiệm thu và hợp nhất PR. Chỉ loại trừ thời gian AI tự thực thi khi không trực tiếp tham gia và thời gian nghỉ. Không tính trùng, không lấy thời gian CI/commit làm giờ công; chỉ cộng số phút đã xác nhận.
+
 1. Xác định task ID và GitHub Issue; ghi ngày thực tế, UTC+7, số phút thực sự làm (trừ nghỉ và thời gian AI chạy độc lập), nội dung, evidence (PR/commit/notes hoặc tham chiếu minh chứng lưu riêng).
 2. Nếu thiếu thời gian hoặc ngày/tuần chính thức, ghi ngay vào PENDING.md, không cộng giờ. Khi sinh viên xác nhận, chuyển đúng một lần vào file weekly và đánh dấu pending đã chuyển.
 3. Mỗi phiên có ID duy nhất. Nếu nhiều task, chia phút thực tế, không tính trùng. 
@@ -15,7 +17,7 @@ python scripts/summarize_worklogs.py --check
 python -m unittest discover -s tests -p "test_summarize_worklogs.py"
 ```
 
-Windows có thể dùng py thay python. Script dùng Python 3 standard library, không cần AWS, không cài package. Mỗi tuần cần >=480 phút/sinh viên; không bù tuần thiếu bằng tuần khác. Ngày bắt đầu chính thức chưa xác nhận: cập nhật khoảng ngày từng file trước khi phân tuần. Script kiểm tra format, task ID, mã phiên trùng, phút và ngày hợp lệ; không xác minh ngày thuộc tuần khi chưa có lịch xác nhận, sinh viên/agent phải kiểm tra. Số phút là số thực tế, không lấy estimate.
+Windows có thể dùng py thay python. Script dùng Python 3 standard library, không cần AWS, không cài package. Mỗi tuần cần >=480 phút/sinh viên; không bù tuần thiếu bằng tuần khác. Lịch báo cáo và khoảng ngày quy ước tại [REPORT_SCHEDULE.md](../REPORT_SCHEDULE.md). Script kiểm tra định dạng, mã nhiệm vụ, mã phiên trùng, số phút và ngày hợp lệ; chưa tự kiểm tra ngày thuộc khoảng tuần, cần đối chiếu khi ghi. Số phút là số thực tế, không lấy estimate.
 
 5. Cập nhật Issue bằng bình luận ngắn bằng tiếng Việt (mã phiên, phút đã xác nhận hoặc pending, evidence, tình trạng); chỉ đóng khi acceptance criteria thực sự đạt. Khi thay đổi worklog, dùng nhánh docs/task và PR theo CONTRIBUTING; không tự merge nếu chưa được phép.
 6. Cuối tuần review tổng, khai báo AI đã duyệt, minh chứng AWS, chi phí, dọn dẹp và vướng mắc. Giữ evidence gốc riêng; repo public không chứa secrets/PII.
@@ -33,5 +35,5 @@ Tạo Board ở [GitHub Projects](https://github.com/users/y0unglewis/projects),
 
 ## Các mốc tiến độ
 
-Bốn milestones tương ứng roadmap, chưa đặt due dates vì chưa có lịch GVHD. Nếu chưa được tạo, chạy workflow Initialize project milestones and verify worklogs hoặc dùng gh CLI đã đăng nhập với quyền issues write:
+Bốn mốc tiến độ tương ứng với hạn báo cáo tuần 11/12, 18/12, 25/12/2026 và 01/01/2027. Để đồng bộ bốn mốc hiện có, chạy workflow cập nhật mốc tiến độ và kiểm tra nhật ký hoặc dùng gh CLI đã đăng nhập với quyền issues write. Nếu thiếu mốc, kiểm tra thủ công trước khi chạy:
 `python scripts/setup_milestones.py`. Script chỉ thao tác metadata của repo này, không tạo AWS resources.
