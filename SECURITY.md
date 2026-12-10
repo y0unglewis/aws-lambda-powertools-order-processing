@@ -1,4 +1,4 @@
-# Security Rules
+# Quy định bảo mật
 
 Repository public. Kiểm tra diff, screenshots, templates và logs trước mỗi lần push.
 
@@ -9,7 +9,7 @@ Repository public. Kiểm tra diff, screenshots, templates và logs trước m�
 - Account ID/ARN đầy đủ, tên tài nguyên hoặc endpoint lab đang hoạt động nếu không cần công khai. Account ID không phải mật khẩu, nhưng hạn chế công bố.
 - Dùng fixture giả lập và placeholders. Giữ bản bằng chứng gốc ở nơi riêng, không sửa số liệu khi làm bản che thông tin.
 
-## AWS and application
+## Bảo mật AWS và ứng dụng
 
 - Chỉ LabRole/LabInstanceProfile được cấp; không tạo IAM user/role hoặc sửa policy trường quản lý. Không tìm cách né giới hạn.
 - API có kiểm soát truy cập phù hợp (ưu tiên AWS_IAM nếu quyền cho phép), throttling và thời gian demo giới hạn. Không công bố endpoint mở có thể bị lạm dụng. Nếu hạn chế quyền, ghi nhận và xin hướng xử lý.
@@ -17,7 +17,7 @@ Repository public. Kiểm tra diff, screenshots, templates và logs trước m�
 - Dùng encryption at rest được dịch vụ hỗ trợ, TLS khi gọi API; không đưa secret/PII vào logs. Không dùng X-Ray.
 - CI chỉ build/lint/test local, permissions tối thiểu; không lưu AWS credentials vào GitHub, không deploy tự động từ CI.
 
-## Evidence and incidents
+## Minh chứng và sự cố
 
 Bản Console/CLI gốc phải có Account ID, Region, thời gian theo GVHD; lưu riêng để nộp. Bản công khai che thông tin định danh không cần thiết, credentials và endpoint; không thay đổi kết quả. Video cũng phải kiểm tra trước khi chia sẻ.
 
