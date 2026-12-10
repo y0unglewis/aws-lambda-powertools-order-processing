@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Idempotently create four repository milestones and attach existing task issues.
-Requires an authenticated gh CLI with issues write permission. No AWS access.
+"""Tạo bốn mốc tiến độ và liên kết các Issue hiện có, không tạo trùng.
+Cần gh CLI đã đăng nhập với quyền ghi Issue. Không truy cập AWS.
 """
 import json
 import os
