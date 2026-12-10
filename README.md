@@ -48,9 +48,13 @@ TypeScript, Node.js runtime tương thích với AWS, AWS SDK v3, Powertools, Je
 
 ## Trạng thái
 
-Đang chuẩn bị tài liệu, chưa có ứng dụng, chưa triển khai AWS và chưa có kết quả kiểm thử. Cấu trúc và tham số kỹ thuật là đề xuất đến khi xác nhận ở tuần 1. Repo public: dùng dữ liệu giả lập, giữ bằng chứng gốc chứa Account ID, region và thời gian để nộp riêng. Không đưa credentials lên GitHub.
+Đang chuẩn bị nền tảng phát triển trên máy cá nhân và CI; chưa có ứng dụng xử lý đơn hàng và chưa triển khai AWS. Cấu trúc và tham số kỹ thuật là đề xuất đến khi xác nhận ở tuần 1. Repo public: dùng dữ liệu giả lập, giữ bằng chứng gốc chứa Account ID, region và thời gian để nộp riêng. Không đưa credentials lên GitHub.
 
 ## Theo dõi tiến độ và giờ công
 
 - [32 GitHub Issues](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues) là backlog theo task ID.
 - [Hướng dẫn ghi nhật ký](docs/worklogs/README.md), [Nhật ký chờ xác nhận](docs/worklogs/PENDING.md), [Tổng hợp giờ công](docs/worklogs/SUMMARY.md). Ghi phút thực tế mỗi phiên, không cộng thời gian AI tự chạy. Chạy `python scripts/summarize_worklogs.py --write` để tổng hợp.
+
+## Thiết lập môi trường phát triển
+
+Xem [hướng dẫn thiết lập trên Windows và máy cá nhân](docs/setup/ENVIRONMENT.md). Sử dụng Node.js 22, npm, TypeScript strict, ESLint và Jest. Cài đặt bằng `npm ci --ignore-scripts`, sau đó chạy `npm run check`. Không cần thông tin xác thực AWS hoặc triển khai cloud để thực hiện các kiểm tra này.
