@@ -10,6 +10,8 @@ Các mục sau là công việc sinh viên đã báo trong chat, nhưng chưa x�
 | pending-004 | W1-02 | y0unglewis | Chuẩn bị nội dung học Serverless, Lambda và API Gateway; chưa xác nhận đã học | [Issue #3](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/3) | Ngày và số phút học thực tế chưa xác nhận | PENDING |
 | pending-005 | W1-01 | y0unglewis | Đã hợp nhất các PR #35, #36, #37, #38; thời gian thực tế chưa xác nhận | [PR #35](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/pull/35), [PR #36](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/pull/36), [PR #37](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/pull/37), [PR #38](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/pull/38) | Chưa xác nhận | PENDING |
 
+| pending-006 | W1-01 | y0unglewis | PR #39 đã hợp nhất; Issue #2 đã đóng (trạng thái xác minh trên GitHub) | [PR #39](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/pull/39), [Issue #2](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/2) | 10/12/2026: ngày ghi nhận; số phút thực tế chưa xác nhận | PENDING |
+
 ## Công việc được AI hỗ trợ
 
 Tính thời gian thực tế dành cho nghiên cứu, thảo luận với AI, soạn và điều chỉnh yêu cầu, đọc hiểu, rà soát, kiểm thử, sửa mã, nghiệm thu và hợp nhất PR. Chỉ loại trừ thời gian AI tự thực thi khi không trực tiếp tham gia và thời gian nghỉ. Không tính trùng, không lấy thời gian CI/commit làm giờ công; chỉ cộng số phút đã xác nhận.
