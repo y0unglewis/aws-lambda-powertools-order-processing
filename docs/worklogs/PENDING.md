@@ -6,6 +6,8 @@ Các mục sau là công việc sinh viên đã báo trong chat, nhưng chưa x�
 |---|---|---|---|---|---|---|
 | pending-001 | W1-01 | y0unglewis | Đổi tên repo sang aws-lambda-powertools-order-processing | Repository hiện tại | Chưa xác nhận | PENDING |
 | pending-002 | W1-01 | y0unglewis | Review/merge PR #1 (chỉ xác nhận merge, chưa xác nhận thời gian review) | [PR #1](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/pull/1) | Chưa xác nhận | PENDING |
+| pending-003 | W1-01 | y0unglewis | Xác nhận đã merge PR #34 vào develop | [PR #34](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/pull/34) | Chưa xác nhận | PENDING |
+| pending-004 | W1-02 | y0unglewis | Bắt đầu học Serverless, Lambda và API Gateway; chưa nghiệm thu | [Issue #3](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/3) | 2026-12-05 / phút chưa xác nhận; tuần chính thức chưa xác nhận | PENDING |
 
 ## Công việc được AI hỗ trợ (không tính giờ sinh viên)
 
