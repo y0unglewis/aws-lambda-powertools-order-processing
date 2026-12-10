@@ -1,17 +1,17 @@
-# AWS Learner Lab Rules
+# Quy định AWS Learner Lab
 
 ## Giới hạn
 
 | Hạng mục | Quy định |
 |---|---|
-| Region | us-east-1 hoặc us-west-2; ưu tiên us-east-1 |
+| Khu vực | us-east-1 hoặc us-west-2; ưu tiên us-east-1 |
 | IAM | LabRole/LabInstanceProfile; không tạo IAM user/role |
 | EC2 | nano–large, tối đa 9 instances và 32 vCPU đồng thời/region |
 | EBS | Tối đa 100 GB gp2/gp3 |
-| Tags | Project và Owner trên tài nguyên hỗ trợ tags |
-| Cleanup | Dừng/xóa tài nguyên sau mỗi phiên |
+| Nhãn tài nguyên | Project và Owner trên tài nguyên hỗ trợ tags |
+| Dọn dẹp | Dừng/xóa tài nguyên sau mỗi phiên |
 | Chi phí | Ghi nhận chi phí thực tế cuối đợt |
-| Scope | Lambda, SQS, DynamoDB, API Gateway, CloudWatch; không X-Ray |
+| Phạm vi | Lambda, SQS, DynamoDB, API Gateway, CloudWatch; không X-Ray |
 
 EC2/EBS là giới hạn chung, không bắt buộc tạo. Ngân sách và quyền cụ thể chưa xác minh.
 

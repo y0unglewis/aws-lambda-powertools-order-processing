@@ -3,9 +3,9 @@ import unittest
 from pathlib import Path
 from scripts.summarize_worklogs import render
 
-HEADER = """## Sessions
+HEADER = """## Phiên làm việc
 
-| Session ID | Ngày | Task ID | Phút thực tế | Công việc | Evidence |
+| Mã phiên | Ngày | Mã nhiệm vụ | Phút thực tế | Công việc | Minh chứng |
 |---|---|---|---:|---|---|
 """
 

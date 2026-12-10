@@ -1,19 +1,22 @@
-# AGENTS.md — Rules for AI coding agents
+# AGENTS.md — Quy tắc dành cho AI hỗ trợ lập trình
 
 Áp dụng toàn repository. Trước mỗi task, đọc README, CONTRIBUTING, SECURITY, docs/PROJECT_REQUIREMENTS.md, docs/AWS_LAB_RULES.md và docs/TASK_BREAKDOWN.md. Yêu cầu GVHD được ưu tiên hơn lựa chọn nội bộ.
 
 ## Quyền hạn
 
-- Chỉ làm task đã giao. Kiểm tra branch, trạng thái file, dependency và PR đang mở; không ghi đè công việc của thành viên khác.
+- Chỉ làm task đã giao. Kiểm tra branch, trạng thái file, dependency và PR đang mở; không ghi đè các thay đổi chưa được kiểm tra.
 - Không tự mở rộng scope, đổi kiến trúc, runtime, dependencies chính, cấu hình quyền hoặc repo settings khi chưa được chấp thuận.
 - Không tự push main/develop, merge PR, force-push, xóa branch hoặc tạo issue ngoài yêu cầu. Dùng nhánh riêng khi được phép.
 - Không tự sử dụng credentials, deploy, redrive, chạy load test AWS, sửa/xóa tài nguyên hoặc phát sinh chi phí nếu chưa được chỉ định cụ thể. Kiểm tra account, region, phạm vi tài nguyên và chi phí trước mỗi thao tác thật.
 - Không tạo IAM user/role, không sửa LabRole/LabInstanceProfile, không tìm cách vượt quyền; báo lỗi quyền và blocker.
 - Không dùng X-Ray, không bổ sung dịch vụ ngoài danh sách đề tài khi chưa được GVHD đồng ý.
 
-## Coding standards
+## Quy tắc viết mã nguồn
 
-- TypeScript strict, tên hàm/biến rõ nghĩa, ưu tiên hàm nhỏ và code sinh viên có thể giải thích; tránh abstraction không cần thiết.
+- Tài liệu Markdown, nội dung Issue/PR, bình luận GitHub, chú thích trong mã nguồn và mô tả kiểm thử sử dụng tiếng Việt rõ ràng, phù hợp môi trường học tập. Giữ nguyên tên dịch vụ AWS, thuật ngữ kỹ thuật cần thiết, lệnh và định dạng dữ liệu.
+- Đặt tên hàm, biến, lớp, kiểu dữ liệu, hằng số, module và tên tệp mã nguồn bằng tiếng Anh có nghĩa; dùng camelCase cho hàm/biến, PascalCase cho lớp/kiểu, UPPER_SNAKE_CASE cho hằng số phù hợp. Không Việt hóa tên API hoặc định danh của thư viện.
+
+- TypeScript strict, tên hàm và biến bằng tiếng Anh, rõ nghĩa, ưu tiên hàm nhỏ và code sinh viên có thể giải thích; tránh abstraction không cần thiết.
 - Tách handlers, nghiệp vụ, repository và config; tái sử dụng SDK clients ngoài handler khi phù hợp. Dùng AWS SDK v3 và Powertools chính thức, pin dependency qua lockfile.
 - Không hardcode credentials, account ID, queue URL, table ARN hoặc region trong nghiệp vụ. Kiểm tra input/config; không ghi PII hoặc payload nhạy cảm vào logs.
 - API trả 202 sau khi SQS nhận thành công, không tuyên bố đơn đã hoàn tất; lỗi input trả 400. Xác định rõ semantics GET và lỗi đơn chưa tồn tại.
@@ -38,9 +41,9 @@
 - Dùng session ID duy nhất, tránh trùng; chuyển pending sang tuần thực tế một lần khi có xác nhận. Cập nhật SUMMARY bằng python scripts/summarize_worklogs.py --write, kiểm tra --check và ghi issue comment liên quan. Không tự đóng issue nếu acceptance criteria chưa đạt; không tự merge PR ngoài quyền đã giao.
 - Worklog repo là nguồn bền vững giữa các phiên chat; không dựa vào trí nhớ hoặc tự theo dõi hoạt động ngoài chat. Báo rõ nếu chưa thể ghi GitHub.
 
-## AI disclosure và báo cáo tuần (bắt buộc)
+## Khai báo AI và báo cáo tuần (bắt buộc)
 
-Áp dụng cho mọi agent và mọi task có sử dụng AI. Báo cáo tuần theo form GVHD: công việc đã làm kèm minh chứng GitHub, phân chia nhiệm vụ và giờ thực tế từng sinh viên, kết quả/blockers, kế hoạch tuần tiếp theo, khai báo AI. Nội dung báo cáo dùng Markdown; tệp đính kèm chỉ khi cần hoặc GVHD yêu cầu. Không giả định định dạng tệp bắt buộc khi GVHD chưa xác nhận.
+Áp dụng cho mọi agent và mọi task có sử dụng AI. Báo cáo tuần theo form GVHD: công việc đã làm kèm minh chứng GitHub, nhiệm vụ và số giờ thực tế, kết quả và vướng mắc, kế hoạch tuần tiếp theo, khai báo AI. Nội dung báo cáo dùng Markdown; tệp đính kèm chỉ khi cần hoặc GVHD yêu cầu. Không giả định định dạng tệp bắt buộc khi GVHD chưa xác nhận.
 
 ### Quy trình duyệt AI log trước khi lưu
 
