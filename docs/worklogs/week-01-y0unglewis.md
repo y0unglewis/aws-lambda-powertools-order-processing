@@ -1,6 +1,5 @@
 # Nhật ký công việc — Tuần 1
 
-- Sinh viên: y0unglewis
 - Khoảng ngày ghi nhật ký (UTC+7): 04/12/2026–11/12/2026.
 - Hạn báo cáo theo lịch: 11/12/2026.
 - Mục tiêu: nghiên cứu dịch vụ AWS, thiết kế kiến trúc và chuẩn bị môi trường.

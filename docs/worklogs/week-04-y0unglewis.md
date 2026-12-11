@@ -1,6 +1,5 @@
 # Nhật ký công việc — Tuần 4
 
-- Sinh viên: y0unglewis
 - Khoảng ngày ghi nhật ký (UTC+7, quy ước nội bộ): 26/12/2026–01/01/2027
 - Hạn báo cáo: 01/01/2027
 - Mục tiêu tuần:

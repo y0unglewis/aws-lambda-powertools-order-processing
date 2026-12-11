@@ -1,6 +1,5 @@
 # Nhật ký công việc — Tuần [số tuần]
 
-- Sinh viên: [GitHub login]
 - Khoảng ngày ghi nhật ký (UTC+7): xem docs/REPORT_SCHEDULE.md
 - Hạn báo cáo:
 - Mục tiêu tuần:

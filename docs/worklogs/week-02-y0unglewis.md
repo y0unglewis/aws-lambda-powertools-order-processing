@@ -1,6 +1,5 @@
 # Nhật ký công việc — Tuần 2
 
-- Sinh viên: y0unglewis
 - Khoảng ngày ghi nhật ký (UTC+7, quy ước nội bộ): 12/12/2026–18/12/2026
 - Hạn báo cáo: 18/12/2026
 - Mục tiêu tuần:
