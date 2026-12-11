@@ -1,4 +1,4 @@
-# Project Requirements
+# Yêu cầu đồ án
 
 Nguồn: mô tả chính thức do sinh viên cung cấp khi đăng ký môn Cloud Computing đợt 2, HK1 2026–2027. Bản này tổng hợp yêu cầu; phần nghiệm thu nội bộ không phải rubric bổ sung.
 
@@ -20,7 +20,7 @@ Tuần 1 nghiên cứu dịch vụ, thiết kế kiến trúc, nền tảng và 
 
 ## Hướng phát triển (ngoài Phase 1)
 
-Large-scale topic: Reliability standards for enterprise serverless systems. Phase 2: controlled chaos testing for Lambda. Phase 3: internal library and review checklist. Research: error classification and recovery strategies. Phases 2–3 do GVHD quyết định thời gian/quy mô; giữ giới hạn lab, tái sử dụng Phase 1 IaC/source; nghiên cứu cần câu hỏi, phương pháp, đo trên AWS và so sánh cách khác.
+Đề tài mở rộng: tiêu chuẩn độ tin cậy cho hệ thống serverless doanh nghiệp. Giai đoạn 2: kiểm thử hỗn loạn có kiểm soát đối với Lambda. Giai đoạn 3: thư viện nội bộ và danh sách kiểm tra khi rà soát. Hướng nghiên cứu: phân loại lỗi và chiến lược phục hồi. Phases 2–3 do GVHD quyết định thời gian/quy mô; giữ giới hạn lab, tái sử dụng Phase 1 IaC/source; nghiên cứu cần câu hỏi, phương pháp, đo trên AWS và so sánh cách khác.
 
 ## Nghiệm thu nội bộ đề xuất
 
@@ -31,4 +31,8 @@ Large-scale topic: Reliability standards for enterprise serverless systems. Phas
 - [ ] Có dữ liệu và phương pháp đo trước/sau, không tuyên bố exactly-once toàn hệ thống hoặc tiết kiệm chi phí nếu chưa đo.
 - [ ] Đủ worklogs, AI disclosure, source/templates, diagram, report, evidence, video, chi phí và cleanup.
 
-Xem [Task breakdown](TASK_BREAKDOWN.md), [AWS Lab Rules](AWS_LAB_RULES.md).
+Xem [Danh sách nhiệm vụ](TASK_BREAKDOWN.md), [Quy định AWS Learner Lab](AWS_LAB_RULES.md).
+
+## Quy cách báo cáo tuần (R4)
+
+Nộp toàn bộ nội dung trực tiếp dạng Markdown trên website, không đính kèm tệp. Lưu ảnh và log thực tế tại evidence/week-XX/ và dẫn link trong báo cáo.

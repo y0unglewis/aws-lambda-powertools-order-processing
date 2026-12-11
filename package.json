@@ -1,0 +1,26 @@
+{
+  "name": "aws-lambda-powertools-order-processing",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Development foundation for the AWS Lambda Powertools course project.",
+  "engines": {
+    "node": ">=22.13.0 <23",
+    "npm": ">=10"
+  },
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tests/unit --max-warnings=0",
+    "build": "npm run clean && tsc",
+    "test": "npm run build && jest --runInBand",
+    "check": "npm run typecheck && npm run lint && npm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "@types/node": "^22.0.0",
+    "eslint": "^10.16.0",
+    "jest": "^30.2.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "^8.48.0"
+  }
+}

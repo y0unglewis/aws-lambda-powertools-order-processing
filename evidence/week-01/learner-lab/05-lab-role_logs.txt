@@ -1,0 +1,87 @@
+~ $ aws iam get-role --role-name LabRole
+{
+    "Role": {
+        "Path": "/",
+        "RoleName": "LabRole",
+        "RoleId": "AROAXMOYO6SI3IBIQ4ZVX",
+        "Arn": "arn:aws:iam::507796976785:role/LabRole",
+        "CreateDate": "2026-12-11T01:29:10+00:00",
+        "AssumeRolePolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Principal": {
+                        "AWS": "arn:aws:iam::507796976785:role/LabRole",
+                        "Service": [
+                            "databrew.amazonaws.com",
+                            "dynamodb.amazonaws.com",
+                            "lambda.amazonaws.com",
+                            "codecommit.amazonaws.com",
+                            "rekognition.amazonaws.com",
+                            "elasticfilesystem.amazonaws.com",
+                            "elasticloadbalancing.amazonaws.com",
+                            "iotevents.amazonaws.com",
+                            "application-autoscaling.amazonaws.com",
+                            "firehose.amazonaws.com",
+                            "events.amazonaws.com",
+                            "apigateway.amazonaws.com",
+                            "states.amazonaws.com",
+                            "scheduler.amazonaws.com",
+                            "batch.amazonaws.com",
+                            "ec2.amazonaws.com",
+                            "ecs-tasks.amazonaws.com",
+                            "pipes.amazonaws.com",
+                            "forecast.amazonaws.com",
+                            "iot.amazonaws.com",
+                            "rds.amazonaws.com",
+                            "servicecatalog.amazonaws.com",
+                            "resource-groups.amazonaws.com",
+                            "autoscaling.amazonaws.com",
+                            "credentials.iot.amazonaws.com",
+                            "backup.amazonaws.com",
+                            "redshift.amazonaws.com",
+                            "codedeploy.amazonaws.com",
+                            "secretsmanager.amazonaws.com",
+                            "codewhisperer.amazonaws.com",
+                            "ecs.amazonaws.com",
+                            "athena.amazonaws.com",
+                            "cloudformation.amazonaws.com",
+                            "eks.amazonaws.com",
+                            "ec2.application-autoscaling.amazonaws.com",
+                            "sqs.amazonaws.com",
+                            "logs.amazonaws.com",
+                            "elasticbeanstalk.amazonaws.com",
+                            "s3.amazonaws.com",
+                            "deepracer.amazonaws.com",
+                            "eks-fargate-pods.amazonaws.com",
+                            "cloudtrail.amazonaws.com",
+                            "cognito-idp.amazonaws.com",
+                            "glue.amazonaws.com",
+                            "elasticmapreduce.amazonaws.com",
+                            "sns.amazonaws.com",
+                            "kinesis.amazonaws.com",
+                            "iotanalytics.amazonaws.com",
+                            "kinesisanalytics.amazonaws.com",
+                            "sagemaker.amazonaws.com",
+                            "kms.amazonaws.com",
+                            "ssm.amazonaws.com"
+                        ]
+                    },
+                    "Action": "sts:AssumeRole"
+                }
+            ]
+        },
+        "Description": "",
+        "MaxSessionDuration": 3600,
+        "MaxSigninSessionDuration": 3600,
+        "Tags": [
+            {
+                "Key": "cloudlab",
+                "Value": "c240753a6036346l19065317t1w507796976785"
+            }
+        ],
+        "RoleLastUsed": {}
+    }
+}
+~ $

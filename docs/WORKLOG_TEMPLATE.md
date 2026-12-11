@@ -1,41 +1,40 @@
-# Worklog — Tuần [số tuần]
+# Nhật ký công việc — Tuần [số tuần]
 
-- Sinh viên: [GitHub login hoặc mã phù hợp cho repo public; bản nộp riêng theo yêu cầu GVHD]
-- Vai trò: [A/B hoặc solo]
-- Khoảng thời gian: [từ ngày – đến ngày]
+- Khoảng ngày ghi nhật ký (UTC+7): xem docs/REPORT_SCHEDULE.md
+- Hạn báo cáo:
 - Mục tiêu tuần:
 
-| Ngày | Task ID | Công việc thực tế | Giờ thực tế | Kết quả / commit / PR / evidence |
-|---|---|---|---:|---|
-| | | | | |
+## Phiên làm việc
 
-**Tổng giờ thực tế:** [điền sau khi làm; ít nhất 8 giờ/tuần/sinh viên]
+| Mã phiên | Ngày | Mã nhiệm vụ | Phút thực tế | Công việc | Minh chứng |
+|---|---|---|---:|---|---|
 
-## AI-assisted work
+Tính thời gian thực tế dành cho nghiên cứu, thảo luận với AI, soạn và điều chỉnh yêu cầu, đọc hiểu, rà soát, kiểm thử, sửa mã, nghiệm thu và hợp nhất PR. Chỉ loại trừ thời gian AI tự thực thi khi không trực tiếp tham gia và thời gian nghỉ. Không tính trùng, không lấy thời gian CI/commit làm giờ công; chỉ cộng số phút đã xác nhận. Chỉ ghi phút thực tế đã xác nhận (số nguyên dương). Mã phiên duy nhất, ví dụ `w01-login-001`. Ngày ISO YYYY-MM-DD; không dùng ký tự `|` trong ô. Nếu thiếu ngày/giờ, ghi tạm tại [PENDING.md](worklogs/PENDING.md) (khi ở thư mục worklogs dùng PENDING.md), không điền giả. Ghi theo **tuần thực tế thực hiện**, không mặc định theo mã nhiệm vụ. Tổng giờ tự động tính qua script; mục tiêu >=480 phút/tuần/sinh viên.
 
-| Công cụ | Task ID / phần AI hỗ trợ | Phần sinh viên tự kiểm tra, sửa và hiểu |
+## Công việc được AI hỗ trợ
+
+| Công cụ | Mã nhiệm vụ / nội dung AI hỗ trợ | Phần tự kiểm tra, sửa và hoàn thiện (chỉ ghi sau khi duyệt) |
 |---|---|---|
-| | | |
 
-## AWS sessions
+## Phiên làm việc trên AWS
 
-| Run ID / region | Thao tác và Git SHA | Kết quả thật / evidence | Chi phí hiển thị / thời điểm | Cleanup / tài nguyên còn lại |
+| Mã lượt chạy / khu vực | Thao tác và Git SHA | Kết quả thực tế / minh chứng | Chi phí / thời điểm | Dọn dẹp |
 |---|---|---|---|---|
-| | | | | |
 
 ## Kiểm thử
 
-| Test ID | Local/AWS | Lệnh hoặc phương pháp | PASS/FAIL/BLOCKED/NOT RUN | Evidence |
+| Mã kiểm thử | Máy cá nhân/AWS | Lệnh hoặc phương pháp | PASS/FAIL/BLOCKED/NOT RUN | Minh chứng |
 |---|---|---|---|---|
-| | | | | |
 
-Bằng chứng gốc có Account ID, region, time lưu riêng để nộp. Không đưa credentials vào worklog.
+Bằng chứng gốc có Account ID, region, time lưu riêng. Không đưa credentials vào worklog.
 
-## Blockers và kế hoạch tiếp theo
+## Vướng mắc và kế hoạch tiếp theo
 
-- Vấn đề và nguyên nhân đã xác minh:
-- Cách xử lý đã thử, kết quả:
-- Task tiếp theo:
+- Vấn đề:
+- Cách xử lý:
+- Nhiệm vụ tiếp theo:
 - Kiến thức có thể giải thích khi vấn đáp:
 
-Tạo bản riêng từng người mỗi tuần: docs/worklogs/week-01-<github-login>.md. Không điền trước giờ, chi phí, test results hay kết quả AWS.
+Lưu nhật ký theo từng tuần tại docs/worklogs/week-01-<github-login>.md. Xem hướng dẫn docs/worklogs/README.md.
+
+Khoản tổng hợp nhiều lượt trong tuần không có phân rã chính xác theo ngày: ghi mốc kết thúc/ghi nhận và giải thích rõ, chỉ dùng số phút đã xác nhận.

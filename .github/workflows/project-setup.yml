@@ -1,0 +1,36 @@
+name: Cập nhật mốc tiến độ và kiểm tra nhật ký
+on:
+  push:
+    branches: ['chore/github-reporting-setup']
+    paths:
+      - '.github/workflows/project-setup.yml'
+      - 'scripts/setup_milestones.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Kiểm tra nhật ký
+        run: |
+          python3 -m unittest discover -s tests -p 'test_summarize_worklogs.py'
+          python3 scripts/summarize_worklogs.py --check
+  setup:
+    needs: verify
+    if: github.repository == 'y0unglewis/aws-lambda-powertools-order-processing' && (github.ref == 'refs/heads/chore/github-reporting-setup' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Cập nhật bốn mốc tiến độ
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/setup_milestones.py

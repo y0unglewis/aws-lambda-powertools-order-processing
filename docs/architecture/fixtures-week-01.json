@@ -1,0 +1,100 @@
+{
+  "note": "Dữ liệu giả lập thiết kế tuần 1; chưa chạy. faultScenario là metadata test harness, không phải trường API công khai.",
+  "cases": [
+    {
+      "id": "F01",
+      "requests": [
+        {
+          "orderId": "ORD-001",
+          "productId": "PROD-001",
+          "quantity": 2,
+          "unitPrice": 150000
+        }
+      ],
+      "expected": "Một bản ghi PROCESSED"
+    },
+    {
+      "id": "F02",
+      "requests": [
+        {
+          "orderId": "ORD-001",
+          "productId": "PROD-001",
+          "quantity": 2,
+          "unitPrice": 150000
+        },
+        {
+          "orderId": "ORD-001",
+          "productId": "PROD-001",
+          "quantity": 2,
+          "unitPrice": 150000
+        }
+      ],
+      "expected": "Một lần ghi nghiệp vụ hợp lệ"
+    },
+    {
+      "id": "F03",
+      "requests": [
+        {
+          "orderId": "ORD-001",
+          "productId": "PROD-001",
+          "quantity": 2,
+          "unitPrice": 150000
+        },
+        {
+          "orderId": "ORD-001",
+          "productId": "PROD-001",
+          "quantity": 5,
+          "unitPrice": 150000
+        }
+      ],
+      "expected": "Conflict ở consumer; không ghi đè"
+    },
+    {
+      "id": "F04",
+      "requests": [
+        {
+          "orderId": "ORD-001",
+          "productId": "PROD-001",
+          "quantity": 0,
+          "unitPrice": 150000
+        }
+      ],
+      "expected": "HTTP 400"
+    },
+    {
+      "id": "F05",
+      "faultScenario": "transient",
+      "expected": "Có thể thành công sau retry"
+    },
+    {
+      "id": "F06",
+      "faultScenario": "persistent",
+      "expected": "DLQ sau ngưỡng nhận"
+    },
+    {
+      "id": "F07",
+      "faultScenario": "partial-batch",
+      "expected": "Chỉ báo record lỗi"
+    },
+    {
+      "id": "F08",
+      "faultScenario": "crash-after-write",
+      "expected": "Không ghi lặp"
+    },
+    {
+      "id": "F09",
+      "faultScenario": "concurrent-duplicate",
+      "expected": "Một lần ghi hợp lệ"
+    },
+    {
+      "id": "F10",
+      "faultScenario": "all-batch-fail",
+      "expected": "Không báo thành công giả"
+    },
+    {
+      "id": "F11",
+      "faultScenario": "function-timeout",
+      "expected": "Có thể giao lại cả batch"
+    }
+  ]
+}
