@@ -1,28 +1,26 @@
-# Báo cáo tiến độ tuần [số tuần]
+# Báo cáo tiến độ tuần [số tuần]/4
 
-- Khoảng ngày thực hiện: đối chiếu lịch báo cáo.
-- Hạn nộp:
+- Đề tài:
+- Khoảng ngày thực hiện:
+- Repository:
 
 ## Công việc đã thực hiện
 
-| Mã nhiệm vụ | Nội dung | Trạng thái | Minh chứng GitHub |
+| Mã nhiệm vụ | Công việc | Kết quả | Minh chứng GitHub |
 |---|---|---|---|
 
 ## Nhiệm vụ và thời gian thực tế
 
-Tổng hợp từ nhật ký tuần đã xác nhận. Ghi rõ phần chưa xác nhận; không lấy giờ dự kiến thay giờ thực tế.
+Tổng hợp từ Worklog đã xác nhận; ghi riêng thời gian chuẩn bị báo cáo nếu có, không tính trùng. Ghi rõ cách phân công thực tế và người phụ trách.
 
 ## Kết quả, khó khăn và công việc chưa hoàn thành
 
 ## Kế hoạch tuần tiếp theo
 
-| Mã nhiệm vụ | Nội dung | Kết quả dự kiến |
-|---|---|---|
-
 ## Sử dụng AI
 
-Khai báo công cụ, model, prompt, kết quả AI tạo ra và phần tự sửa/hoàn thiện theo form giảng viên. Hai trường cần duyệt chỉ sử dụng từ nhật ký AI đã được duyệt. Chưa duyệt thì ghi trạng thái PENDING_APPROVAL và yêu cầu xác nhận riêng; không đưa nội dung chưa duyệt lên GitHub.
+Khai báo công cụ, model, prompt, đầu ra và phần tự sửa/hoàn thiện theo form. Chỉ sử dụng nội dung đã duyệt; nếu chưa duyệt thì ghi PENDING_APPROVAL và hoàn thiện trước khi nộp.
 
 ## Minh chứng
 
-Liên kết Issue, PR, commit, CI và nhật ký. Bằng chứng AWS có thông tin nhạy cảm giữ riêng. Dán nội dung Markdown vào form, tệp đính kèm tùy chọn theo yêu cầu giảng viên.
+Dẫn link GitHub của Issue, PR, Worklog, tài liệu và `evidence/week-XX/`. Chỉ liên kết tài liệu thật đã push. Dán toàn bộ Markdown vào website; không đính kèm bất kỳ tệp nào.

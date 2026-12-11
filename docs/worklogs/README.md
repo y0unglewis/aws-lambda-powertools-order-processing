@@ -37,3 +37,7 @@ Tạo Board ở [GitHub Projects](https://github.com/users/y0unglewis/projects),
 
 Bốn mốc tiến độ tương ứng với hạn báo cáo tuần 11/12, 18/12, 25/12/2026 và 01/01/2027. Để đồng bộ bốn mốc hiện có, chạy workflow cập nhật mốc tiến độ và kiểm tra nhật ký hoặc dùng gh CLI đã đăng nhập với quyền issues write. Nếu thiếu mốc, kiểm tra thủ công trước khi chạy:
 `python scripts/setup_milestones.py`. Script chỉ thao tác metadata của repo này, không tạo AWS resources.
+
+## Quy ước khi tổng hợp nhiều lượt trong tuần
+
+Chỉ dùng tổng số phút sinh viên xác nhận. Nếu không có phân rã chính xác theo ngày, ghi mốc kết thúc/ghi nhận trong tuần vào cột Ngày và giải thích trong nhật ký; không giả định toàn bộ thời lượng diễn ra trong ngày đó. Thời gian chuẩn bị báo cáo được ghi riêng dưới mã W1-01 nếu chưa có mã độc lập, không cộng trùng. Khi sinh viên yêu cầu tự push, chuẩn bị bản nháp local và không ghi GitHub tự động.

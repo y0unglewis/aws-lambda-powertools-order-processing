@@ -46,7 +46,7 @@
 
 ## Khai báo AI và báo cáo tuần (bắt buộc)
 
-Áp dụng cho mọi agent và mọi task có sử dụng AI. Báo cáo tuần theo form GVHD: công việc đã làm kèm minh chứng GitHub, nhiệm vụ và số giờ thực tế, kết quả và vướng mắc, kế hoạch tuần tiếp theo, khai báo AI. Nội dung báo cáo dùng Markdown; tệp đính kèm chỉ khi cần hoặc GVHD yêu cầu. Không giả định định dạng tệp bắt buộc khi GVHD chưa xác nhận.
+Áp dụng cho mọi agent và mọi task có sử dụng AI. Báo cáo tuần theo form GVHD: công việc đã làm kèm minh chứng GitHub, nhiệm vụ và số giờ thực tế, kết quả và vướng mắc, kế hoạch tuần tiếp theo, khai báo AI. Theo R4, nhập toàn bộ báo cáo Markdown trực tiếp vào website, không đính kèm bất kỳ tệp nào. Ảnh/log thật lưu ở evidence/week-XX/ và dẫn link trong báo cáo.
 
 ### Quy trình duyệt AI log trước khi lưu
 
@@ -54,7 +54,7 @@
 2. Soạn bản nháp khai báo trong cuộc trò chuyện riêng với sinh viên: **Công cụ AI**, **Phiên bản/model**, **Prompt đã dùng**, **Nội dung AI tạo ra**, **Phần bạn đã sửa/hoàn thiện**. Phần prompt có thể được chuẩn hóa chính tả, cách xưng hô và ngôn từ thiếu trang trọng nhưng phải giữ đúng yêu cầu thực tế; đánh dấu rõ là bản diễn đạt lại/tóm tắt đã chuẩn hóa, không trình bày như trích nguyên văn. Không tạo prompt giả hoặc che giấu mức độ AI hỗ trợ. Nếu GVHD yêu cầu nguyên văn, trao đổi với sinh viên để khai báo đúng yêu cầu bằng kênh phù hợp.
 3. Hai trường **Prompt đã dùng** và **Phần bạn đã sửa/hoàn thiện** bắt buộc phải được chính sinh viên duyệt nội dung cụ thể trước khi ghi log. Chỉ ghi phần sinh viên đã thực hiện/kiểm tra/sửa có căn cứ; nếu chưa thực hiện hoặc chưa xác nhận, ghi đúng tình trạng, không suy diễn. Việc giao task, cho phép viết code, commit, merge PR hoặc duyệt một log khác không đồng nghĩa duyệt hai trường này. Có thể duyệt theo lô nếu sinh viên đã xem và chấp thuận rõ từng mục.
 4. Trước khi được duyệt, chỉ trình bày bản nháp trong chat; không lưu prompt nguyên văn, prompt đã chỉnh, hay nội dung sinh viên tự sửa chưa duyệt vào bất kỳ file log, worklog, report, commit, branch, PR, issue/comment, artifact hoặc nơi lưu công khai nào. Repo public: PR nháp và branch riêng vẫn có thể công khai. Chỉ được ghi trạng thái trung tính `AI disclosure: PENDING_APPROVAL`, task ID, công cụ/model đã xác minh, mô tả đầu ra AI và evidence kỹ thuật không chứa hai trường chờ duyệt hoặc thông tin nhạy cảm. Worklog công việc và số phút thực tế vẫn ghi theo quy trình hiện có, không cần đợi duyệt AI log nếu không chứa hai trường trên.
-5. Sau khi sinh viên duyệt, lưu đúng phiên bản được duyệt vào `docs/ai-logs/week-XX.md` cùng ngày duyệt, task ID, evidence, trạng thái `APPROVED` và nhãn nguyên văn/diễn đạt lại. Không tự thay đổi hai trường sau duyệt; mọi thay đổi nội dung phải duyệt lại. Chỉ lưu những nội dung an toàn để công khai: không secrets, credentials, PII hoặc nội dung riêng tư, kể cả khi được duyệt. Nếu cần khai báo nhạy cảm cho GVHD, dùng kênh nộp riêng phù hợp, không commit GitHub.
+5. Sau khi sinh viên duyệt, lưu đúng phiên bản được duyệt vào `docs/ai-logs/week-XX.md` cùng ngày duyệt, task ID, evidence, trạng thái `APPROVED` và nhãn nguyên văn/diễn đạt lại. Không tự thay đổi hai trường sau duyệt; mọi thay đổi nội dung phải duyệt lại. Chỉ lưu những nội dung an toàn để công khai: không secrets, credentials, PII hoặc nội dung riêng tư, kể cả khi được duyệt. Ngoại lệ nhận diện báo cáo: họ tên và MSSV do chính sinh viên yêu cầu công khai trong README/báo cáo; không mở rộng ngoại lệ sang dữ liệu khác. Nếu cần khai báo nhạy cảm cho GVHD, dùng kênh nộp riêng phù hợp, không commit GitHub.
 6. Nếu sinh viên chưa duyệt, không tự hoàn thiện thay, không đánh dấu APPROVED, không đưa hai trường vào bản báo cáo được lưu trên repo hoặc gửi GVHD. Khi chuẩn bị báo cáo, liệt kê các mục còn chờ duyệt để sinh viên hoàn tất; không bỏ qua hoặc khai báo không dùng AI khi thực tế có sử dụng.
 
 ### Tổng hợp báo cáo tuần
@@ -62,3 +62,8 @@
 - Đối chiếu worklog, SUMMARY, task Issues, PR/commit, CI và bằng chứng AWS thực tế. Ghi rõ trạng thái hoàn thành, chưa hoàn thành, blocked hoặc AI-assisted; số giờ dự kiến không phải giờ thực tế. Chỉ ghi kết quả kiểm thử đã xác minh.
 - Chuẩn bị `docs/reports/week-XX.md` và phần khai báo AI theo từng công cụ/model; dùng các AI log đã duyệt, không đưa hai trường chưa duyệt vào nội dung lưu trữ. Sinh viên xem lại trước khi nộp form. Không tự nộp báo cáo lên hệ thống GVHD.
 - Không tự tạo số liệu, prompt, đóng góp cá nhân hoặc bằng chứng. Nếu ngày/tuần chính thức chưa xác nhận, ghi rõ pending; không gán tuần theo suy đoán. Việc ghi nhận giờ và bằng chứng vẫn tiếp tục theo quy định worklog.
+
+## Quy định bổ sung về tổng hợp nhật ký
+
+- Khi sinh viên muốn tự push hoặc gom cuối tuần, ghi nhận tiến độ trong chat hoặc bản nháp local; không tự sửa GitHub. Chỉ chuyển vào worklog chính thức sau khi xác nhận. Khoản thời gian nhiều lượt đã xác nhận trong cùng tuần nhưng không có phân rã theo ngày được ghi một lần ở mốc kết thúc/ghi nhận, nêu rõ khoảng thời gian và không suy ra thời gian làm liên tục. Thời gian chuẩn bị báo cáo được ghi riêng dưới W1-01 nếu chưa có mã quản lý báo cáo độc lập; không cộng trùng.
+- Minh chứng thật trong evidence/week-XX/. Không backdate commit, không đưa dữ liệu người khác vào làm minh chứng.

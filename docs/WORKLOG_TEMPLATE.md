@@ -37,3 +37,5 @@ Bằng chứng gốc có Account ID, region, time lưu riêng. Không đưa cred
 - Kiến thức có thể giải thích khi vấn đáp:
 
 Lưu nhật ký theo từng tuần tại docs/worklogs/week-01-<github-login>.md. Xem hướng dẫn docs/worklogs/README.md.
+
+Khoản tổng hợp nhiều lượt trong tuần không có phân rã chính xác theo ngày: ghi mốc kết thúc/ghi nhận và giải thích rõ, chỉ dùng số phút đã xác nhận.
