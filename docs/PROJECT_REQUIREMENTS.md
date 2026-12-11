@@ -32,3 +32,7 @@ Tuần 1 nghiên cứu dịch vụ, thiết kế kiến trúc, nền tảng và 
 - [ ] Đủ worklogs, AI disclosure, source/templates, diagram, report, evidence, video, chi phí và cleanup.
 
 Xem [Danh sách nhiệm vụ](TASK_BREAKDOWN.md), [Quy định AWS Learner Lab](AWS_LAB_RULES.md).
+
+## Quy cách báo cáo tuần (R4)
+
+Nộp toàn bộ nội dung trực tiếp dạng Markdown trên website, không đính kèm tệp. Lưu ảnh và log thực tế tại evidence/week-XX/ và dẫn link trong báo cáo.

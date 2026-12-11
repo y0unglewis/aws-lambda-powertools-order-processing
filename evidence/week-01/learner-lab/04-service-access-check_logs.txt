@@ -1,0 +1,229 @@
+~ $ export AWS_PAGER=""
+~ $ echo "=== Lambda ==="
+=== Lambda ===
+~ $ aws lambda list-functions --region us-east-1
+{
+    "Functions": [
+        {
+            "FunctionName": "RoleCreationFunction",
+            "FunctionArn": "arn:aws:lambda:us-east-1:507796976785:function:RoleCreationFunction",
+            "Runtime": "python3.13",
+            "Role": "arn:aws:iam::507796976785:role/c240753a6036346l19065317t1w5077969767-LambdaSLRRole-DuZ76wFjiQrS",
+            "Handler": "index.lambda_handler",
+            "CodeSize": 1875,
+            "Description": "Create SLR if absent",
+            "Timeout": 300,
+            "MemorySize": 128,
+            "LastModified": "2026-12-11T01:29:29.239+0000",
+            "CodeSha256": "dztfes9Xe0PiFLhxWT7Fv3sZDSWcsVuONDpW9NggzYo=",
+            "Version": "$LATEST",
+            "TracingConfig": {
+                "Mode": "PassThrough"
+            },
+            "RevisionId": "fe68179e-648e-4a93-a113-20e88ce74b65",
+            "PackageType": "Zip",
+            "Architectures": [
+                "x86_64"
+            ],
+            "EphemeralStorage": {
+                "Size": 512
+            },
+            "SnapStart": {
+                "ApplyOn": "None",
+                "OptimizationStatus": "Off"
+            },
+            "LoggingConfig": {
+                "LogFormat": "Text",
+                "LogGroup": "/aws/lambda/RoleCreationFunction"
+            }
+        },
+        {
+            "FunctionName": "RedshiftEventSubscription",
+            "FunctionArn": "arn:aws:lambda:us-east-1:507796976785:function:RedshiftEventSubscription",
+            "Runtime": "python3.13",
+            "Role": "arn:aws:iam::507796976785:role/RedshiftRole",
+            "Handler": "index.lambda_handler",
+            "CodeSize": 1105,
+            "Description": "Create Redshift event subscription to SNS Topic.",
+            "Timeout": 60,
+            "MemorySize": 128,
+            "LastModified": "2026-12-11T01:29:30.525+0000",
+            "CodeSha256": "biUlqor7qZgaEM69J82tlkJ30O5r/Rg7wsI1Po9Wj4g=",
+            "Version": "$LATEST",
+            "TracingConfig": {
+                "Mode": "PassThrough"
+            },
+            "RevisionId": "7e5a5da4-aa49-4409-8a56-1c56710c1475",
+            "PackageType": "Zip",
+            "Architectures": [
+                "x86_64"
+            ],
+            "EphemeralStorage": {
+                "Size": 512
+            },
+            "SnapStart": {
+                "ApplyOn": "None",
+                "OptimizationStatus": "Off"
+            },
+            "LoggingConfig": {
+                "LogFormat": "Text",
+                "LogGroup": "/aws/lambda/RedshiftEventSubscription"
+            }
+        },
+        {
+            "FunctionName": "ModLabRole",
+            "FunctionArn": "arn:aws:lambda:us-east-1:507796976785:function:ModLabRole",
+            "Runtime": "python3.13",
+            "Role": "arn:aws:iam::507796976785:role/RoleForLambdaModLabRole",
+            "Handler": "index.lambda_handler",
+            "CodeSize": 1822,
+            "Description": "updates LabRole to allow it to assume itself",
+            "Timeout": 60,
+            "MemorySize": 128,
+            "LastModified": "2026-12-11T01:29:30.538+0000",
+            "CodeSha256": "EYbXuA2aBtKBEUcDQDk3M9AJElDaIkkP3DdvPJ3YR7Q=",
+            "Version": "$LATEST",
+            "TracingConfig": {
+                "Mode": "PassThrough"
+            },
+            "RevisionId": "fdceb447-879d-488c-b15a-e9a3a661cd9a",
+            "PackageType": "Zip",
+            "Architectures": [
+                "x86_64"
+            ],
+            "EphemeralStorage": {
+                "Size": 512
+            },
+            "SnapStart": {
+                "ApplyOn": "None",
+                "OptimizationStatus": "Off"
+            },
+            "LoggingConfig": {
+                "LogFormat": "Text",
+                "LogGroup": "/aws/lambda/ModLabRole"
+            }
+        },
+        {
+            "FunctionName": "RedshiftOverwatch",
+            "FunctionArn": "arn:aws:lambda:us-east-1:507796976785:function:RedshiftOverwatch",
+            "Runtime": "python3.13",
+            "Role": "arn:aws:iam::507796976785:role/RedshiftRole",
+            "Handler": "index.lambda_handler",
+            "CodeSize": 845,
+            "Description": "Deletes Redshift Cluster if the count is more than 2.",
+            "Timeout": 60,
+            "MemorySize": 128,
+            "LastModified": "2026-12-11T01:29:30.289+0000",
+            "CodeSha256": "aslENm2Ek31Fl1HzUkIPPXp7zk9k3MBho9Rm2alVo7M=",
+            "Version": "$LATEST",
+            "TracingConfig": {
+                "Mode": "PassThrough"
+            },
+            "RevisionId": "d0a6e8a3-84cd-46d2-a370-3c15eab8a1a3",
+            "PackageType": "Zip",
+            "Architectures": [
+                "x86_64"
+            ],
+            "EphemeralStorage": {
+                "Size": 512
+            },
+            "SnapStart": {
+                "ApplyOn": "None",
+                "OptimizationStatus": "Off"
+            },
+            "LoggingConfig": {
+                "LogFormat": "Text",
+                "LogGroup": "/aws/lambda/RedshiftOverwatch"
+            }
+        },
+        {
+            "FunctionName": "MainMonitoringFunction",
+            "FunctionArn": "arn:aws:lambda:us-east-1:507796976785:function:MainMonitoringFunction",
+            "Runtime": "python3.13",
+            "Role": "arn:aws:iam::507796976785:role/LabRole",
+            "Handler": "index.lambda_handler",
+            "CodeSize": 686,
+            "Description": "",
+            "Timeout": 300,
+            "MemorySize": 128,
+            "LastModified": "2026-12-11T01:29:30.328+0000",
+            "CodeSha256": "8tqSh7XLM73AF5kMpwmNKFVN2zKVJKtoSyQs0MQnig4=",
+            "Version": "$LATEST",
+            "TracingConfig": {
+                "Mode": "PassThrough"
+            },
+            "RevisionId": "41927c67-8c97-43ec-b880-a37a05c761ed",
+            "PackageType": "Zip",
+            "Architectures": [
+                "x86_64"
+            ],
+            "EphemeralStorage": {
+                "Size": 512
+            },
+            "SnapStart": {
+                "ApplyOn": "None",
+                "OptimizationStatus": "Off"
+            },
+            "LoggingConfig": {
+                "LogFormat": "Text",
+                "LogGroup": "/aws/lambda/MainMonitoringFunction"
+            }
+        }
+    ]
+}
+~ $ echo "=== SQS ==="
+=== SQS ===
+~ $ aws sqs list-queues --region us-east-1
+~ $ echo "=== DynamoDB ==="
+=== DynamoDB ===
+~ $ aws dynamodb list-tables --region us-east-1
+{
+    "TableNames": []
+}
+~ $ echo "=== API Gateway ==="
+=== API Gateway ===
+~ $ aws apigatewayv2 get-apis --region us-east-1
+{
+    "Items": []
+}
+~ $ echo "=== CloudWatch ==="
+=== CloudWatch ===
+~ $ aws logs describe-log-groups --region us-east-1
+{
+    "logGroups": [
+        {
+            "logGroupName": "/aws/lambda/RedshiftEventSubscription",
+            "creationTime": 1796952630152,
+            "metricFilterCount": 0,
+            "arn": "arn:aws:logs:us-east-1:507796976785:log-group:/aws/lambda/RedshiftEventSubscription:*",
+            "storedBytes": 0,
+            "logGroupClass": "STANDARD",
+            "logGroupArn": "arn:aws:logs:us-east-1:507796976785:log-group:/aws/lambda/RedshiftEventSubscription",
+            "deletionProtectionEnabled": false,
+            "bearerTokenAuthenticationEnabled": false
+        },
+        {
+            "logGroupName": "/aws/lambda/RedshiftOverwatch",
+            "creationTime": 1796952630960,
+            "metricFilterCount": 0,
+            "arn": "arn:aws:logs:us-east-1:507796976785:log-group:/aws/lambda/RedshiftOverwatch:*",
+            "storedBytes": 0,
+            "logGroupClass": "STANDARD",
+            "logGroupArn": "arn:aws:logs:us-east-1:507796976785:log-group:/aws/lambda/RedshiftOverwatch",
+            "deletionProtectionEnabled": false,
+            "bearerTokenAuthenticationEnabled": false
+        },
+        {
+            "logGroupName": "/aws/lambda/RoleCreationFunction",
+            "creationTime": 1796952582557,
+            "metricFilterCount": 0,
+            "arn": "arn:aws:logs:us-east-1:507796976785:log-group:/aws/lambda/RoleCreationFunction:*",
+            "storedBytes": 0,
+            "logGroupClass": "STANDARD",
+            "logGroupArn": "arn:aws:logs:us-east-1:507796976785:log-group:/aws/lambda/RoleCreationFunction",
+            "deletionProtectionEnabled": false,
+            "bearerTokenAuthenticationEnabled": false
+        }
+    ]
+}
+~ $
