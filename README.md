@@ -20,14 +20,18 @@ Hai phiên bản cơ sở (Baseline) và cải tiến (Improved) được thiế
 | Tuần | Nội dung chính | Hạn báo cáo | Báo cáo / nhật ký |
 |---|---|---|---|
 | 1 | Nghiên cứu, thiết kế và chuẩn bị môi trường | 11/12/2026 | [Báo cáo](docs/reports/week-01.md) · [Worklog](docs/worklogs/week-01-y0unglewis.md) |
-| 2 | Xây dựng và kiểm thử Baseline | 18/12/2026 | [Worklog](docs/worklogs/week-02-y0unglewis.md) |
-| 3 | Tích hợp Powertools và xử lý lỗi | 25/12/2026 | [Worklog](docs/worklogs/week-03-y0unglewis.md) |
-| 4 | Đánh giá, hoàn thiện báo cáo và demo | 01/01/2027 | [Worklog](docs/worklogs/week-04-y0unglewis.md) |
+| 2 | Triển khai Baseline và ứng dụng tích hợp Powertools | 18/12/2026 | [Worklog](docs/worklogs/week-02-y0unglewis.md) |
+| 3 | Hoàn thiện độ tin cậy, bảo mật, giám sát và tự động hóa | 25/12/2026 | [Worklog](docs/worklogs/week-03-y0unglewis.md) |
+| 4 | Đánh giá, sơ đồ AWS, chi phí, báo cáo và demo | 01/01/2027 | [Worklog](docs/worklogs/week-04-y0unglewis.md) |
 
 - [Danh sách nhiệm vụ (Issues)](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues) · [Tiến độ theo tuần (Milestones)](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/milestones)
 - [Tổng hợp giờ công đã xác nhận](docs/worklogs/SUMMARY.md) · [Lịch báo cáo](docs/REPORT_SCHEDULE.md) · [Minh chứng tuần 1](evidence/week-01/learner-lab/)
 
-Tuần 1: **550 phút (9 giờ 10 phút)** đã xác nhận. Giờ công được tổng hợp từ nhật ký thực tế; yêu cầu tối thiểu 8 giờ mỗi tuần. Trạng thái Issue và nhật ký được theo dõi riêng, không lấy số giờ dự kiến làm số giờ thực tế.
+Tuần 1: **550 phút (9 giờ 10 phút)**, báo cáo đã được GVHD duyệt. Giờ công được tổng hợp từ nhật ký thực tế; yêu cầu tối thiểu 8 giờ mỗi tuần. Trạng thái Issue và nhật ký được theo dõi riêng, không lấy số giờ dự kiến làm số giờ thực tế.
+
+## Thiết lập, triển khai và dọn dẹp
+
+Xem [môi trường phát triển](docs/setup/ENVIRONMENT.md) để cài đặt và kiểm thử local. Hướng dẫn triển khai và script/IaC sẽ được cập nhật khi hoàn thành W2-06, W3-09; chưa có bản triển khai được nghiệm thu. Xem [quy định Learner Lab](docs/AWS_LAB_RULES.md) về kiểm tra quyền, ngân sách và cleanup.
 
 ## Cấu trúc repository
 

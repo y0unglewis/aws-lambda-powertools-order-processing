@@ -4,7 +4,7 @@ Tự động tổng hợp từ các tệp nhật ký tuần. Chỉ tính phút t
 
 | Sinh viên | Tuần 1 | Tuần 2 | Tuần 3 | Tuần 4 | Tổng | Tuần đủ 8h |
 |---|---:|---:|---:|---:|---:|---:|
-| y0unglewis | 550 | 0 | 0 | 0 | 550 | 1/4 |
+| y0unglewis | 550 | 90 | 0 | 0 | 640 | 1/4 |
 
 ## Theo nhiệm vụ (phút)
 
@@ -18,7 +18,8 @@ Tự động tổng hợp từ các tệp nhật ký tuần. Chỉ tính phút t
 | W1-06 | y0unglewis | 50 |
 | W1-07 | y0unglewis | 40 |
 | W1-08 | y0unglewis | 45 |
+| W2-00 | y0unglewis | 90 |
 
-Tổng phiên đã xác nhận: 10.
+Tổng phiên đã xác nhận: 11.
 
 Các công việc thiếu ngày/giờ xem [PENDING.md](PENDING.md), không được cộng vào tổng.

@@ -9,6 +9,7 @@
 - Không tự push main/develop, merge PR, force-push, xóa branch hoặc tạo issue ngoài yêu cầu. Dùng nhánh riêng khi được phép.
 - Không tự sử dụng credentials, deploy, redrive, chạy load test AWS, sửa/xóa tài nguyên hoặc phát sinh chi phí nếu chưa được chỉ định cụ thể. Kiểm tra account, region, phạm vi tài nguyên và chi phí trước mỗi thao tác thật.
 - Không tạo IAM user/role, không sửa LabRole/LabInstanceProfile, không tìm cách vượt quyền; báo lỗi quyền và blocker.
+- Tuân thủ giới hạn Lambda tối đa 10 concurrent executions; kiểm chứng encryption, tags, budget và quyền triển khai thực tế. Không vượt quyền Lab.
 - Không dùng X-Ray, không bổ sung dịch vụ ngoài danh sách đề tài khi chưa được GVHD đồng ý.
 
 ## Quy tắc viết mã nguồn
@@ -46,7 +47,7 @@
 
 ## Khai báo AI và báo cáo tuần (bắt buộc)
 
-Áp dụng cho mọi agent và mọi task có sử dụng AI. Báo cáo tuần theo form GVHD: công việc đã làm kèm minh chứng GitHub, nhiệm vụ và số giờ thực tế, kết quả và vướng mắc, kế hoạch tuần tiếp theo, khai báo AI. Theo R4, nhập toàn bộ báo cáo Markdown trực tiếp vào website, không đính kèm bất kỳ tệp nào. Ảnh/log thật lưu ở evidence/week-XX/ và dẫn link trong báo cáo.
+Áp dụng cho mọi agent và mọi task có sử dụng AI. Báo cáo tuần theo form GVHD: công việc đã làm kèm minh chứng GitHub, nhiệm vụ và số giờ thực tế, kết quả và vướng mắc, kế hoạch tuần tiếp theo, khai báo AI. Nhập toàn bộ báo cáo Markdown tuần trực tiếp vào website, không đính kèm bất kỳ tệp nào. Ảnh/log thật lưu ở evidence/week-XX/ và dẫn link trong báo cáo. Mỗi bước AWS có Account ID, Region, ngày giờ, kết quả; ảnh nguyên bản không crop/chỉnh sửa; không đưa credentials lên Git. Commit đều trong tuần. Báo cáo cuối kỳ theo Rubric, khác báo cáo tuần.
 
 ### Quy trình duyệt AI log trước khi lưu
 
@@ -66,4 +67,5 @@
 ## Quy định bổ sung về tổng hợp nhật ký
 
 - Khi sinh viên muốn tự push hoặc gom cuối tuần, ghi nhận tiến độ trong chat hoặc bản nháp local; không tự sửa GitHub. Chỉ chuyển vào worklog chính thức sau khi xác nhận. Khoản thời gian nhiều lượt đã xác nhận trong cùng tuần nhưng không có phân rã theo ngày được ghi một lần ở mốc kết thúc/ghi nhận, nêu rõ khoảng thời gian và không suy ra thời gian làm liên tục. Thời gian chuẩn bị báo cáo được ghi riêng dưới W1-01 nếu chưa có mã quản lý báo cáo độc lập; không cộng trùng.
-- Minh chứng thật trong evidence/week-XX/. Không backdate commit, không đưa dữ liệu người khác vào làm minh chứng.
+- Minh chứng thật trong evidence/week-XX/. Account ID trong evidence triển khai là thông tin theo yêu cầu GVHD, không phải credential; chỉ công khai thông tin cần thiết, không công khai secrets/PII khác. Nếu ảnh gốc có bí mật, không push và chụp lại an toàn; không chỉnh sửa ảnh để nộp. Không backdate commit, không đưa dữ liệu người khác vào làm minh chứng.
+- Authorship Check: ưu tiên giải thích từng đoạn code/cấu hình, sinh viên trực tiếp thực hành trên AWS; chuẩn bị khả năng giải thích 5 mục ngẫu nhiên, không dùng AI/Internet khi vấn đáp. Tham chiếu yêu cầu cuối kỳ trong docs/PROJECT_REQUIREMENTS.md.

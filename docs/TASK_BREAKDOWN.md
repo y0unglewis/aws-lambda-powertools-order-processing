@@ -23,50 +23,57 @@ Kế hoạch chi tiết, chưa phải tiến độ thực tế. Mỗi dòng là 
 
 Điều kiện nghiệm thu: diagram/contract + môi trường local + kiểm tra quyền hoặc BLOCKED có lý do + worklog.
 
-## Tuần 2 — Phiên bản cơ sở (10 giờ dự kiến)
+## Tuần 2 — Triển khai Baseline và Powertools (18 giờ dự kiến)
 
 | Mã | Nhiệm vụ | Ưu tiên | Giờ dự kiến | Phụ thuộc | Tiêu chí nghiệm thu / minh chứng |
 |---|---|---|---:|---|---|
-| W2-01 | Khởi tạo dự án TypeScript và cấu hình kiểm thử | P0 | 1 | W1-06,W1-07 | package lock, strict TS, .gitignore, build/test commands |
-| W2-02 | Thiết kế DynamoDB và nghiệp vụ phiên bản cơ sở | P0 | 1 | W2-01,W1-08 | Orders/Idempotency schema; fixture reset; baseline có processing count/audit thật để nhận ra side effect lặp, không dựa vào số row ghi đè |
-| W2-03 | Thiết lập hàng đợi SQS Standard | P0 | 1 | W1-08,W2-01 | Queue cùng region; visibility và batch config được ghi; tags; smoke test |
-| W2-04 | Xây dựng Lambda tiếp nhận đơn hàng | P0 | 1.5 | W2-01,W2-03 | Kiểm tra dữ liệu, gửi vào SQS, 202 khi send thành công, 400 khi invalid; GET đơn đã xử lý/health |
-| W2-05 | Xây dựng Lambda xử lý đơn hàng phiên bản cơ sở | P0 | 2 | W2-02,W2-03 | Đọc từng bản ghi, ghi nghiệp vụ và count; lỗi được báo thật; chưa bật partial batch/idempotency |
-| W2-06 | Cấu hình API Gateway và mẫu triển khai | P0 | 1 | W2-04,W1-08 | Tuyến API và tích hợp, kiểm soát truy cập, template hoặc script tái lập; không IAM role mới |
-| W2-07 | Kiểm thử toàn bộ luồng phiên bản cơ sở trên AWS | P0 | 1.5 | W2-05,W2-06 | POST -> SQS -> consumer -> DynamoDB, GET; evidence thật, log config/region |
-| W2-08 | Cố định phiên bản cơ sở và dữ liệu kiểm thử | P0 | 1 | W2-07 | Git tag v0.1.0-baseline; lưu cấu hình/fixtures, evidence; cleanup; worklog |
+| W2-00 | [Rà soát và đồng bộ tài liệu dự án](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/43) | P0 | 1 | W1-01–W1-08 | Đồng bộ Issues, Rubric, tài liệu, milestone; rút gọn ENVIRONMENT; giữ nguyên tuần 1; kiểm tra CI/worklog |
+| W2-01 | [Kiểm chứng quyền triển khai và chuẩn bị cấu trúc ứng dụng](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/10) | P0 | 1 | W2-00,W1-06,W1-07,W1-08 | LabRole, account/region/budget, Cost Explorer, giới hạn concurrency; quyền Create/PassRole xác minh qua triển khai thật; cấu trúc source |
+| W2-02 | [Triển khai DynamoDB và nghiệp vụ phiên bản cơ sở](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/11) | P0 | 1 | W2-01 | Orders, PutItem/GetItem, encryption/tags, processingCount nguyên tử, reset/namespace; Idempotency ở W2-10 |
+| W2-03 | [Triển khai SQS Standard và DLQ](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/12) | P0 | 1 | W2-01 | Queue/DLQ, redrive, retention, visibility, encryption/tags, smoke test; batch ở W2-05 |
+| W2-04 | [Xây dựng Lambda tiếp nhận và truy vấn đơn hàng](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/13) | P0 | 1.5 | W2-01,W2-02,W2-03 | POST 202/400/503, GET orders/health, đóng gói/deploy Lambda bằng LabRole, test local và invocation AWS |
+| W2-05 | [Xây dựng Lambda xử lý đơn hàng phiên bản cơ sở](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/14) | P0 | 2 | W2-02,W2-03 | Xử lý record, ghi Orders/count, event source mapping, timeout/batch, lỗi thật; chưa partial batch/idempotency |
+| W2-06 | [Triển khai API Gateway và tích hợp hệ thống](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/15) | P0 | 1 | W2-04,W2-05 | HTTP API, routes, access control, script/IaC deploy Baseline, README deploy/cleanup, gọi endpoint thật |
+| W2-07 | [Kiểm thử toàn bộ luồng phiên bản cơ sở trên AWS](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/16) | P0 | 1.5 | W2-05,W2-06 | TC01–03; gửi trùng, processingCount, Git SHA/config/fixtures, ảnh và log thật |
+| W2-08 | [Cố định phiên bản cơ sở và dữ liệu kiểm thử](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/17) | P0 | 1 | W2-07 | Tag v0.1.0-baseline, đối chứng, reset/namespace, cleanup có kiểm soát |
+| W2-09 | [Cài đặt và tích hợp thư viện Powertools](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/18) | P0 | 1 | W2-08 | Idempotency/Logger, lockfile, build/test; batch/metrics ở tuần 3; không X-Ray |
+| W2-10 | [Triển khai Powertools Idempotency](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/19) | P0 | 2 | W2-09,W2-02 | Bảng Idempotency, encryption/tags, TTL, key orderId/payload, conditional write; TC04/06/07 trên AWS |
+| W2-11 | [Powertools Logger và kiểm thử phiên bản tích hợp trên AWS](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/23) | P0 | 2 | W2-09,W2-10,W2-06 | JSON logs, TC13, end-to-end thật có Powertools, CloudWatch, gửi trùng, Git SHA/config, evidence và cleanup |
+| W2-12 | [Ôn tập và bổ sung kiến thức phục vụ triển khai AWS](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/42) | P1 | 2 | W1-02–W1-05,W1-07 | Ôn kiến trúc, IAM, SQS, DynamoDB, TypeScript/SDK/Powertools; học song song, ghi giờ thực tế, không tính trùng |
 
-Điều kiện nghiệm thu: baseline chạy thật; default SQS retry vẫn tồn tại, không mô tả là không có retry.
+Điều kiện nghiệm thu: Baseline và ứng dụng tích hợp Idempotency/Logger chạy thật trên AWS; evidence và worklog.
 
-## Tuần 3 — Độ tin cậy (12 giờ dự kiến)
-
-| Mã | Nhiệm vụ | Ưu tiên | Giờ dự kiến | Phụ thuộc | Tiêu chí nghiệm thu / minh chứng |
-|---|---|---|---:|---|---|
-| W3-01 | Cài đặt các thư viện Powertools | P0 | 1 | W2-08 | Idempotency, batch, logger, metrics; lockfile; không tracer/X-Ray |
-| W3-02 | Xử lý trùng lặp theo từng đơn hàng (Idempotency) | P0 | 2 | W3-01,W2-02 | Khóa orderId, kiểm tra dữ liệu, TTL, conditional/atomic write bảo vệ crash sau ghi; TC04–08 |
-| W3-03 | Thử lại, backoff và giả lập lỗi có kiểm soát | P0 | 1.5 | W2-08 | Phân loại lỗi tạm thời/kéo dài; test-only faults, bounded retry; ghi cơ chế AWS native riêng với app retry; TC09 |
-| W3-04 | Cấu hình DLQ và phục hồi | P0 | 1 | W3-03 | Redrive policy maxReceiveCount, retention; persistent fail vào DLQ; sau sửa lỗi redrive có kiểm soát, TC10–11 |
-| W3-05 | Xử lý lỗi từng phần của batch | P0 | 2 | W3-01,W3-03 | Xử lý từng bản ghi; ReportBatchItemFailures; đúng IDs, test batch local + AWS quan sát batch thật; TC12 |
-| W3-06 | Ghi nhật ký có cấu trúc | P0 | 1 | W3-01 | JSON log orderId/messageId/runId, attempt, outcome; không PII; TC13 |
-| W3-07 | Thu thập chỉ số tùy chỉnh | P0 | 1 | W3-06,W3-02 | OrdersReceived/Processed, duplicates, processing errors/retries/duration; không dimension high-cardinality; TC14 |
-| W3-08 | Tạo CloudWatch Dashboard và cảnh báo | P1 | 1 | W3-07,W3-04 | Dashboard/log queries + DLQ alarm nếu lab cho phép; ghi cost |
-| W3-09 | Bảo mật, tích hợp và cố định phiên bản cải tiến | P0 | 1.5 | W3-02,W3-04,W3-05,W3-06,W3-07 | Kiểm thử liên quan PASS hoặc blocker; TC15; tag v0.2.0-reliable; lưu evidence và worklog, cleanup |
-
-Điều kiện nghiệm thu: improved chạy AWS thật, đủ patterns; không tuyên bố exactly-once. Nếu P1 không khả thi, dùng logs/metrics chính thức làm evidence.
-
-## Tuần 4 — Đánh giá và nộp bài (8 giờ dự kiến)
+## Tuần 3 — Độ tin cậy, bảo mật và tự động hóa (8 giờ dự kiến)
 
 | Mã | Nhiệm vụ | Ưu tiên | Giờ dự kiến | Phụ thuộc | Tiêu chí nghiệm thu / minh chứng |
 |---|---|---|---:|---|---|
-| W4-01 | Chạy TC01–15 và so sánh trước/sau | P0 | 2 | W2-08,W3-09 | Cùng fixtures/run config; 10/100 events, 1000 nếu được phép; ghi raw results, retry thí nghiệm riêng |
-| W4-02 | Tổng hợp số liệu và biểu đồ | P0 | 1 | W4-01 | Input/unique, attempts, side effects, duplicate, errors, DLQ, latency mean/P95; không bịa số liệu |
-| W4-03 | Đánh giá chi phí | P0 | 0.5 | W4-01 | Số liệu lab có thời điểm; ước tính tách riêng; pending nếu chưa cập nhật |
-| W4-04 | Viết báo cáo và sơ đồ kiến trúc | P0 | 2 | W4-02,W4-03 | Lý thuyết, implementation, evidence, before/after, limitations, AI disclosure, worklogs |
-| W4-05 | Chuẩn bị slide và vấn đáp | P0 | 1 | W4-04 | Giải thích được cấu hình, mã nguồn và kiến trúc chung |
-| W4-06 | Quay video demo | P0 | 1 | W4-04 | <=10 phút, normal/duplicate/retry/DLQ/batch/CloudWatch; dùng đoạn ghi thật trước nếu chờ retry lâu; không giả lập kết quả |
-| W4-07 | Dọn dẹp tài nguyên, kiểm tra repository và phát hành | P0 | 0.5 | W4-06 | Evidence cleanup, cost cuối đợt (hoặc pending có lý do), no secrets, đủ gói nộp, tag v1.0.0 khi nghiệm thu |
+| W3-03 | [Thử lại, backoff và giả lập lỗi có kiểm soát](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/20) | P0 | 1.5 | W2-08,W2-11 | TC09, transient/persistent, bounded retry, native/app retry, test-only faults |
+| W3-04 | [Kiểm thử DLQ và phục hồi message](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/21) | P0 | 1 | W3-03,W2-03 | TC10–11, persistent fail vào DLQ, redrive có kiểm soát |
+| W3-05 | [Xử lý lỗi từng phần của batch](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/22) | P0 | 2 | W2-09,W3-03 | Powertools Batch, lockfile, ReportBatchItemFailures, đúng messageId, TC12, batch AWS thực nhận |
+| W3-07 | [Thu thập chỉ số tùy chỉnh](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/24) | P0 | 1 | W2-10,W2-11 | Powertools Metrics, lockfile, counts/duration, dimensions hữu hạn, TC14 |
+| W3-08 | [Tạo CloudWatch Dashboard và cảnh báo](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/25) | P0 | 1 | W3-07,W3-04 | Dashboard, metrics, DLQ/error alarms, evidence/cost; ghi blocker nếu Lab không cho phép |
+| W3-09 | [Bảo mật, tích hợp và cố định phiên bản cải tiến](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/26) | P0 | 1.5 | W2-10,W2-11,W3-03,W3-04,W3-05,W3-07 | TC05/08/15, kiểm soát quyền/encryption/concurrency, script/IaC tái triển khai và cleanup, README, tag v0.2.0-reliable |
 
-Tổng thời gian dự kiến 40 giờ; dự phòng thêm thời gian cho lỗi quyền/deploy, không cam kết đủ trong 40h.
+Điều kiện nghiệm thu: Improved chạy AWS thật; kiểm thử nâng cao, security, automation, monitoring; ghi giới hạn thực tế.
+
+## Tuần 4 — Đánh giá và hoàn thiện (9 giờ dự kiến)
+
+| Mã | Nhiệm vụ | Ưu tiên | Giờ dự kiến | Phụ thuộc | Tiêu chí nghiệm thu / minh chứng |
+|---|---|---|---:|---|---|
+| W4-01 | [Chạy TC01–15 và so sánh trước/sau](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/27) | P0 | 2 | W2-08,W3-09 | Cùng fixtures/config, 10/100 events (1000 nếu được phép), giới hạn concurrency, raw results |
+| W4-02 | [Tổng hợp số liệu và biểu đồ](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/28) | P0 | 1 | W4-01 | Input/unique, attempts, side effects, duplicate, errors, DLQ, latency mean/P95 |
+| W4-03 | [Đánh giá chi phí](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/29) | P0 | 0.5 | W4-01 | Cost Explorer theo service/tag, thời điểm, tối ưu chi phí, phân biệt ước tính; blocker nếu thiếu quyền |
+| W4-04 | [Viết báo cáo cuối kỳ](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/30) | P0 | 2 | W4-02,W4-03,W4-08 | PDF/DOCX 15–30 trang, sơ đồ AWS, security, implementation/test/cost, lỗi/giới hạn, references, Appendix A/B |
+| W4-05 | [Chuẩn bị slide và vấn đáp](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/31) | P0 | 1 | W4-04 | Authorship Check 15–25 phút, 5 mục ngẫu nhiên, giải thích code/config/evidence; không AI/Internet khi luyện vấn đáp |
+| W4-06 | [Quay video demo](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/32) | P0 | 1 | W4-04 | <=10 phút, demo live AWS, normal/duplicate/retry/DLQ/batch/CloudWatch, tự giải thích |
+| W4-07 | [Dọn dẹp tài nguyên, kiểm tra repository và phát hành](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/33) | P0 | 0.5 | W4-04,W4-05,W4-06,W4-08 | 8 thành phần hồ sơ, tên thư mục/chữ ký, cleanup/cost/no secrets; tag v1.0.0 khi nghiệm thu |
+| W4-08 | [Vẽ và hoàn thiện sơ đồ kiến trúc AWS](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/44) | P0 | 1 | W3-09,W4-01 | AWS Icons, đúng cấu hình đã triển khai, file nguồn chỉnh sửa và PNG/PDF, giải thích lựa chọn dịch vụ |
+
+Điều kiện nghiệm thu: Đủ 8 thành phần hồ sơ cuối kỳ và cleanup; chuẩn bị Authorship Check.
+
+Tổng thời gian dự kiến 45 giờ; dự phòng thêm cho lỗi quyền, triển khai và báo cáo. Không phải giờ công thực tế.
+
+Mỗi bước AWS lưu ảnh/log gốc có Account ID, Region, ngày giờ và kết quả; không crop/chỉnh sửa ảnh, không chứa credentials. Commit đều trong tuần và ghi Worklog theo đầu việc.
 
 ## Danh sách kiểm thử (kết quả kỳ vọng, chưa chạy)
 
@@ -90,7 +97,7 @@ Tổng thời gian dự kiến 40 giờ; dự phòng thêm thời gian cho lỗi
 
 ## Quy trình thực nghiệm
 
-Gắn run ID, Git SHA/tag, region, timestamps, config, seed/fixtures, duplicate/fault rate. Reset/namespace dữ liệu từng run để không nhiễu; giữ cùng workload, runtime, memory, timeout và batch settings ngoại trừ biến đang kiểm thử. Chạy nhiều lượt nếu budget cho phép. Đo retry/backoff riêng vì partial batch làm thay đổi hành vi native backoff. Phân biệt Lambda invocations, record attempts, successful business side effects, duplicates bị chặn. Idempotency vẫn phát sinh invocation và persistence I/O; không suy ra tiết kiệm chi phí theo tỷ lệ duplicate. Baseline chỉ trong lab, không có side effects ngoài dữ liệu giả lập. Raw evidence giữ riêng; public report dùng dữ liệu đã che định danh. Không ghi kết quả trước khi chạy.
+Gắn run ID, Git SHA/tag, region, timestamps, config, seed/fixtures, duplicate/fault rate. Reset/namespace dữ liệu từng run để không nhiễu; giữ cùng workload, runtime, memory, timeout và batch settings ngoại trừ biến đang kiểm thử. Chạy nhiều lượt nếu budget cho phép. Đo retry/backoff riêng vì partial batch làm thay đổi hành vi native backoff. Phân biệt Lambda invocations, record attempts, successful business side effects, duplicates bị chặn. Idempotency vẫn phát sinh invocation và persistence I/O; không suy ra tiết kiệm chi phí theo tỷ lệ duplicate. Baseline chỉ trong lab, không có side effects ngoài dữ liệu giả lập. Lưu ảnh/log gốc có Account ID, Region, ngày giờ; không crop/chỉnh sửa ảnh. Chỉ công khai evidence không chứa credentials hoặc PII ngoài thông tin báo cáo được phép; nếu ảnh gốc có bí mật thì không push, chụp lại an toàn. Không ghi kết quả trước khi chạy.
 
 ## Mẫu bàn giao nhiệm vụ
 
