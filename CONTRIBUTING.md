@@ -27,7 +27,7 @@ Tạo PR, ghi task ID, phạm vi, kết quả kiểm thử, AI-assisted work và
 - Prefix: feat, fix, docs, test, refactor, chore. Commit nhỏ, tập trung vào một thay đổi.
 - TypeScript strict, định dạng nhất quán, tên hàm/biến/lớp bằng tiếng Anh; tài liệu và chú thích bằng tiếng Việt, không dùng any tùy tiện; không thêm package nếu chưa cần. Giữ package-lock.json.
 - Cấu hình theo environment variables, cung cấp ví dụ không có secrets. Tách logic nghiệp vụ khỏi SDK để unit test dễ.
-- Không commit node_modules, dist, coverage, credentials, log raw hoặc artifact lớn. Thêm .gitignore trước khi khởi tạo source.
+- Không commit node_modules, dist, coverage, credentials hoặc artifact lớn; chỉ commit log/ảnh minh chứng cần thiết, nguyên bản và không chứa bí mật. Thêm .gitignore trước khi khởi tạo source.
 - Test logic thay đổi, failure scenarios và tính tương thích API; IaC kiểm tra tài nguyên IAM bị cấm, tags, region và chi phí.
 - Baseline và improved có commit/tag riêng, không force-push hoặc sửa tag đã dùng cho báo cáo. PR review không đồng nghĩa quyền deploy.
 

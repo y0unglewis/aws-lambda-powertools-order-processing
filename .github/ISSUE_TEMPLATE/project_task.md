@@ -18,7 +18,7 @@ assignees: ""
 ## Tiêu chí nghiệm thu
 
 - [ ] 
-- [ ] Có minh chứng, nhật ký và khai báo AI theo quy định duyệt nếu có sử dụng.
+- [ ] Có minh chứng, nhật ký và khai báo AI nếu có. Với thao tác AWS: ảnh/log gốc có Account ID, Region, ngày giờ, không crop/chỉnh sửa ảnh và không chứa credentials.
 
 ## Nhật ký thực hiện
 
