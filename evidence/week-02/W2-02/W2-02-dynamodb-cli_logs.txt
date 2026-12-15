@@ -1,0 +1,74 @@
+=== W2-02 DynamoDB CLI Test ===
+Timestamp: 2026-12-15T07:50:31Z
+Account ID:
+507796976785
+Region: us-east-1
+Table: lambda-powertools-baseline-orders
+Order ID: W2-02-CLI-20261215075031-27821
+
+=== 1. PutItem ===
+PutItem: PASS
+
+=== 2. GetItem ===
+{
+    "Item": {
+        "quantity": {
+            "N": "2"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "orderId": {
+            "S": "W2-02-CLI-20261215075031-27821"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "productId": {
+            "S": "PROD-001"
+        }
+    }
+}
+
+=== 3. Atomic Counter ===
+Expected: 2
+Actual: 2
+Atomic Counter: PASS
+Expected: 3
+Actual: 3
+Atomic Counter: PASS
+
+=== 4. Final GetItem ===
+{
+    "Item": {
+        "orderId": {
+            "S": "W2-02-CLI-20261215075031-27821"
+        },
+        "processingCount": {
+            "N": "3"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "quantity": {
+            "N": "2"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "unitPrice": {
+            "N": "150000"
+        }
+    }
+}
+
+=== ALL CLI TESTS PASSED ===

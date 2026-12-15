@@ -15,6 +15,8 @@ export interface OrderEvent extends OrderInput {
 // Dữ liệu đơn hàng sau khi xử lý
 export interface ProcessedOrder extends OrderInput {
     totalAmount: number;
+    payloadFingerprint: string;
     status: "PROCESSED";
     processedAt: string;
+    processingCount: number;
 }

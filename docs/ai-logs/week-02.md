@@ -34,3 +34,25 @@
 **Phần em đã sửa và hoàn thiện:** Em trực tiếp cấu hình môi trường lập trình, tạo model đơn hàng, thực hiện build và kiểm thử trên máy cá nhân. Em sử dụng AWS Console và CloudShell để kiểm tra môi trường Learner Lab, lưu kết quả CLI, kiểm tra Cost Explorer, chụp ảnh minh chứng và kết thúc phiên Lab.
 
 **Minh chứng:** [Issue #10](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/10), `src/models/order.ts` và `evidence/week-02/W2-01/`.
+
+## AI-04 — W2-12
+
+**Công cụ:** ChatGPT — GPT-6.2
+
+**Prompt đã dùng:** Giải thích kiến thức DynamoDB, các thao tác PutItem, GetItem, UpdateItem, Partition Key, Atomic Counter và Conditional Write. Tạo bài kiểm tra kiến thức trước khi thực hành.
+
+**Nội dung AI tạo ra:** Giải thích các khái niệm DynamoDB, so sánh với cơ sở dữ liệu quan hệ, minh họa cơ chế Atomic Counter và tạo bài kiểm tra gồm 12 câu hỏi.
+
+**Phần em đã sửa và hoàn thiện:** Em tìm hiểu kiến thức, thực hiện bài kiểm tra với kết quả 8/12, xem lại các câu trả lời sai và vận dụng kiến thức vào quá trình triển khai DynamoDB.
+
+## AI-05 — W2-02
+
+**Công cụ:** ChatGPT — GPT-6.2
+
+**Prompt đã dùng:** Hướng dẫn triển khai bảng DynamoDB Orders, xây dựng logic nghiệp vụ và Repository bằng TypeScript, kiểm thử Atomic Counter, payload conflict và kết nối AWS thực tế.
+
+**Nội dung AI tạo ra:** Đề xuất cấu trúc mã nguồn, cung cấp mã nguồn tham khảo cho Order Service, Order Repository, unit test và integration test; hướng dẫn xử lý lỗi ESLint và Jest, cấu hình DynamoDB, thực hiện các lệnh AWS CLI và dọn dữ liệu thử nghiệm.
+
+**Phần em đã sửa và hoàn thiện:** Em trực tiếp bổ sung mã nguồn, cài đặt thư viện, sửa lỗi kiểm thử và chạy 14 unit test thành công. Em tạo bảng DynamoDB trên Learner Lab, kiểm tra mã hóa, cấu hình tags, thực hiện các thao tác đọc ghi bằng AWS CLI và kiểm thử Repository thông qua AWS SDK. Kết quả xác nhận bộ đếm tăng đúng khi ghi đồng thời, dữ liệu không bị ghi đè khi xảy ra payload conflict. Em lưu ảnh, logs và xóa các Item thử nghiệm sau khi kiểm tra.
+
+**Minh chứng:** [Issue #11](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/11), `src/services/`, `src/repositories/`, `tests/integration/orders.aws.cjs` và `evidence/week-02/W2-02/`.

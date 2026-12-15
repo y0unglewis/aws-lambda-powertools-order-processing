@@ -1,0 +1,29 @@
+=== W2-02 DynamoDB SDK Test ===
+Timestamp: 2026-12-15T07:59:23Z
+Account ID: 507796976785
+Region: us-east-1
+Node.js:
+v24.23.0
+npm:
+11.21.3
+Table: lambda-powertools-baseline-orders
+Order ID: W2-02-SDK-afb6980e-527c-48bf-9a0e-07c6f2e97085
+First save: PASS 1
+Duplicate save: PASS 2
+Concurrent saves: PASS [ 3, 4, 5 ]
+Payload conflict: PASS
+Final GetItem: PASS
+{
+  "orderId": "W2-02-SDK-afb6980e-527c-48bf-9a0e-07c6f2e97085",
+  "payloadFingerprint": "2300f07da6882cc74b00ef8ffc8d185fb529378d9c3734dfa2ae44f9ad7c8995",
+  "processedAt": "2026-12-15T07:59:24.610Z",
+  "processingCount": 5,
+  "productId": "PROD-001",
+  "quantity": 2,
+  "status": "PROCESSED",
+  "totalAmount": 300000,
+  "unitPrice": 150000
+}
+Test data cleanup: PASS
+=== ALL SDK TESTS PASSED ===
+Test exit code: 0
