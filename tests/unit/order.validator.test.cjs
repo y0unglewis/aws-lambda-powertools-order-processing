@@ -1,7 +1,7 @@
-
 const {
     isValidId,
-    isValidOrderInput
+    isValidOrderInput,
+    isValidOrderEvent
 } = require("../../dist/validators/order.validator.js");
 
 const order = {
@@ -71,6 +71,54 @@ describe("Kiểm tra dữ liệu đơn hàng", () => {
     test("Từ chối dữ liệu không phải object", () => {
         for (const value of [null, undefined, [], "order", 123]) {
             expect(isValidOrderInput(value)).toBe(false);
+        }
+    });
+
+});
+
+describe("Kiểm tra dữ liệu Order Event", () => {
+
+    const event = {
+        ...order,
+        schemaVersion: 1,
+        submittedAt: "2026-12-15T09:00:00.000Z"
+    };
+
+    test("Chấp nhận OrderEvent hợp lệ", () => {
+        expect(isValidOrderEvent(event)).toBe(true);
+    });
+
+    test("Từ chối schemaVersion không hợp lệ", () => {
+        for (const schemaVersion of [0, 2, "1", undefined]) {
+            expect(isValidOrderEvent({
+                ...event,
+                schemaVersion
+            })).toBe(false);
+        }
+    });
+
+    test("Từ chối submittedAt không hợp lệ", () => {
+        for (const submittedAt of ["", "invalid", null, 123]) {
+            expect(isValidOrderEvent({
+                ...event,
+                submittedAt
+            })).toBe(false);
+        }
+    });
+
+    test("Từ chối dữ liệu nghiệp vụ hoặc cấu trúc sai", () => {
+        expect(isValidOrderEvent({
+            ...event,
+            quantity: 0
+        })).toBe(false);
+
+        expect(isValidOrderEvent({
+            ...event,
+            totalAmount: 300000
+        })).toBe(false);
+
+        for (const value of [null, undefined, [], "order"]) {
+            expect(isValidOrderEvent(value)).toBe(false);
         }
     });
 

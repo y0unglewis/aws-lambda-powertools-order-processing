@@ -1,5 +1,4 @@
-
-import { OrderInput } from "../models/order";
+import { OrderInput, OrderEvent } from "../models/order";
 
 // Kiểm tra định dạng ID
 export function isValidId(value: unknown): value is string {
@@ -45,4 +44,31 @@ export function isValidOrderInput(
         && Number.isInteger(data.unitPrice)
         && data.unitPrice >= 0
         && data.unitPrice <= 10000000;
+}
+
+// Kiểm tra dữ liệu đơn hàng nhận từ SQS
+export function isValidOrderEvent(
+    value: unknown
+): value is OrderEvent {
+
+    if (
+        typeof value !== "object"
+        || value === null
+        || Array.isArray(value)
+    ) {
+        return false;
+    }
+
+    const data = value as Record<string, unknown>;
+
+    const {
+        schemaVersion,
+        submittedAt,
+        ...order
+    } = data;
+
+    return schemaVersion === 1
+        && typeof submittedAt === "string"
+        && Number.isFinite(Date.parse(submittedAt))
+        && isValidOrderInput(order);
 }
