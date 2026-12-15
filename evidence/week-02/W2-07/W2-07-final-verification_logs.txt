@@ -1,0 +1,85 @@
+507796976785
+Tue Dec 15 02:29:49 PM UTC 2026
+Region: us-east-1
+Queue: https://sqs.us-east-1.amazonaws.com/507796976785/lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+Queue: https://sqs.us-east-1.amazonaws.com/507796976785/lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+Order: W207-20261215142313-NORMAL
+{
+    "Item": {
+        "orderId": {
+            "S": "W207-20261215142313-NORMAL"
+        },
+        "payloadFingerprint": {
+            "S": "58b3d81fd25fdfbb53ddf71a5c6433f7f1f3714f9490d42b4236b5f900478757"
+        },
+        "processedAt": {
+            "S": "2026-12-15T14:23:15.750Z"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "quantity": {
+            "N": "2"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "unitPrice": {
+            "N": "150000"
+        }
+    }
+}
+Order: W207-20261215142313-DUP
+{
+    "Item": {
+        "orderId": {
+            "S": "W207-20261215142313-DUP"
+        },
+        "payloadFingerprint": {
+            "S": "b93b4134c3918ffecd48222a34cb3a604729f99a04503f29e0c852f0bfa0ddcf"
+        },
+        "processedAt": {
+            "S": "2026-12-15T14:23:19.073Z"
+        },
+        "processingCount": {
+            "N": "3"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "quantity": {
+            "N": "2"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "unitPrice": {
+            "N": "150000"
+        }
+    }
+}
+Order: W207-20261215142313-INVALID
+Order: W207-20261215142313-MISSING

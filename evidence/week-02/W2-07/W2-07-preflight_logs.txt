@@ -1,0 +1,91 @@
+{
+    "UserId": "AROAXMOYO6SIVWBZ7RHS5:user5770366=24110070@student.hcmute.edu.vn",
+    "Account": "507796976785",
+    "Arn": "arn:aws:sts::507796976785:assumed-role/voclabs/user5770366=24110070@student.hcmute.edu.vn"
+}
+Tue Dec 15 02:15:18 PM UTC 2026
+Region: us-east-1
+Git SHA: export GIT_SHA4e1b82fa7d135c10230b5f8ac6037bf19ec990d0
+API URL: https://2x0xbuiajg.execute-api.us-east-1.amazonaws.com
+{
+    "UUID": "102e1ffb-a393-4298-a876-27c6c3d2f155",
+    "BatchSize": 5,
+    "MaximumBatchingWindowInSeconds": 0,
+    "EventSourceArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-queue",
+    "MetricsConfig": {
+        "Metrics": []
+    },
+    "ScalingConfig": {
+        "MaximumConcurrency": 5
+    },
+    "FunctionArn": "arn:aws:lambda:us-east-1:507796976785:function:lambda-powertools-baseline-consumer",
+    "LastModified": "2026-12-15T10:41:37.340000+00:00",
+    "State": "Disabled",
+    "StateTransitionReason": "USER_INITIATED",
+    "FunctionResponseTypes": [],
+    "EventSourceMappingArn": "arn:aws:lambda:us-east-1:507796976785:event-source-mapping:102e1ffb-a393-4298-a876-27c6c3d2f155"
+}
+{
+    "Name": "lambda-powertools-baseline-api",
+    "Runtime": "nodejs22.x",
+    "Memory": 256,
+    "Timeout": 10,
+    "CodeSha256": "wIEahsB+/9oMxEj2a0VXAhh2nWTNdXFh/r/30LR3rpQ=",
+    "State": "Active"
+}
+{
+    "Name": "lambda-powertools-baseline-consumer",
+    "Runtime": "nodejs22.x",
+    "Memory": 256,
+    "Timeout": 10,
+    "CodeSha256": "lI+b6MvM8cDPuv/iRbzoU+P7dEeJHwHqkA6gc6L2OSE=",
+    "State": "Active"
+}
+Queue: https://sqs.us-east-1.amazonaws.com/507796976785/lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "QueueArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-queue",
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0",
+        "CreatedTimestamp": "1797323332",
+        "LastModifiedTimestamp": "1797323332",
+        "VisibilityTimeout": "60",
+        "MaximumMessageSize": "1048576",
+        "MessageRetentionPeriod": "345600",
+        "DelaySeconds": "0",
+        "Policy": "{\"Version\":\"2012-10-17\",\"Id\":\"__default_policy_ID\",\"Statement\":[{\"Sid\":\"__owner_statement\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::507796976785:root\"},\"Action\":\"SQS:*\",\"Resource\":\"arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-queue\"}]}",
+        "RedrivePolicy": "{\"deadLetterTargetArn\":\"arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-dlq\",\"maxReceiveCount\":5}",
+        "ReceiveMessageWaitTimeSeconds": "20",
+        "SqsManagedSseEnabled": "true"
+    }
+}
+Queue: https://sqs.us-east-1.amazonaws.com/507796976785/lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "QueueArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-dlq",
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0",
+        "CreatedTimestamp": "1797323163",
+        "LastModifiedTimestamp": "1797323408",
+        "VisibilityTimeout": "60",
+        "MaximumMessageSize": "1048576",
+        "MessageRetentionPeriod": "1209600",
+        "DelaySeconds": "0",
+        "Policy": "{\"Version\":\"2012-10-17\",\"Id\":\"__default_policy_ID\",\"Statement\":[{\"Sid\":\"__owner_statement\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::507796976785:root\"},\"Action\":\"SQS:*\",\"Resource\":\"arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-dlq\"}]}",
+        "RedriveAllowPolicy": "{\"redrivePermission\":\"byQueue\",\"sourceQueueArns\":[\"arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-queue\"]}",
+        "ReceiveMessageWaitTimeSeconds": "20",
+        "SqsManagedSseEnabled": "true"
+    }
+}
+{
+    "Name": "lambda-powertools-baseline-orders",
+    "Status": "ACTIVE",
+    "KeySchema": [
+        {
+            "AttributeName": "orderId",
+            "KeyType": "HASH"
+        }
+    ]
+}
