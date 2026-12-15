@@ -1,0 +1,30 @@
+=== W2-02 CLI Test Cleanup ===
+Timestamp: 2026-12-15T08:03:40Z
+Account ID: 507796976785
+Region: us-east-1
+{
+    "Attributes": {
+        "orderId": {
+            "S": "W2-02-CLI-20261215075031-27821"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "processingCount": {
+            "N": "3"
+        },
+        "quantity": {
+            "N": "2"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "status": {
+            "S": "PROCESSED"
+        }
+    }
+}
+CLI test data cleanup: PASS
