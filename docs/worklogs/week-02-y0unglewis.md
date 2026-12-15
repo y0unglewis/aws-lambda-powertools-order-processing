@@ -9,6 +9,8 @@
 | Mã phiên | Ngày | Mã nhiệm vụ | Phút thực tế | Công việc | Minh chứng |
 |---|---|---|---:|---|---|
 | w02-y0unglewis-001 | 2026-12-12 | W2-00 | 90 | Đọc Rubric, rà soát và điều chỉnh kế hoạch tuần 2–4, đồng bộ Issues và tài liệu dự án | [Issue #43](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/43) |
+| w02-y0unglewis-002 | 2026-12-15 | W2-12 | 60 | Ôn tập IAM, LabRole, PassRole, TypeScript và AWS SDK v3; thực hiện hai bài kiểm tra kiến thức (8/8 và 12/12) | Bài kiểm tra kiến thức |
+| w02-y0unglewis-003 | 2026-12-15 | W2-01 | 70 | Chuẩn bị môi trường lập trình, xây dựng model đơn hàng, kiểm thử local, kiểm tra Learner Lab, LabRole, Lambda Account Limits, Cost Explorer và kết thúc phiên Lab | [Issue #10](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/10), [Minh chứng](../../evidence/week-02/W2-01/) |
 
 Tính thời gian thực tế dành cho nghiên cứu, thảo luận với AI, soạn và điều chỉnh yêu cầu, đọc hiểu, rà soát, kiểm thử, sửa mã, nghiệm thu và hợp nhất PR. Chỉ loại trừ thời gian AI tự thực thi khi không trực tiếp tham gia và thời gian nghỉ. Không tính trùng, không lấy thời gian CI/commit làm giờ công; chỉ cộng số phút đã xác nhận. Chỉ ghi phút thực tế đã xác nhận (số nguyên dương). Mã phiên duy nhất, ví dụ `w01-login-001`. Ngày ISO YYYY-MM-DD; không dùng ký tự `|` trong ô. Nếu thiếu ngày/giờ, ghi tạm tại [PENDING.md](PENDING.md), không điền giả. Ghi theo **tuần thực tế thực hiện**, không mặc định theo mã nhiệm vụ. Tổng giờ tự động tính qua script; mục tiêu >=480 phút/tuần/sinh viên.
 
