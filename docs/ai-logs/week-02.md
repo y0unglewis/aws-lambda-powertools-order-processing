@@ -85,7 +85,7 @@
 
 **Công cụ:** ChatGPT — GPT-6.2
 
-**Prompt đã dùng (tóm tắt):** Giải thích kiến thức Lambda Handler, runtime validation và HTTP Status Code. Hướng dẫn xây dựng Lambda API tiếp nhận đơn hàng, gửi message vào SQS, truy vấn DynamoDB, kiểm thử local, đóng gói và triển khai trên AWS Learner Lab.
+**Prompt đã dùng:** Giải thích kiến thức Lambda Handler, runtime validation và HTTP Status Code. Hướng dẫn xây dựng Lambda API tiếp nhận đơn hàng, gửi message vào SQS, truy vấn DynamoDB, kiểm thử local, đóng gói và triển khai trên AWS Learner Lab.
 
 **Nội dung AI tạo ra:** Hướng dẫn xây dựng Order Validator, SQS Service, Lambda API Handler và các unit test; cung cấp lệnh đóng gói deployment ZIP, cấu hình Lambda và kiểm thử invocation bằng AWS CLI.
 
@@ -99,7 +99,7 @@
 
 **Công cụ:** ChatGPT — GPT-6.2
 
-**Prompt đã dùng (tóm tắt):** Hướng dẫn xây dựng Lambda Consumer phiên bản Baseline, tái sử dụng Order Repository và Order Validator, viết unit test, triển khai Lambda, cấu hình SQS Event Source Mapping và kiểm thử luồng xử lý đơn hàng trên AWS.
+**Prompt đã dùng:** Hướng dẫn xây dựng Lambda Consumer phiên bản Baseline, tái sử dụng Order Repository và Order Validator, viết unit test, triển khai Lambda, cấu hình SQS Event Source Mapping và kiểm thử luồng xử lý đơn hàng trên AWS.
 
 **Nội dung AI tạo ra:** Cung cấp mã nguồn Order Event Validator, Consumer Handler, unit test, hướng dẫn đóng gói và triển khai Lambda, cấu hình SQS Trigger và script AWS CLI kiểm thử tích hợp.
 
@@ -113,10 +113,19 @@
 
 **Công cụ:** ChatGPT — GPT-6.2
 
-**Prompt đã dùng (tóm tắt):** Hướng dẫn kiểm tra tài nguyên sau khi khởi động lại Learner Lab, triển khai API Gateway HTTP API, cấu hình IAM Authorization, kiểm thử endpoint và chuẩn bị script tự động đóng gói, triển khai và cleanup Baseline.
+**Prompt đã dùng:** Hướng dẫn kiểm tra tài nguyên sau khi khởi động lại Learner Lab, triển khai API Gateway HTTP API, cấu hình IAM Authorization, kiểm thử endpoint và chuẩn bị script tự động đóng gói, triển khai và cleanup Baseline.
 
 **Nội dung AI tạo ra:** Cung cấp lệnh AWS CLI tạo HTTP API, Lambda Integration, Routes, Stage và Invoke Permission; script Python ký request bằng SigV4; script đóng gói Lambda, triển khai, kiểm tra cấu hình và cleanup tài nguyên; hướng dẫn cập nhật README.
 
 **Phần em đã sửa và hoàn thiện:** Em trực tiếp kiểm tra tài nguyên và chi phí sau khi khởi động lại Learner Lab, triển khai HTTP API và cấu hình ba route sử dụng AWS_IAM. Em thực hiện sáu trường hợp kiểm thử HTTP thành công, xác minh request không có xác thực bị từ chối và request có chữ ký hợp lệ được xử lý đúng. Em bổ sung script automation vào dự án và kiểm chứng cấu hình Baseline trên AWS. Quy trình tái triển khai và cleanup tự động toàn bộ chưa được thực hiện.
 
 **Minh chứng:** [Issue #15](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/15), `scripts/package_baseline.py`, `scripts/baseline_aws.py`, `README.md` và `evidence/week-02/W2-06/`.
+
+### W2-07 — Kiểm thử toàn bộ luồng phiên bản cơ sở trên AWS
+
+- **Công cụ AI:** ChatGPT.
+- **Phiên bản/model:** GPT-6.2.
+- **Prompt đã dùng:** Hướng dẫn thực hiện kiểm thử end-to-end phiên bản Baseline trên AWS Learner Lab, bao gồm kiểm thử đơn hàng hợp lệ, dữ liệu đầu vào không hợp lệ, truy vấn đơn hàng và xử lý trùng. Hướng dẫn lưu ảnh và logs làm minh chứng.
+- **Nội dung AI tạo ra:** Script Python kiểm thử HTTP API sử dụng AWS IAM SigV4 Authentication, các câu lệnh AWS CLI để kiểm tra tài nguyên, kích hoạt SQS Event Source Mapping, truy vấn DynamoDB, thu thập CloudWatch Logs và xác minh trạng thái Orders Queue, DLQ. Hướng dẫn khắc phục lỗi biến môi trường GIT_SHA.
+- **Phần bạn đã sửa/hoàn thiện:** Trực tiếp thực hiện các bước kiểm thử trên AWS Learner Lab, thiết lập biến môi trường, khắc phục lỗi GIT_SHA theo hướng dẫn, kiểm tra kết quả trên DynamoDB và CloudWatch, đối chiếu số lần xử lý đơn hàng và thu thập ảnh, logs thực tế.
+- **Minh chứng:** `scripts/test_baseline_e2e.py`, `evidence/week-02/W2-07/`.
