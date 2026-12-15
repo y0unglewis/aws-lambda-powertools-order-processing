@@ -78,3 +78,17 @@
 **Phần em đã sửa và hoàn thiện:** Em trực tiếp tạo hai queue trên AWS Console, cấu hình mã hóa SSE-SQS, retention, Visibility Timeout, tags và liên kết DLQ. Em thực hiện kiểm thử bằng CloudShell, đối chiếu nội dung message gửi và nhận, xóa message thử nghiệm, lưu ảnh và logs minh chứng.
 
 **Minh chứng:** [Issue #12](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/12) và `evidence/week-02/W2-03/`.
+
+## AI-08 — W2-04
+
+**Ngày:** 2026-12-15
+
+**Công cụ:** ChatGPT — GPT-6.2
+
+**Prompt đã dùng (tóm tắt):** Giải thích kiến thức Lambda Handler, runtime validation và HTTP Status Code. Hướng dẫn xây dựng Lambda API tiếp nhận đơn hàng, gửi message vào SQS, truy vấn DynamoDB, kiểm thử local, đóng gói và triển khai trên AWS Learner Lab.
+
+**Nội dung AI tạo ra:** Hướng dẫn xây dựng Order Validator, SQS Service, Lambda API Handler và các unit test; cung cấp lệnh đóng gói deployment ZIP, cấu hình Lambda và kiểm thử invocation bằng AWS CLI.
+
+**Phần em đã sửa và hoàn thiện:** Em trực tiếp tạo các file mã nguồn, cài đặt AWS SDK, đọc hiểu các chức năng và sửa lỗi ESLint liên quan đến Buffer và console. Em thực hiện kiểm thử local với 37 unit test thành công. Em đóng gói mã nguồn, triển khai Lambda Node.js 22.x bằng LabRole, cấu hình environment variables, memory, timeout, reserved concurrency và tags. Em điều chỉnh Test Event, kiểm thử các chức năng tiếp nhận và truy vấn đơn hàng, xác minh message trong SQS, kiểm tra CloudWatch Logs và cleanup dữ liệu thử nghiệm. Trong quá trình triển khai, tài khoản Learner Lab bị giới hạn quyền iam:GetPolicy nhưng các thao tác nghiệp vụ của Lambda vẫn hoạt động thành công.
+
+**Minh chứng:** [Issue #13](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/13), `src/handlers/`, `src/validators/`, `src/services/sqs.service.ts`, `tests/unit/` và `evidence/week-02/W2-04/`.

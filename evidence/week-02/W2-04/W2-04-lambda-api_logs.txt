@@ -1,0 +1,86 @@
+=== W2-04 Lambda API Test ===
+Timestamp: 2026-12-15T09:33:17Z
+Account ID: 507796976785
+Region: us-east-1
+Test Order ID: W2-04-API-20261215093318-22606
+
+=== GET health ===
+Event: {"version":"2.0","routeKey":"GET /health","isBase64Encoded":false}
+{
+    "StatusCode": 200,
+    "ExecutedVersion": "$LATEST"
+}
+{"statusCode":200,"headers":{"content-type":"application/json"},"body":"{\"status\":\"OK\"}"}
+GET health: PASS
+
+=== POST invalid order ===
+Event: {"version":"2.0","routeKey":"POST /orders","isBase64Encoded":false,"body":"{\"orderId\":\"W2-04-API-20261215093318-22606\",\"productId\":\"PROD-001\",\"quantity\":0,\"unitPrice\":150000}"}
+{
+    "StatusCode": 200,
+    "ExecutedVersion": "$LATEST"
+}
+{"statusCode":400,"headers":{"content-type":"application/json"},"body":"{\"message\":\"Invalid order input.\"}"}
+POST invalid order: PASS
+
+=== POST valid order ===
+Event: {"version":"2.0","routeKey":"POST /orders","isBase64Encoded":false,"body":"{\"orderId\":\"W2-04-API-20261215093318-22606\",\"productId\":\"PROD-001\",\"quantity\":2,\"unitPrice\":150000}"}
+{
+    "StatusCode": 200,
+    "ExecutedVersion": "$LATEST"
+}
+{"statusCode":202,"headers":{"content-type":"application/json"},"body":"{\"orderId\":\"W2-04-API-20261215093318-22606\",\"status\":\"ACCEPTED\"}"}
+POST valid order: PASS
+
+=== Verify SQS message ===
+{
+  "Messages": [
+    {
+      "MessageId": "b64afc74-ff02-4657-8e17-8d643fc8c429",
+      "MD5OfBody": "54dbc3c8cf8c5b6bb0d565092a6c4fba",
+      "Body": "{\"orderId\":\"W2-04-API-20261215093318-22606\",\"productId\":\"PROD-001\",\"quantity\":2,\"unitPrice\":150000,\"schemaVersion\":1,\"submittedAt\":\"2026-12-15T09:33:21.810Z\"}",
+      "Attributes": {
+        "ApproximateReceiveCount": "1"
+      }
+    }
+  ]
+}
+SQS message verification: PASS
+SQS test message cleanup: PASS
+
+=== GET missing order ===
+Event: {"version":"2.0","routeKey":"GET /orders/{orderId}","isBase64Encoded":false,"pathParameters":{"orderId":"W2-04-API-20261215093318-22606"}}
+{
+    "StatusCode": 200,
+    "ExecutedVersion": "$LATEST"
+}
+{"statusCode":404,"headers":{"content-type":"application/json"},"body":"{\"message\":\"Order not found.\"}"}
+GET missing order: PASS
+
+=== Seed DynamoDB test item ===
+DynamoDB test item created.
+
+=== GET existing order ===
+Event: {"version":"2.0","routeKey":"GET /orders/{orderId}","isBase64Encoded":false,"pathParameters":{"orderId":"W2-04-API-20261215093318-22606"}}
+{
+    "StatusCode": 200,
+    "ExecutedVersion": "$LATEST"
+}
+{"statusCode":200,"headers":{"content-type":"application/json"},"body":"{\"orderId\":\"W2-04-API-20261215093318-22606\",\"productId\":\"PROD-001\",\"quantity\":2,\"unitPrice\":150000,\"totalAmount\":300000,\"status\":\"PROCESSED\",\"processedAt\":\"2026-12-15T09:33:18Z\"}"}
+GET existing order: PASS
+GET response body verification: PASS
+
+=== Cleanup DynamoDB test item ===
+
+=== GET after cleanup ===
+Event: {"version":"2.0","routeKey":"GET /orders/{orderId}","isBase64Encoded":false,"pathParameters":{"orderId":"W2-04-API-20261215093318-22606"}}
+{
+    "StatusCode": 200,
+    "ExecutedVersion": "$LATEST"
+}
+{"statusCode":404,"headers":{"content-type":"application/json"},"body":"{\"message\":\"Order not found.\"}"}
+GET after cleanup: PASS
+DynamoDB test item cleanup: PASS
+
+=== ALL LAMBDA API TESTS PASSED ===
+Finished: 2026-12-15T09:33:28Z
+Test exit code: 0
