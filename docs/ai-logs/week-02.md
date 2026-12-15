@@ -92,3 +92,17 @@
 **Phần em đã sửa và hoàn thiện:** Em trực tiếp tạo các file mã nguồn, cài đặt AWS SDK, đọc hiểu các chức năng và sửa lỗi ESLint liên quan đến Buffer và console. Em thực hiện kiểm thử local với 37 unit test thành công. Em đóng gói mã nguồn, triển khai Lambda Node.js 22.x bằng LabRole, cấu hình environment variables, memory, timeout, reserved concurrency và tags. Em điều chỉnh Test Event, kiểm thử các chức năng tiếp nhận và truy vấn đơn hàng, xác minh message trong SQS, kiểm tra CloudWatch Logs và cleanup dữ liệu thử nghiệm. Trong quá trình triển khai, tài khoản Learner Lab bị giới hạn quyền iam:GetPolicy nhưng các thao tác nghiệp vụ của Lambda vẫn hoạt động thành công.
 
 **Minh chứng:** [Issue #13](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/13), `src/handlers/`, `src/validators/`, `src/services/sqs.service.ts`, `tests/unit/` và `evidence/week-02/W2-04/`.
+
+## AI-09 — W2-05
+
+**Ngày:** 2026-12-15
+
+**Công cụ:** ChatGPT — GPT-6.2
+
+**Prompt đã dùng (tóm tắt):** Hướng dẫn xây dựng Lambda Consumer phiên bản Baseline, tái sử dụng Order Repository và Order Validator, viết unit test, triển khai Lambda, cấu hình SQS Event Source Mapping và kiểm thử luồng xử lý đơn hàng trên AWS.
+
+**Nội dung AI tạo ra:** Cung cấp mã nguồn Order Event Validator, Consumer Handler, unit test, hướng dẫn đóng gói và triển khai Lambda, cấu hình SQS Trigger và script AWS CLI kiểm thử tích hợp.
+
+**Phần em đã sửa và hoàn thiện:** Em xây dựng Consumer Handler, bổ sung kiểm tra schema của Order Event và thực hiện kiểm thử local với 48 unit test thành công. Em triển khai Lambda Consumer bằng LabRole, cấu hình timeout, memory, reserved concurrency và SQS Event Source Mapping. Trong quá trình kiểm thử, script CLI ban đầu gặp lỗi do DynamoDB trả về output rỗng khi Item chưa tồn tại. Em xác định nguyên nhân cùng AI, điều chỉnh lệnh GetItem để trả về ConsumedCapacity và chạy lại thành công. Em kiểm tra dữ liệu được Consumer ghi vào DynamoDB, xác minh processingCount, truy vấn đơn hàng, kiểm tra CloudWatch Logs và cleanup dữ liệu thử nghiệm.
+
+**Minh chứng:** [Issue #14](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/14), `src/handlers/consumer.handler.ts`, `src/validators/order.validator.ts`, `tests/unit/` và `evidence/week-02/W2-05/`.
