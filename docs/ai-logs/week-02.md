@@ -56,3 +56,25 @@
 **Phần em đã sửa và hoàn thiện:** Em trực tiếp bổ sung mã nguồn, cài đặt thư viện, sửa lỗi kiểm thử và chạy 14 unit test thành công. Em tạo bảng DynamoDB trên Learner Lab, kiểm tra mã hóa, cấu hình tags, thực hiện các thao tác đọc ghi bằng AWS CLI và kiểm thử Repository thông qua AWS SDK. Kết quả xác nhận bộ đếm tăng đúng khi ghi đồng thời, dữ liệu không bị ghi đè khi xảy ra payload conflict. Em lưu ảnh, logs và xóa các Item thử nghiệm sau khi kiểm tra.
 
 **Minh chứng:** [Issue #11](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/11), `src/services/`, `src/repositories/`, `tests/integration/orders.aws.cjs` và `evidence/week-02/W2-02/`.
+
+## AI-06 — W2-12
+
+**Công cụ:** ChatGPT — GPT-6.2
+
+**Prompt đã dùng:** Giải thích kiến thức Amazon SQS, Standard Queue, FIFO Queue, Visibility Timeout, Batch Size và Dead Letter Queue. Tạo bài kiểm tra kiến thức trước khi thực hành.
+
+**Nội dung AI tạo ra:** Giải thích cơ chế xử lý message bất đồng bộ, vòng đời message, cơ chế retry và DLQ; tạo bài kiểm tra gồm 8 câu hỏi.
+
+**Phần em đã sửa và hoàn thiện:** Em tìm hiểu kiến thức, thực hiện bài kiểm tra với kết quả 6/8, xem lại sự khác biệt giữa Lambda Timeout, Visibility Timeout, Batch Size và maxReceiveCount.
+
+## AI-07 — W2-03
+
+**Công cụ:** ChatGPT — GPT-6.2
+
+**Prompt đã dùng:** Hướng dẫn triển khai SQS Standard và Dead Letter Queue trên Learner Lab theo kiến trúc đồ án; kiểm tra cấu hình, mã hóa, tags và thực hiện gửi, nhận, xóa message bằng AWS CLI.
+
+**Nội dung AI tạo ra:** Đề xuất cấu hình Source Queue và DLQ, hướng dẫn thiết lập Redrive Policy và Redrive Allow Policy, cung cấp các lệnh AWS CLI kiểm tra cấu hình và kiểm thử message.
+
+**Phần em đã sửa và hoàn thiện:** Em trực tiếp tạo hai queue trên AWS Console, cấu hình mã hóa SSE-SQS, retention, Visibility Timeout, tags và liên kết DLQ. Em thực hiện kiểm thử bằng CloudShell, đối chiếu nội dung message gửi và nhận, xóa message thử nghiệm, lưu ảnh và logs minh chứng.
+
+**Minh chứng:** [Issue #12](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/12) và `evidence/week-02/W2-03/`.
