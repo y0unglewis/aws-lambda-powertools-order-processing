@@ -1,0 +1,39 @@
+=== W2-06 HTTP API Test ===
+Time: 2026-12-15T13:25:05.658724+00:00
+Account ID: 507796976785
+Region: us-east-1
+API endpoint: https://2x0xbuiajg.execute-api.us-east-1.amazonaws.com
+
+=== Unsigned GET health ===
+HTTP status: 403
+Response: {"message":"Forbidden"}
+Unsigned GET health: PASS
+
+=== Unsigned POST orders ===
+HTTP status: 403
+Response: {"message":"Forbidden"}
+Unsigned POST orders: PASS
+
+=== Unsigned GET order ===
+HTTP status: 403
+Response: {"message":"Forbidden"}
+Unsigned GET order: PASS
+
+=== Signed GET health ===
+HTTP status: 200
+Response: {"status":"OK"}
+Signed GET health: PASS
+
+=== Signed POST invalid order ===
+HTTP status: 400
+Response: {"message":"Invalid order input."}
+Signed POST invalid order: PASS
+
+=== Signed GET missing order ===
+HTTP status: 404
+Response: {"message":"Order not found."}
+Signed GET missing order: PASS
+
+=== ALL HTTP API TESTS PASSED ===
+Finished: 2026-12-15T13:25:06.943695+00:00
+Test exit code: 0

@@ -27,8 +27,6 @@ Hai phiên bản cơ sở (Baseline) và cải tiến (Improved) được thiế
 - [Danh sách nhiệm vụ (Issues)](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues) · [Tiến độ theo tuần (Milestones)](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/milestones)
 - [Tổng hợp giờ công đã xác nhận](docs/worklogs/SUMMARY.md) · [Lịch báo cáo](docs/REPORT_SCHEDULE.md) · [Minh chứng tuần 1](evidence/week-01/learner-lab/)
 
-Tuần 1: **550 phút (9 giờ 10 phút)**, báo cáo đã được GVHD duyệt. Giờ công được tổng hợp từ nhật ký thực tế; yêu cầu tối thiểu 8 giờ mỗi tuần. Trạng thái Issue và nhật ký được theo dõi riêng, không lấy số giờ dự kiến làm số giờ thực tế.
-
 ## Thiết lập, triển khai và dọn dẹp
 
 Xem [môi trường phát triển](docs/setup/ENVIRONMENT.md) để cài đặt và kiểm thử local. Hướng dẫn triển khai và script/IaC sẽ được cập nhật khi hoàn thành W2-06, W3-09; chưa có bản triển khai được nghiệm thu. Xem [quy định Learner Lab](docs/AWS_LAB_RULES.md) về kiểm tra quyền, ngân sách và cleanup.
