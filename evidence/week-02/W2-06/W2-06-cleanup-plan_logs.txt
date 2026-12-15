@@ -1,0 +1,24 @@
+Time: 2026-12-15T13:44:43.561821+00:00
+Account ID: 507796976785
+Region: us-east-1
+CLEANUP PLAN (xóa dữ liệu thật của Baseline khi --apply):
+{
+  "resources": [
+    "api",
+    "api_fn",
+    "consumer",
+    "queue",
+    "dlq",
+    "table"
+  ],
+  "mappings": [
+    "102e1ffb-a393-4298-a876-27c6c3d2f155"
+  ],
+  "logGroups": [
+    "/aws/lambda/lambda-powertools-baseline-api",
+    "/aws/lambda/lambda-powertools-baseline-consumer"
+  ],
+  "skippedLogGroups": []
+}
+Dry run — chưa thay đổi tài nguyên.
+Exit code: 0

@@ -1,0 +1,58 @@
+=== W2-06 Resource Preflight ===
+Time: Tue Dec 15 07:56:46 PM +07 2026
+Region: us-east-1
+Account ID: 507796976785
+
+=== DynamoDB ===
+{
+    "Name": "lambda-powertools-baseline-orders",
+    "Status": "ACTIVE"
+}
+
+=== SQS ===
+{
+    "QueueUrls": [
+        "https://sqs.us-east-1.amazonaws.com/507796976785/lambda-powertools-baseline-dlq",
+        "https://sqs.us-east-1.amazonaws.com/507796976785/lambda-powertools-baseline-queue"
+    ]
+}
+
+=== Lambda ===
+[
+    {
+        "Name": "lambda-powertools-baseline-api",
+        "Runtime": "nodejs22.x",
+        "Timeout": 10,
+        "Memory": 256
+    },
+    {
+        "Name": "lambda-powertools-baseline-consumer",
+        "Runtime": "nodejs22.x",
+        "Timeout": 10,
+        "Memory": 256
+    }
+]
+
+=== SQS Event Source Mapping ===
+[
+    {
+        "UUID": "102e1ffb-a393-4298-a876-27c6c3d2f155",
+        "State": "Disabled",
+        "BatchSize": 5,
+        "MaximumConcurrency": 5
+    }
+]
+
+=== CloudWatch Log Groups ===
+[
+    {
+        "Name": "/aws/lambda/lambda-powertools-baseline-api",
+        "StoredBytes": 0
+    },
+    {
+        "Name": "/aws/lambda/lambda-powertools-baseline-consumer",
+        "StoredBytes": 0
+    }
+]
+
+=== Preflight finished ===

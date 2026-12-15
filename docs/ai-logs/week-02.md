@@ -106,3 +106,17 @@
 **Phần em đã sửa và hoàn thiện:** Em xây dựng Consumer Handler, bổ sung kiểm tra schema của Order Event và thực hiện kiểm thử local với 48 unit test thành công. Em triển khai Lambda Consumer bằng LabRole, cấu hình timeout, memory, reserved concurrency và SQS Event Source Mapping. Trong quá trình kiểm thử, script CLI ban đầu gặp lỗi do DynamoDB trả về output rỗng khi Item chưa tồn tại. Em xác định nguyên nhân cùng AI, điều chỉnh lệnh GetItem để trả về ConsumedCapacity và chạy lại thành công. Em kiểm tra dữ liệu được Consumer ghi vào DynamoDB, xác minh processingCount, truy vấn đơn hàng, kiểm tra CloudWatch Logs và cleanup dữ liệu thử nghiệm.
 
 **Minh chứng:** [Issue #14](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/14), `src/handlers/consumer.handler.ts`, `src/validators/order.validator.ts`, `tests/unit/` và `evidence/week-02/W2-05/`.
+
+## AI-10 — W2-06
+
+**Ngày:** 2026-12-15
+
+**Công cụ:** ChatGPT — GPT-6.2
+
+**Prompt đã dùng (tóm tắt):** Hướng dẫn kiểm tra tài nguyên sau khi khởi động lại Learner Lab, triển khai API Gateway HTTP API, cấu hình IAM Authorization, kiểm thử endpoint và chuẩn bị script tự động đóng gói, triển khai và cleanup Baseline.
+
+**Nội dung AI tạo ra:** Cung cấp lệnh AWS CLI tạo HTTP API, Lambda Integration, Routes, Stage và Invoke Permission; script Python ký request bằng SigV4; script đóng gói Lambda, triển khai, kiểm tra cấu hình và cleanup tài nguyên; hướng dẫn cập nhật README.
+
+**Phần em đã sửa và hoàn thiện:** Em trực tiếp kiểm tra tài nguyên và chi phí sau khi khởi động lại Learner Lab, triển khai HTTP API và cấu hình ba route sử dụng AWS_IAM. Em thực hiện sáu trường hợp kiểm thử HTTP thành công, xác minh request không có xác thực bị từ chối và request có chữ ký hợp lệ được xử lý đúng. Em bổ sung script automation vào dự án và kiểm chứng cấu hình Baseline trên AWS. Quy trình tái triển khai và cleanup tự động toàn bộ chưa được thực hiện.
+
+**Minh chứng:** [Issue #15](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/15), `scripts/package_baseline.py`, `scripts/baseline_aws.py`, `README.md` và `evidence/week-02/W2-06/`.
