@@ -1,0 +1,104 @@
+=== Timestamp (UTC) ===
+2026-12-15T02:41:25Z
+=== AWS CLI ===
+aws-cli/2.43.6 Python/3.14.10 Linux/6.1.192-240.417.amzn2023.x86_64 exec-env/CloudShell exe/x86_64.amzn.2023
+=== Account ID ===
+507796976785
+=== Region ===
+us-east-1
+=== LabRole ===
+{
+    "Role": {
+        "Path": "/",
+        "RoleName": "LabRole",
+        "RoleId": "AROAXMOYO6SI3IBIQ4ZVX",
+        "Arn": "arn:aws:iam::507796976785:role/LabRole",
+        "CreateDate": "2026-12-11T01:29:10+00:00",
+        "AssumeRolePolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Principal": {
+                        "Service": [
+                            "codedeploy.amazonaws.com",
+                            "secretsmanager.amazonaws.com",
+                            "codewhisperer.amazonaws.com",
+                            "ssm.amazonaws.com",
+                            "sqs.amazonaws.com",
+                            "logs.amazonaws.com",
+                            "cloudtrail.amazonaws.com",
+                            "elasticmapreduce.amazonaws.com",
+                            "glue.amazonaws.com",
+                            "ec2.amazonaws.com",
+                            "athena.amazonaws.com",
+                            "sagemaker.amazonaws.com",
+                            "ec2.application-autoscaling.amazonaws.com",
+                            "elasticloadbalancing.amazonaws.com",
+                            "deepracer.amazonaws.com",
+                            "eks-fargate-pods.amazonaws.com",
+                            "apigateway.amazonaws.com",
+                            "elasticfilesystem.amazonaws.com",
+                            "kms.amazonaws.com",
+                            "rekognition.amazonaws.com",
+                            "application-autoscaling.amazonaws.com",
+                            "eks.amazonaws.com",
+                            "cloudformation.amazonaws.com",
+                            "sns.amazonaws.com",
+                            "s3.amazonaws.com",
+                            "redshift.amazonaws.com",
+                            "ecs.amazonaws.com",
+                            "iotanalytics.amazonaws.com",
+                            "kinesis.amazonaws.com",
+                            "rds.amazonaws.com",
+                            "kinesisanalytics.amazonaws.com",
+                            "pipes.amazonaws.com",
+                            "databrew.amazonaws.com",
+                            "events.amazonaws.com",
+                            "servicecatalog.amazonaws.com",
+                            "backup.amazonaws.com",
+                            "cognito-idp.amazonaws.com",
+                            "dynamodb.amazonaws.com",
+                            "firehose.amazonaws.com",
+                            "codecommit.amazonaws.com",
+                            "forecast.amazonaws.com",
+                            "lambda.amazonaws.com",
+                            "batch.amazonaws.com",
+                            "scheduler.amazonaws.com",
+                            "autoscaling.amazonaws.com",
+                            "iotevents.amazonaws.com",
+                            "states.amazonaws.com",
+                            "iot.amazonaws.com",
+                            "resource-groups.amazonaws.com",
+                            "credentials.iot.amazonaws.com",
+                            "elasticbeanstalk.amazonaws.com",
+                            "ecs-tasks.amazonaws.com"
+                        ],
+                        "AWS": "arn:aws:iam::507796976785:role/LabRole"
+                    },
+                    "Action": "sts:AssumeRole"
+                }
+            ]
+        },
+        "Description": "",
+        "MaxSessionDuration": 3600,
+        "MaxSigninSessionDuration": 3600,
+        "Tags": [
+            {
+                "Key": "cloudlab",
+                "Value": "c240753a6036346l19065317t1w507796976785"
+            }
+        ],
+        "RoleLastUsed": {}
+    }
+}
+Exit code: 0
+=== Lambda Account Limits ===
+{
+    "TotalCodeSize": 322122547200,
+    "CodeSizeUnzipped": 262144000,
+    "CodeSizeZipped": 52428800,
+    "ConcurrentExecutions": 400,
+    "UnreservedConcurrentExecutions": 400
+}
+Exit code: 0
