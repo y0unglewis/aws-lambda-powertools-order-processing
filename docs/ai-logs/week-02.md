@@ -2,6 +2,8 @@
 
 - Công cụ: ChatGPT
 - Model: GPT-6.2
+- Các prompt được chuẩn hóa cách diễn đạt, giữ nguyên nội dung yêu cầu thực tế.
+- Ngày duyệt: 16/12/2026
 
 ## AI-01 — W2-00
 
@@ -121,13 +123,18 @@
 
 **Minh chứng:** [Issue #15](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/15), `scripts/package_baseline.py`, `scripts/baseline_aws.py`, `README.md` và `evidence/week-02/W2-06/`.
 
-### W2-07 — Kiểm thử toàn bộ luồng phiên bản cơ sở trên AWS
+## AI-11 — W2-07
 
 - **Công cụ AI:** ChatGPT.
+
 - **Phiên bản/model:** GPT-6.2.
+
 - **Prompt đã dùng:** Hướng dẫn thực hiện kiểm thử end-to-end phiên bản Baseline trên AWS Learner Lab, bao gồm kiểm thử đơn hàng hợp lệ, dữ liệu đầu vào không hợp lệ, truy vấn đơn hàng và xử lý trùng. Hướng dẫn lưu ảnh và logs làm minh chứng.
+
 - **Nội dung AI tạo ra:** Script Python kiểm thử HTTP API sử dụng AWS IAM SigV4 Authentication, các câu lệnh AWS CLI để kiểm tra tài nguyên, kích hoạt SQS Event Source Mapping, truy vấn DynamoDB, thu thập CloudWatch Logs và xác minh trạng thái Orders Queue, DLQ. Hướng dẫn khắc phục lỗi biến môi trường GIT_SHA.
+
 - **Phần bạn đã sửa/hoàn thiện:** Trực tiếp thực hiện các bước kiểm thử trên AWS Learner Lab, thiết lập biến môi trường, khắc phục lỗi GIT_SHA theo hướng dẫn, kiểm tra kết quả trên DynamoDB và CloudWatch, đối chiếu số lần xử lý đơn hàng và thu thập ảnh, logs thực tế.
+
 - **Minh chứng:** `scripts/test_baseline_e2e.py`, `evidence/week-02/W2-07/`.
 
 ## AI-12 — W2-08
@@ -185,3 +192,15 @@
 **Phần em đã sửa và hoàn thiện:** Em trực tiếp tích hợp mã nguồn, khắc phục lỗi ESLint, đóng gói và triển khai Lambda Consumer trên AWS Learner Lab. Em kiểm thử toàn bộ luồng API Gateway, SQS, Lambda và DynamoDB, xác minh TC01, TC02, TC03, TC04 và TC13. Em đối chiếu structured logs với dữ liệu DynamoDB, xác nhận ba message SQS khác nhau của cùng một đơn hàng chỉ thực hiện nghiệp vụ một lần. Em thu thập minh chứng, kiểm tra chi phí, xử lý lỗi cleanup preflight và vô hiệu hóa Event Source Mapping cuối phiên.
 
 **Minh chứng:** [Issue #23](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/23), `src/handlers/consumer.handler.ts`, `tests/unit/consumer.handler.test.cjs`, `scripts/test_baseline_e2e.py` và `evidence/week-02/W2-11/`.
+
+## AI-16 — Chuẩn bị báo cáo tuần 2
+
+**Ngày:** 2026-12-16
+
+**Công cụ:** ChatGPT — GPT-6.2
+
+**Prompt đã dùng:** Tổng hợp tiến độ tuần 2, đối chiếu Worklog, GitHub Issues, Pull Requests và minh chứng triển khai AWS. Chuẩn bị báo cáo theo quy định của giảng viên và cập nhật README.
+
+**Nội dung AI tạo ra:** Bản dự thảo báo cáo Markdown tuần 2, bảng tổng hợp công việc, kết quả kiểm thử Baseline và Improved, thống kê giờ công, kế hoạch tuần 3 và README cập nhật.
+
+**Phần em đã sửa và hoàn thiện:** Em cung cấp minh chứng thực tế, xác nhận thời gian làm việc của các nhiệm vụ, thực hiện kiểm thử và hợp nhất các PR. Em rà soát nội dung báo cáo trước khi nộp.
