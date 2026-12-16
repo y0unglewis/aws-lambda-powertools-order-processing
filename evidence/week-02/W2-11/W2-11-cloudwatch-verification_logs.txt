@@ -1,0 +1,44 @@
+=== W2-11 CLOUDWATCH VERIFICATION ===
+Account ID: 507796976785
+Wed Dec 16 06:31:41 AM UTC 2026
+Region: us-east-1
+Run ID: W211-20261216061931
+=== LOG GROUPS ===
+[
+    "/aws/lambda/lambda-powertools-baseline-api",
+    "/aws/lambda/lambda-powertools-baseline-consumer"
+]
+=== STRUCTURED LOGS ===
+[
+  {
+    "timestamp": 1797401977541,
+    "message": "{\"level\":\"INFO\",\"message\":\"Idempotent operation executed\",\"timestamp\":\"2026-12-16T06:19:37.540Z\",\"service\":\"order-processing\",\"sampling_rate\":0,\"xray_trace_id\":\"1-6b222d78-b3ce47e7bc40612136eb80e8\",\"orderId\":\"W211-20261216061931-NORMAL\",\"messageId\":\"dd49dd6b-ecd2-43e9-9dce-38f499b1d423\",\"runId\":\"W211-20261216061931\",\"attempt\":1,\"processingCount\":1,\"outcome\":\"EXECUTED\"}\n"
+  },
+  {
+    "timestamp": 1797401977566,
+    "message": "{\"level\":\"INFO\",\"message\":\"Order processing completed\",\"timestamp\":\"2026-12-16T06:19:37.566Z\",\"service\":\"order-processing\",\"sampling_rate\":0,\"xray_trace_id\":\"1-6b222d78-b3ce47e7bc40612136eb80e8\",\"orderId\":\"W211-20261216061931-NORMAL\",\"messageId\":\"dd49dd6b-ecd2-43e9-9dce-38f499b1d423\",\"runId\":\"W211-20261216061931\",\"attempt\":1,\"processingCount\":1,\"outcome\":\"SUCCESS\"}\n"
+  },
+  {
+    "timestamp": 1797401979706,
+    "message": "{\"level\":\"INFO\",\"message\":\"Idempotent operation executed\",\"timestamp\":\"2026-12-16T06:19:39.705Z\",\"service\":\"order-processing\",\"sampling_rate\":0,\"xray_trace_id\":\"1-6b222d7b-3802a4dc6daec27ff34cd4f9\",\"orderId\":\"W211-20261216061931-DUP\",\"messageId\":\"5b287ad9-77dd-404f-8685-37016e4235f3\",\"runId\":\"W211-20261216061931\",\"attempt\":1,\"processingCount\":1,\"outcome\":\"EXECUTED\"}\n"
+  },
+  {
+    "timestamp": 1797401979725,
+    "message": "{\"level\":\"INFO\",\"message\":\"Order processing completed\",\"timestamp\":\"2026-12-16T06:19:39.725Z\",\"service\":\"order-processing\",\"sampling_rate\":0,\"xray_trace_id\":\"1-6b222d7b-3802a4dc6daec27ff34cd4f9\",\"orderId\":\"W211-20261216061931-DUP\",\"messageId\":\"5b287ad9-77dd-404f-8685-37016e4235f3\",\"runId\":\"W211-20261216061931\",\"attempt\":1,\"processingCount\":1,\"outcome\":\"SUCCESS\"}\n"
+  },
+  {
+    "timestamp": 1797401992408,
+    "message": "{\"level\":\"INFO\",\"message\":\"Order processing completed\",\"timestamp\":\"2026-12-16T06:19:52.407Z\",\"service\":\"order-processing\",\"sampling_rate\":0,\"xray_trace_id\":\"1-6b222d88-ef3c6d3bdf22a90a3a90fbdd\",\"orderId\":\"W211-20261216061931-DUP\",\"messageId\":\"8cf76113-38fa-4121-a8a0-8d03c6c2aa20\",\"runId\":\"W211-20261216061931\",\"attempt\":1,\"processingCount\":1,\"outcome\":\"SUCCESS\"}\n"
+  },
+  {
+    "timestamp": 1797401992466,
+    "message": "{\"level\":\"INFO\",\"message\":\"Order processing completed\",\"timestamp\":\"2026-12-16T06:19:52.466Z\",\"service\":\"order-processing\",\"sampling_rate\":0,\"xray_trace_id\":\"1-6b222d88-af64fac26c4e9d75226ecc09\",\"orderId\":\"W211-20261216061931-DUP\",\"messageId\":\"a1cccdf8-8667-49c6-abfc-d838cc762c2d\",\"runId\":\"W211-20261216061931\",\"attempt\":1,\"processingCount\":1,\"outcome\":\"SUCCESS\"}\n"
+  },
+  {
+    "timestamp": 1797402002827,
+    "message": "{\"level\":\"ERROR\",\"message\":\"Order processing failed\",\"timestamp\":\"2026-12-16T06:20:02.827Z\",\"service\":\"order-processing\",\"sampling_rate\":0,\"xray_trace_id\":\"1-6b222d92-6929a5974e5ba08d312b185b\",\"orderId\":\"W211-20261216061931-DUP\",\"messageId\":\"W211-20261216061931-DIRECT-CONFLICT\",\"runId\":\"W211-20261216061931\",\"errorType\":\"IdempotencyValidationError\",\"outcome\":\"FAILED\"}\n"
+  }
+]
+true
+=== CLOUDWATCH LOGS FOUND ===
+Exit code: 0

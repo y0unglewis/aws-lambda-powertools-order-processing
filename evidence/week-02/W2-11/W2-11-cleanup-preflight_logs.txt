@@ -1,0 +1,88 @@
+=== W2-11 CLEANUP PREFLIGHT ===
+Account ID: 507796976785
+Wed Dec 16 06:39:32 AM UTC 2026
+Region: us-east-1
+Run ID: W211-20261216061931
+Git SHA: f8765e70ad86da75d1b9e4d856e8d998353c4525
+=== VERIFY QUEUES ===
+Queue: lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+true
+Queue: lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+true
+=== IDEMPOTENCY TABLE ===
+{
+    "Name": "lambda-powertools-improved-idempotency",
+    "Status": "ACTIVE",
+    "Arn": "arn:aws:dynamodb:us-east-1:507796976785:table/lambda-powertools-improved-idempotency"
+}
+{
+    "Tags": [
+        {
+            "Key": "Variant",
+            "Value": "improved"
+        },
+        {
+            "Key": "Project",
+            "Value": "lambda-powertools-order-processing"
+        },
+        {
+            "Key": "Owner",
+            "Value": "y0unglewis"
+        },
+        {
+            "Key": "Environment",
+            "Value": "lab"
+        }
+    ]
+}
+true
+=== VERIFY LOG GROUP TAGS ===
+Log group: /aws/lambda/lambda-powertools-baseline-api
+{
+    "tags": {}
+}
+Log group: /aws/lambda/lambda-powertools-baseline-consumer
+{
+    "tags": {}
+}
+=== CLEANUP DRY RUN ===
+Time: 2026-12-16T06:39:37.611378+00:00
+Account ID: 507796976785
+Region: us-east-1
+CLEANUP PLAN (xóa dữ liệu thật của Baseline khi --apply):
+{
+  "resources": [
+    "api",
+    "api_fn",
+    "consumer",
+    "queue",
+    "dlq",
+    "table"
+  ],
+  "mappings": [
+    "102e1ffb-a393-4298-a876-27c6c3d2f155"
+  ],
+  "logGroups": [
+    "/aws/lambda/lambda-powertools-baseline-api",
+    "/aws/lambda/lambda-powertools-baseline-consumer"
+  ],
+  "skippedLogGroups": []
+}
+Dry run — chưa thay đổi tài nguyên.
+=== CLEANUP PREFLIGHT PASS ===
+No resources deleted.
+Exit code: 0

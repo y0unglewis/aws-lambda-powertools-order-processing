@@ -171,3 +171,17 @@
 **Phần em đã sửa và hoàn thiện:** Em trực tiếp tích hợp mã nguồn, khắc phục lỗi ESLint, thực hiện kiểm thử local và đóng gói Lambda. Em tạo bảng DynamoDB Idempotency, xác minh encryption, TTL và tags, triển khai Lambda Consumer trên AWS Learner Lab. Em thực hiện kiểm thử đơn hàng gửi trùng, đơn hàng khác ID và payload conflict, đối chiếu dữ liệu DynamoDB với CloudWatch Logs. Kết quả xác nhận đơn hàng gửi trùng ba lần chỉ thực hiện nghiệp vụ một lần. Em thu thập ảnh, logs thực tế và kích hoạt lại Event Source Mapping sau khi kiểm thử thành công.
 
 **Minh chứng:** [Issue #19](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/19), `src/repositories/order.repository.ts`, `src/handlers/consumer.handler.ts`, `tests/unit/order.repository.test.cjs`, `scripts/package_baseline.py` và `evidence/week-02/W2-10/`.
+
+## AI-15 — W2-11
+
+**Ngày:** 2026-12-16
+
+**Công cụ:** ChatGPT — GPT-6.2
+
+**Prompt đã dùng:** Hướng dẫn tích hợp AWS Lambda Powertools Logger vào Lambda Consumer đã sử dụng Idempotency, bổ sung structured logging và xử lý lỗi an toàn. Triển khai và kiểm thử toàn bộ luồng xử lý đơn hàng trên AWS Learner Lab, tái sử dụng mã nguồn và công cụ hiện có.
+
+**Nội dung AI tạo ra:** Mã nguồn tích hợp Logger, cấu hình correlation theo orderId, messageId, runId, attempt và outcome. Hỗ trợ xử lý lỗi Idempotency nhằm tránh ghi dữ liệu existingRecord, cập nhật unit test và script kiểm thử E2E. Cung cấp các lệnh triển khai, xác minh artifact, thu thập CloudWatch Logs, kiểm tra chi phí và dừng hoạt động cuối phiên.
+
+**Phần em đã sửa và hoàn thiện:** Em trực tiếp tích hợp mã nguồn, khắc phục lỗi ESLint, đóng gói và triển khai Lambda Consumer trên AWS Learner Lab. Em kiểm thử toàn bộ luồng API Gateway, SQS, Lambda và DynamoDB, xác minh TC01, TC02, TC03, TC04 và TC13. Em đối chiếu structured logs với dữ liệu DynamoDB, xác nhận ba message SQS khác nhau của cùng một đơn hàng chỉ thực hiện nghiệp vụ một lần. Em thu thập minh chứng, kiểm tra chi phí, xử lý lỗi cleanup preflight và vô hiệu hóa Event Source Mapping cuối phiên.
+
+**Minh chứng:** [Issue #23](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/23), `src/handlers/consumer.handler.ts`, `tests/unit/consumer.handler.test.cjs`, `scripts/test_baseline_e2e.py` và `evidence/week-02/W2-11/`.

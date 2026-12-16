@@ -1,0 +1,51 @@
+=== W2-11 DEPLOY LOGGER ===
+Account ID: 507796976785
+Wed Dec 16 06:17:03 AM UTC 2026
+Region: us-east-1
+Git SHA: f8765e70ad86da75d1b9e4d856e8d998353c4525
+Expected CodeSHA256: ip7OySxw54WPQCGN9OxLxe6lhJ7yuzKFU21Z01gUn94=
+=== VERIFY ARTIFACT ===
+Artifact SHA256: PASS
+=== VERIFY CURRENT CONSUMER ===
+true
+=== VERIFY MAPPING ===
+true
+=== VERIFY QUEUES ===
+Queue: lambda-powertools-baseline-queue
+true
+Queue: lambda-powertools-baseline-dlq
+true
+=== DISABLE MAPPING ===
+=== UPDATE CONSUMER CODE ===
+{
+    "Name": "lambda-powertools-baseline-consumer",
+    "CodeSHA256": "ip7OySxw54WPQCGN9OxLxe6lhJ7yuzKFU21Z01gUn94=",
+    "Status": "InProgress"
+}
+=== CONFIGURE LOGGER ===
+{
+    "Name": "lambda-powertools-baseline-consumer",
+    "Status": "InProgress"
+}
+=== VERIFY DEPLOYMENT ===
+{
+    "Name": "lambda-powertools-baseline-consumer",
+    "Runtime": "nodejs22.x",
+    "Memory": 256,
+    "Timeout": 10,
+    "State": "Active",
+    "Status": "Successful",
+    "CodeSHA256": "ip7OySxw54WPQCGN9OxLxe6lhJ7yuzKFU21Z01gUn94=",
+    "Variables": {
+        "POWERTOOLS_LOGGER_LOG_EVENT": "false",
+        "POWERTOOLS_LOG_LEVEL": "INFO",
+        "ORDERS_TABLE_NAME": "lambda-powertools-baseline-orders",
+        "IDEMPOTENCY_TABLE_NAME": "lambda-powertools-improved-idempotency"
+    }
+}
+true
+=== ENABLE MAPPING ===
+"Enabling"
+Mapping: Enabled
+=== W2-11 DEPLOY PASS ===
+Exit code: 0
