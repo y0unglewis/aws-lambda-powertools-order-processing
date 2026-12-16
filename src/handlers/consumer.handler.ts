@@ -1,4 +1,5 @@
-import type { Context, SQSEvent } from "aws-lambda";
+import type { Context, SQSEvent, SQSRecord } from "aws-lambda";
+import type { Logger } from "@aws-lambda-powertools/logger";
 
 import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
 import { DynamoDBDocumentClient } from "@aws-sdk/lib-dynamodb";
@@ -7,18 +8,92 @@ import { makeIdempotent } from "@aws-lambda-powertools/idempotency";
 import { DynamoDBPersistenceLayer } from "@aws-lambda-powertools/idempotency/dynamodb";
 
 import { OrderRepository } from "../repositories/order.repository";
-import { OrderInput } from "../models/order";
-import { isValidOrderEvent } from "../validators/order.validator";
+import { OrderInput, ProcessedOrder } from "../models/order";
+import { isValidId, isValidOrderEvent } from "../validators/order.validator";
 import { validateLabRegion } from "../config/region";
-import { createIdempotencyConfig } from "../config/powertools";
+
+import {
+    createIdempotencyConfig,
+    createLogger
+} from "../config/powertools";
+
+type LogFields = {
+    orderId: string | null;
+    messageId: string | null;
+    runId: string | null;
+    attempt: number | null;
+};
+
+interface OrderProcessor {
+    save(
+        order: OrderInput,
+        fields: LogFields
+    ): Promise<ProcessedOrder>;
+}
+
+const logger = createLogger();
+
+// Lấy thông tin phục vụ truy vết từng SQS record
+function getLogFields(
+    record: SQSRecord,
+    orderId: string | null
+): LogFields {
+
+    const attempt = Number(
+        record.attributes?.ApproximateReceiveCount
+    );
+
+    const runId = orderId?.match(
+        /^(W\d{3}-\d{14})(?:-|$)/
+    )?.[1] ?? null;
+
+    return {
+        orderId,
+        messageId: isValidId(record.messageId)
+            ? record.messageId
+            : null,
+        runId,
+        attempt: Number.isInteger(attempt) && attempt > 0
+            ? attempt
+            : null
+    };
+}
+
+// Chỉ sử dụng tên lỗi đã xác định, không ghi lỗi gốc
+function getSafeErrorType(error: unknown): string {
+
+    const allowedTypes = [
+        "SyntaxError",
+        "IdempotencyValidationError",
+        "IdempotencyAlreadyInProgressError",
+        "IdempotencyPersistenceLayerError",
+        "ConditionalCheckFailedException",
+        "AccessDeniedException",
+        "ProvisionedThroughputExceededException",
+        "ThrottlingException"
+    ];
+
+    if (
+        error instanceof Error &&
+        allowedTypes.includes(error.name)
+    ) {
+        return error.name;
+    }
+
+    return "ProcessingError";
+}
 
 // Tạo Consumer để kiểm thử độc lập
 export function createConsumerHandler(
-    repository: Pick<OrderRepository, "save">
+    repository: OrderProcessor,
+    log: Pick<Logger, "info" | "error"> = logger
 ) {
+
     return async function (event: SQSEvent): Promise<void> {
 
         for (const record of event.Records) {
+
+            let fields = getLogFields(record, null);
 
             try {
                 const order: unknown = JSON.parse(record.body);
@@ -27,28 +102,31 @@ export function createConsumerHandler(
                     throw new Error("Invalid order event.");
                 }
 
-                const result = await repository.save(order);
+                fields = getLogFields(record, order.orderId);
 
-                // Kết quả có thể được trả về từ Idempotency
-                console.log(
-                    `Order result: ${result.orderId}, ` +
-                    `processingCount: ${result.processingCount}, ` +
-                    `messageId: ${record.messageId}`
+                const result = await repository.save(
+                    order,
+                    fields
                 );
+
+                log.info("Order processing completed", {
+                    ...fields,
+                    processingCount: result.processingCount,
+                    outcome: "SUCCESS"
+                });
 
             } catch (error) {
 
-                const errorType = error instanceof Error
-                    ? error.name
-                    : "UnknownError";
+                log.error("Order processing failed", {
+                    ...fields,
+                    errorType: getSafeErrorType(error),
+                    outcome: "FAILED"
+                });
 
-                console.error(
-                    `Failed to process message: ${record.messageId}, ` +
-                    `errorType: ${errorType}`
-                );
-
-                // Chưa bật Partial Batch Response
-                throw error;
+                // Không chuyển lỗi gốc ra Lambda runtime vì
+                // có thể chứa dữ liệu existingRecord.
+                // eslint-disable-next-line preserve-caught-error -- Bảo vệ dữ liệu nhạy cảm trong lỗi gốc.
+                throw new Error("Order processing failed.");
             }
         }
     };
@@ -85,27 +163,36 @@ export async function handler(
             new DynamoDBClient({ region })
         );
 
-        const repository = new OrderRepository(client, tableName);
+        const repository = new OrderRepository(
+            client,
+            tableName
+        );
 
         const persistenceStore = new DynamoDBPersistenceLayer({
             tableName: idempotencyTableName
         });
 
         const processOrder = makeIdempotent(
-            async (order: OrderInput) => {
+            async (
+                order: OrderInput,
+                fields: LogFields
+            ) => {
 
                 const result = await repository.saveOnce(order);
 
-                console.log(
-                    `Idempotent operation executed: ${order.orderId}`
-                );
+                logger.info("Idempotent operation executed", {
+                    ...fields,
+                    processingCount: result.processingCount,
+                    outcome: "EXECUTED"
+                });
 
                 return result;
             },
             {
                 persistenceStore,
                 config: idempotencyConfig,
-                keyPrefix: "order-processing"
+                keyPrefix: "order-processing",
+                dataIndexArgument: 0
             }
         );
 
