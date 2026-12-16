@@ -1,0 +1,128 @@
+=== W2-08 BASELINE SNAPSHOT ===
+Account ID: 507796976785
+Wed Dec 16 12:24:42 AM UTC 2026
+Region: us-east-1
+Tested Git SHA: 4e1b82fa7d135c10230b5f8ac6037bf19ec990d0
+Run ID: W207-20261215142313
+=== LAMBDA CONFIGURATION ===
+{
+    "Name": "lambda-powertools-baseline-api",
+    "Runtime": "nodejs22.x",
+    "Memory": 256,
+    "Timeout": 10,
+    "CodeSHA256": "wIEahsB+/9oMxEj2a0VXAhh2nWTNdXFh/r/30LR3rpQ=",
+    "State": "Active"
+}
+{
+    "Name": "lambda-powertools-baseline-consumer",
+    "Runtime": "nodejs22.x",
+    "Memory": 256,
+    "Timeout": 10,
+    "CodeSHA256": "lI+b6MvM8cDPuv/iRbzoU+P7dEeJHwHqkA6gc6L2OSE=",
+    "State": "Active"
+}
+=== DYNAMODB BASELINE DATA ===
+Order: W207-20261215142313-NORMAL
+{
+    "Item": {
+        "orderId": {
+            "S": "W207-20261215142313-NORMAL"
+        },
+        "payloadFingerprint": {
+            "S": "58b3d81fd25fdfbb53ddf71a5c6433f7f1f3714f9490d42b4236b5f900478757"
+        },
+        "processedAt": {
+            "S": "2026-12-15T14:23:15.750Z"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "quantity": {
+            "N": "2"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "unitPrice": {
+            "N": "150000"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+Order: W207-20261215142313-DUP
+{
+    "Item": {
+        "orderId": {
+            "S": "W207-20261215142313-DUP"
+        },
+        "payloadFingerprint": {
+            "S": "b93b4134c3918ffecd48222a34cb3a604729f99a04503f29e0c852f0bfa0ddcf"
+        },
+        "processedAt": {
+            "S": "2026-12-15T14:23:19.073Z"
+        },
+        "processingCount": {
+            "N": "3"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "quantity": {
+            "N": "2"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "unitPrice": {
+            "N": "150000"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+Order: W207-20261215142313-INVALID
+{
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+Order: W207-20261215142313-MISSING
+{
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+=== SQS FINAL STATUS ===
+Queue: lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+Queue: lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+=== SNAPSHOT COMPLETED ===
