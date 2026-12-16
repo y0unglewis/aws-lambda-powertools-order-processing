@@ -143,3 +143,17 @@
 **Phần em đã sửa và hoàn thiện:** Em trực tiếp kiểm tra mã nguồn và thực hiện kiểm thử local, khởi động lại Learner Lab, xử lý lỗi xác minh Event Source Mapping, kiểm tra cấu hình tài nguyên và dữ liệu đối chứng. Em thu thập ảnh và logs thực tế, đối chiếu kết quả kiểm thử với phiên bản Baseline trước đó.
 
 **Minh chứng:** [Issue #17](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/17), `evidence/week-02/W2-08/`.
+
+## AI-13 — W2-09
+
+**Ngày:** 2026-12-16
+
+**Công cụ:** ChatGPT — GPT-6.2
+
+**Prompt đã dùng:** Hướng dẫn cài đặt và tích hợp thư viện AWS Lambda Powertools Idempotency và Logger vào dự án sau khi cố định phiên bản Baseline. Chuẩn bị cấu hình, biến môi trường và unit test phục vụ các nhiệm vụ tiếp theo.
+
+**Nội dung AI tạo ra:** Cung cấp lệnh cài đặt thư viện Powertools, mã nguồn cấu hình Idempotency và Logger, hướng dẫn thiết lập biến môi trường và xây dựng 5 unit test kiểm tra khả năng khởi tạo cấu hình, import thư viện và DynamoDB Persistence Layer.
+
+**Phần em đã sửa và hoàn thiện:** Em trực tiếp cài đặt các thư viện, bổ sung file cấu hình Powertools, cập nhật biến môi trường mẫu và xây dựng unit test. Em thực hiện TypeScript Typecheck, ESLint, Build và kiểm thử toàn bộ dự án với kết quả 53/53 unit test và 8/8 test suite thành công. Chưa triển khai phiên bản Powertools lên AWS trong nhiệm vụ này.
+
+**Minh chứng:** [Issue #18](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/18), `package.json`, `package-lock.json`, `src/config/powertools.ts`, `tests/unit/powertools.test.cjs` và `.env.example`.
