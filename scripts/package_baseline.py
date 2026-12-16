@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import tempfile
 import zipfile
+import argparse
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "artifacts" / "baseline"
@@ -19,8 +20,14 @@ def npm(args, cwd):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--variant", choices=["baseline", "improved"], default="baseline")
+    args = parser.parse_args()
+
+    out = ROOT / "artifacts" / args.variant
+    
     npm(["run", "check"], ROOT)
-    OUT.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="baseline-") as temp:
         stage = Path(temp)
         shutil.copytree(ROOT / "dist", stage / "dist")
@@ -36,7 +43,7 @@ def main():
                 "node", "-e",
                 "if (typeof require('./index.js').handler !== 'function') process.exit(1)"
             ], cwd=stage, check=True)
-            target = OUT / f"baseline-{name}.zip"
+            target = out / f"{args.variant}-{name}.zip"
             with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
                 for file in sorted(stage.rglob("*")):
                     if file.is_file():

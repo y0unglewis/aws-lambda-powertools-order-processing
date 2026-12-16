@@ -2,7 +2,8 @@
 import {
     DynamoDBDocumentClient,
     GetCommand,
-    UpdateCommand
+    UpdateCommand,
+    PutCommand
 } from "@aws-sdk/lib-dynamodb";
 
 import { OrderInput, ProcessedOrder } from "../models/order";
@@ -65,6 +66,57 @@ export class OrderRepository {
         }
 
         return result.Attributes as ProcessedOrder;
+    }
+
+    // Lưu đơn hàng một lần, không lặp lại nghiệp vụ
+    async saveOnce(order: OrderInput): Promise<ProcessedOrder> {
+
+        const data: ProcessedOrder = {
+            ...prepareOrder(order),
+            processingCount: 1
+        };
+
+        try {
+            await this.client.send(
+                new PutCommand({
+                    TableName: this.tableName,
+                    Item: data,
+                    ConditionExpression:
+                        "attribute_not_exists(orderId)"
+                })
+            );
+
+            return data;
+
+        } catch (error) {
+
+            if (
+                !(error instanceof Error) ||
+                error.name !== "ConditionalCheckFailedException"
+            ) {
+                throw error;
+            }
+
+            // Đọc lại dữ liệu nếu orderId đã tồn tại
+            const existing = await this.findById(order.orderId);
+
+            if (!existing) {
+                throw error;
+            }
+
+            // Không cho phép cùng ID nhưng nội dung khác
+            if (
+                existing.payloadFingerprint !==
+                data.payloadFingerprint
+            ) {
+                throw new Error("Order payload conflict.", {
+                    cause: error
+                });
+            }
+
+            // Trả kết quả cũ, không ghi nghiệp vụ lần nữa
+            return existing;
+        }
     }
 
     // Tìm đơn hàng theo orderId

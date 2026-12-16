@@ -157,3 +157,17 @@
 **Phần em đã sửa và hoàn thiện:** Em trực tiếp cài đặt các thư viện, bổ sung file cấu hình Powertools, cập nhật biến môi trường mẫu và xây dựng unit test. Em thực hiện TypeScript Typecheck, ESLint, Build và kiểm thử toàn bộ dự án với kết quả 53/53 unit test và 8/8 test suite thành công. Chưa triển khai phiên bản Powertools lên AWS trong nhiệm vụ này.
 
 **Minh chứng:** [Issue #18](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/18), `package.json`, `package-lock.json`, `src/config/powertools.ts`, `tests/unit/powertools.test.cjs` và `.env.example`.
+
+## AI-14 — W2-10
+
+**Ngày:** 2026-12-16
+
+**Công cụ:** ChatGPT — GPT-6.2
+
+**Prompt đã dùng:** Hướng dẫn triển khai AWS Lambda Powertools Idempotency vào hệ thống xử lý đơn hàng, sử dụng DynamoDB Persistence Layer, kiểm tra payload và Conditional Write để bảo vệ dữ liệu nghiệp vụ. Hướng dẫn triển khai và kiểm thử thực tế trên AWS Learner Lab, ưu tiên tái sử dụng mã nguồn và công cụ hiện có, hạn chế bổ sung script Python mới.
+
+**Nội dung AI tạo ra:** Mã nguồn tích hợp makeIdempotent vào Lambda Consumer, phương thức saveOnce sử dụng Conditional Write, 5 unit test bổ sung và hướng dẫn tái sử dụng script đóng gói Lambda. Cung cấp các câu lệnh AWS CLI để tạo bảng Idempotency, cấu hình TTL, triển khai Lambda, kiểm thử TC04, TC06, TC07 và thu thập minh chứng. Hỗ trợ khắc phục lỗi ESLint, lỗi kiểm tra dữ liệu rỗng và truy vấn bản ghi Idempotency.
+
+**Phần em đã sửa và hoàn thiện:** Em trực tiếp tích hợp mã nguồn, khắc phục lỗi ESLint, thực hiện kiểm thử local và đóng gói Lambda. Em tạo bảng DynamoDB Idempotency, xác minh encryption, TTL và tags, triển khai Lambda Consumer trên AWS Learner Lab. Em thực hiện kiểm thử đơn hàng gửi trùng, đơn hàng khác ID và payload conflict, đối chiếu dữ liệu DynamoDB với CloudWatch Logs. Kết quả xác nhận đơn hàng gửi trùng ba lần chỉ thực hiện nghiệp vụ một lần. Em thu thập ảnh, logs thực tế và kích hoạt lại Event Source Mapping sau khi kiểm thử thành công.
+
+**Minh chứng:** [Issue #19](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/19), `src/repositories/order.repository.ts`, `src/handlers/consumer.handler.ts`, `tests/unit/order.repository.test.cjs`, `scripts/package_baseline.py` và `evidence/week-02/W2-10/`.
