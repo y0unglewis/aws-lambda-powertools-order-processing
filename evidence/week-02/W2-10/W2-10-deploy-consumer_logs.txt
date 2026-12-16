@@ -1,0 +1,33 @@
+=== W2-10 DEPLOY IDEMPOTENCY ===
+Account ID: 507796976785
+Wed Dec 16 01:16:24 AM UTC 2026
+Region: us-east-1
+true
+true
+=== DISABLE SQS MAPPING ===
+"Disabling"
+=== UPDATE LAMBDA CODE ===
+{
+    "Name": "lambda-powertools-baseline-consumer",
+    "CodeSHA256": "QUSQYlas4ds/vzR/RQ5ZrBNqxWozQf0JL9kkFo2dD/M=",
+    "Status": "InProgress"
+}
+=== UPDATE ENVIRONMENT ===
+{
+    "Name": "lambda-powertools-baseline-consumer",
+    "Status": "InProgress"
+}
+{
+    "Name": "lambda-powertools-baseline-consumer",
+    "Runtime": "nodejs22.x",
+    "Memory": 256,
+    "Timeout": 10,
+    "State": "Active",
+    "Status": "Successful",
+    "CodeSHA256": "QUSQYlas4ds/vzR/RQ5ZrBNqxWozQf0JL9kkFo2dD/M=",
+    "Variables": {
+        "ORDERS_TABLE_NAME": "lambda-powertools-baseline-orders",
+        "IDEMPOTENCY_TABLE_NAME": "lambda-powertools-improved-idempotency"
+    }
+}
+=== DEPLOY COMPLETED ===

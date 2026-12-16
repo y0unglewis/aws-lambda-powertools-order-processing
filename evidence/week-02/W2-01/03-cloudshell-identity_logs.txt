@@ -1,0 +1,12 @@
+~ $ aws --version
+aws-cli/2.43.6 Python/3.14.10 Linux/6.1.192-240.417.amzn2023.x86_64 exec-env/CloudShell exe/x86_64.amzn.2023
+~ $ aws sts get-caller-identity
+{
+    "UserId": "AROAXMOYO6SIVWBZ7RHS5:user5770366=24110070@student.hcmute.edu.vn",
+    "Account": "507796976785",
+    "Arn": "arn:aws:sts::507796976785:assumed-role/voclabs/user5770366=24110070@student.hcmute.edu.vn"
+}
+~ $ date -u +"%Y-%m-%dT%H:%M:%SZ"
+2026-12-15T02:39:15Z
+~ $ 
+

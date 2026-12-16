@@ -1,0 +1,41 @@
+=== W2-10 FINAL VERIFICATION ===
+Account ID: 507796976785
+Wed Dec 16 01:37:04 AM UTC 2026
+Region: us-east-1
+Run ID: W210-20261216012611
+=== VERIFY CONSUMER ===
+true
+=== VERIFY QUEUES ===
+Queue: lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+true
+Queue: lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+true
+=== VERIFY MAPPING ===
+true
+Initial mapping state: Disabled
+"Enabling"
+{
+    "State": "Enabled",
+    "BatchSize": 5,
+    "Window": 0,
+    "Scaling": {
+        "MaximumConcurrency": 5
+    },
+    "ResponseTypes": []
+}
+=== W2-10 FINAL VERIFICATION PASS ===
+Exit code: 0

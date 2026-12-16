@@ -1,0 +1,112 @@
+=== W2-10 IDEMPOTENCY RECORDS ===
+Account ID: 507796976785
+Wed Dec 16 01:35:18 AM UTC 2026
+Region: us-east-1
+Run ID: W210-20261216012611
+{
+    "Items": [
+        {
+            "data": {
+                "M": {
+                    "orderId": {
+                        "S": "W210-20261216012611-DUP"
+                    },
+                    "payloadFingerprint": {
+                        "S": "f96736367c48bcc79d635718c37e519a82a78949c1bac677be18a9cb3811d2cf"
+                    },
+                    "processedAt": {
+                        "S": "2026-12-16T01:26:16.546Z"
+                    },
+                    "processingCount": {
+                        "N": "1"
+                    },
+                    "productId": {
+                        "S": "PROD-001"
+                    },
+                    "quantity": {
+                        "N": "2"
+                    },
+                    "status": {
+                        "S": "PROCESSED"
+                    },
+                    "totalAmount": {
+                        "N": "300000"
+                    },
+                    "unitPrice": {
+                        "N": "150000"
+                    }
+                }
+            },
+            "expiration": {
+                "N": "1797470777"
+            },
+            "id": {
+                "S": "order-processing#kF1WlxvjGgwqMnrwjENqmw=="
+            },
+            "in_progress_expiration": {
+                "N": "1797384386055"
+            },
+            "status": {
+                "S": "COMPLETED"
+            },
+            "validation": {
+                "S": "+Fa99Dy9iqFZ4TeUtlJJ8Q=="
+            }
+        },
+        {
+            "data": {
+                "M": {
+                    "orderId": {
+                        "S": "W210-20261216012611-OTHER"
+                    },
+                    "payloadFingerprint": {
+                        "S": "b7938de449aa117096ed3ccb87a0ca516ed2df9ea1ec7c9983da9118a2daf174"
+                    },
+                    "processedAt": {
+                        "S": "2026-12-16T01:26:20.017Z"
+                    },
+                    "processingCount": {
+                        "N": "1"
+                    },
+                    "productId": {
+                        "S": "PROD-001"
+                    },
+                    "quantity": {
+                        "N": "2"
+                    },
+                    "status": {
+                        "S": "PROCESSED"
+                    },
+                    "totalAmount": {
+                        "N": "300000"
+                    },
+                    "unitPrice": {
+                        "N": "150000"
+                    }
+                }
+            },
+            "expiration": {
+                "N": "1797470780"
+            },
+            "id": {
+                "S": "order-processing#3HMKF2kWSMqpDaH0LRLTOg=="
+            },
+            "in_progress_expiration": {
+                "N": "1797384390009"
+            },
+            "status": {
+                "S": "COMPLETED"
+            },
+            "validation": {
+                "S": "+Fa99Dy9iqFZ4TeUtlJJ8Q=="
+            }
+        }
+    ],
+    "Count": 2,
+    "ScannedCount": 2,
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-improved-idempotency",
+        "CapacityUnits": 4.0
+    }
+}
+Exit code: 0

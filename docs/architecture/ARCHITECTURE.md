@@ -2,7 +2,7 @@
 
 - Issue: #8
 - Trạng thái: Hoàn thành thiết kế tuần 1.
-- Phạm vi: Thiết kế kiến trúc hệ thống.
+- Phạm vi: Thiết kế kiến trúc hệ thống; chưa phải sơ đồ as-built. Sơ đồ AWS Icons PNG/PDF chính thức sẽ hoàn thiện tại [W4-08](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/44), đối chiếu triển khai thực tế.
 
 ## 1. Mục tiêu
 

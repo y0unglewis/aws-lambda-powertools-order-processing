@@ -1,0 +1,13 @@
+Time: 2026-12-15T13:38:28.262897+00:00
+Account ID: 507796976785
+Region: us-east-1
+DynamoDB: PASS (AWS-owned encryption mặc định nếu không có SSEDescription)
+queue: PASS
+dlq: PASS
+lambda-powertools-baseline-api: PASS
+lambda-powertools-baseline-consumer: PASS
+Mapping: PASS (Disabled)
+HTTP API: PASS — https://2x0xbuiajg.execute-api.us-east-1.amazonaws.com
+CloudWatch: PASS (2 log groups tồn tại)
+VERIFY PASS — kiểm tra cấu hình, không thay thế HTTP/E2E tests.
+Exit code: 0

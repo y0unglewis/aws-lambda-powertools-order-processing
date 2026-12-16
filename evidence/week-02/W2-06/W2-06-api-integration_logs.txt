@@ -1,0 +1,86 @@
+=== W2-06 API Gateway Integration ===
+Account ID: 507796976785
+Region: us-east-1
+Time: Tue Dec 15 08:10:09 PM +07 2026
+
+=== 1. Create Lambda Integration ===
+Integration ID: 9mtoq4o
+
+=== 2. Create Routes ===
+{
+    "ApiKeyRequired": false,
+    "AuthorizationType": "AWS_IAM",
+    "RouteId": "h197ufb",
+    "RouteKey": "POST /orders",
+    "Target": "integrations/9mtoq4o"
+}
+{
+    "ApiKeyRequired": false,
+    "AuthorizationType": "AWS_IAM",
+    "RouteId": "uaza4i7",
+    "RouteKey": "GET /orders/{orderId}",
+    "Target": "integrations/9mtoq4o"
+}
+{
+    "ApiKeyRequired": false,
+    "AuthorizationType": "AWS_IAM",
+    "RouteId": "ensh4lg",
+    "RouteKey": "GET /health",
+    "Target": "integrations/9mtoq4o"
+}
+
+=== 3. Grant Lambda Invoke Permission ===
+{
+    "Statement": "{\"Sid\":\"baseline-api-2x0xbuiajg\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"apigateway.amazonaws.com\"},\"Action\":\"lambda:InvokeFunction\",\"Resource\":\"arn:aws:lambda:us-east-1:507796976785:function:lambda-powertools-baseline-api\",\"Condition\":{\"StringEquals\":{\"AWS:SourceAccount\":\"507796976785\"},\"ArnLike\":{\"AWS:SourceArn\":\"arn:aws:execute-api:us-east-1:507796976785:2x0xbuiajg/$default/*/*\"}}}"
+}
+
+=== 4. Create Default Stage ===
+{
+    "AutoDeploy": true,
+    "CreatedDate": "2026-12-15T13:10:14+00:00",
+    "DefaultRouteSettings": {
+        "DetailedMetricsEnabled": false
+    },
+    "LastUpdatedDate": "2026-12-15T13:10:15+00:00",
+    "RouteSettings": {},
+    "StageName": "$default",
+    "StageVariables": {},
+    "Tags": {}
+}
+
+=== 5. Verify Routes ===
+[
+    {
+        "Route": "GET /health",
+        "Auth": "AWS_IAM",
+        "Target": "integrations/9mtoq4o"
+    },
+    {
+        "Route": "POST /orders",
+        "Auth": "AWS_IAM",
+        "Target": "integrations/9mtoq4o"
+    },
+    {
+        "Route": "GET /orders/{orderId}",
+        "Auth": "AWS_IAM",
+        "Target": "integrations/9mtoq4o"
+    }
+]
+
+=== Verify Integration ===
+{
+    "Items": [
+        {
+            "ConnectionType": "INTERNET",
+            "IntegrationId": "9mtoq4o",
+            "IntegrationMethod": "POST",
+            "IntegrationType": "AWS_PROXY",
+            "IntegrationUri": "arn:aws:lambda:us-east-1:507796976785:function:lambda-powertools-baseline-api",
+            "PayloadFormatVersion": "2.0",
+            "TimeoutInMillis": 30000
+        }
+    ]
+}
+
+=== API Gateway Configuration Completed ===
+Exit code: 0

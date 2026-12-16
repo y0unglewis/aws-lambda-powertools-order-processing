@@ -8,7 +8,7 @@ import re
 import subprocess
 
 REPO = "y0unglewis/aws-lambda-powertools-order-processing"
-TITLES = ["Tuần 1 - Nền tảng", "Tuần 2 - Phiên bản cơ sở",
+TITLES = ["Tuần 1 - Nền tảng", "Tuần 2 - Baseline và Powertools",
           "Tuần 3 - Độ tin cậy", "Tuần 4 - Đánh giá và nộp bài"]
 OLD_TITLES = ["Week 1 - Foundation", "Week 2 - Baseline",
               "Week 3 - Reliability", "Week 4 - Evaluation and Submission"]
@@ -33,10 +33,14 @@ def main():
     prefix = f"repos/{REPO}"
     milestones = {m["title"]: m for m in pages(f"{prefix}/milestones?state=all&per_page=100")}
     numbers = {}
+    # Tên tiếng Việt trước khi điều chỉnh kế hoạch tuần 2.
+    prior_titles = {2: "Tuần 2 - Phiên bản cơ sở"}
     for week, (title, old_title, due_date) in enumerate(zip(TITLES, OLD_TITLES, DUE_DATES), 1):
-        if title in milestones and old_title in milestones:
+        aliases = {title, old_title, prior_titles.get(week)}
+        matches = [milestones[name] for name in aliases if name in milestones]
+        if len(matches) > 1:
             raise SystemExit("Trùng mốc tiến độ; cần kiểm tra thủ công")
-        milestone = milestones.get(title) or milestones.get(old_title)
+        milestone = matches[0] if matches else None
         if not milestone:
             raise SystemExit("Thiếu mốc tiến độ; không tự tạo thêm")
         number = milestone["number"]
@@ -65,8 +69,8 @@ def main():
             api(f"{prefix}/issues/{issue['number']}", "--method", "PATCH", "-F", f"milestone={desired}")
         count += 1
     print(f"Đã xác minh {count} nhiệm vụ thuộc bốn mốc tiến độ")
-    if count != 32:
-        raise SystemExit("Expected 32 task issues; review repository")
+    if count != 35:
+        raise SystemExit("Expected 35 task issues; review repository")
 
 
 if __name__ == "__main__":

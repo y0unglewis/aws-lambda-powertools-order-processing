@@ -1,0 +1,103 @@
+=== W2-05 Consumer Integration Test ===
+Timestamp: 2026-12-15T10:30:36Z
+Account ID: 507796976785
+Region: us-east-1
+
+=== 1. Verify Event Source Mapping ===
+{
+    "UUID": "102e1ffb-a393-4298-a876-27c6c3d2f155",
+    "BatchSize": 5,
+    "MaximumBatchingWindowInSeconds": 0,
+    "EventSourceArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-queue",
+    "MetricsConfig": {
+        "Metrics": []
+    },
+    "ScalingConfig": {
+        "MaximumConcurrency": 5
+    },
+    "FunctionArn": "arn:aws:lambda:us-east-1:507796976785:function:lambda-powertools-baseline-consumer",
+    "LastModified": "2026-12-15T10:12:34.842000+00:00",
+    "State": "Enabled",
+    "StateTransitionReason": "USER_INITIATED",
+    "FunctionResponseTypes": [],
+    "EventSourceMappingArn": "arn:aws:lambda:us-east-1:507796976785:event-source-mapping:102e1ffb-a393-4298-a876-27c6c3d2f155"
+}
+Event Source Mapping: PASS
+Initial queue state: PASS
+Test Order ID: W2-05-CONSUMER-20261215103041-18168
+
+=== 2. Verify order does not exist ===
+{
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+Initial DynamoDB state: PASS
+
+=== 3. Invoke Lambda API ===
+{"version":"2.0","routeKey":"POST /orders","isBase64Encoded":false,"body":"{\"orderId\":\"W2-05-CONSUMER-20261215103041-18168\",\"productId\":\"PROD-001\",\"quantity\":2,\"unitPrice\":150000}"}
+{
+    "StatusCode": 200,
+    "ExecutedVersion": "$LATEST"
+}
+{"statusCode":202,"headers":{"content-type":"application/json"},"body":"{\"orderId\":\"W2-05-CONSUMER-20261215103041-18168\",\"status\":\"ACCEPTED\"}"}
+POST order: PASS
+
+=== 4. Wait for Consumer processing ===
+Waiting for Consumer... attempt 1/30
+{
+    "Item": {
+        "orderId": {
+            "S": "W2-05-CONSUMER-20261215103041-18168"
+        },
+        "payloadFingerprint": {
+            "S": "e74a8081ae71f10e4f90b4c0f59f510df931ea20476c2450d5b1aa06141e69c3"
+        },
+        "processedAt": {
+            "S": "2026-12-15T10:30:44.116Z"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "quantity": {
+            "N": "2"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "unitPrice": {
+            "N": "150000"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+Actual processingCount: 1
+Consumer DynamoDB write: PASS
+
+=== 5. Verify GET order ===
+{
+    "StatusCode": 200,
+    "ExecutedVersion": "$LATEST"
+}
+{"statusCode":200,"headers":{"content-type":"application/json"},"body":"{\"orderId\":\"W2-05-CONSUMER-20261215103041-18168\",\"productId\":\"PROD-001\",\"quantity\":2,\"unitPrice\":150000,\"totalAmount\":300000,\"status\":\"PROCESSED\",\"processedAt\":\"2026-12-15T10:30:44.116Z\"}"}
+GET processed order: PASS
+
+=== 6. Verify queue state ===
+Queue message counters are zero: PASS
+
+=== 7. Cleanup test item ===
+DynamoDB test item cleanup: PASS
+
+=== ALL CONSUMER TESTS PASSED ===
+Finished: 2026-12-15T10:30:58Z
+Test exit code: 0

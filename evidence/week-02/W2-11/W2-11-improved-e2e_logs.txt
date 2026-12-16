@@ -1,0 +1,92 @@
+=== IMPROVED E2E ===
+Time: 2026-12-16 06:19:34.926819+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: f8765e70ad86da75d1b9e4d856e8d998353c4525
+CodeSHA256: ip7OySxw54WPQCGN9OxLxe6lhJ7yuzKFU21Z01gUn94=
+Run ID: W211-20261216061931
+API URL: https://2x0xbuiajg.execute-api.us-east-1.amazonaws.com
+
+=== HEALTH CHECK ===
+GET /health 200 {"status":"OK"}
+HEALTH PASS
+
+=== TC01 VALID ORDER ===
+POST /orders 202 {"orderId":"W211-20261216061931-NORMAL","status":"ACCEPTED"}
+{
+  "quantity": "2",
+  "totalAmount": "300000",
+  "orderId": "W211-20261216061931-NORMAL",
+  "processingCount": "1",
+  "status": "PROCESSED",
+  "unitPrice": "150000",
+  "processedAt": "2026-12-16T06:19:37.285Z",
+  "productId": "PROD-001",
+  "payloadFingerprint": "477b8d0c2ba33e8f6e91bbecb7521ff9d9837a83473732546dd5cbbd6bad241a"
+}
+TC01 PASS
+
+=== TC02 INVALID ORDER ===
+POST /orders 400 {"message":"Invalid order input."}
+TC02 PASS
+
+=== TC03 GET ORDER ===
+GET /orders/W211-20261216061931-NORMAL 200 {"orderId":"W211-20261216061931-NORMAL","productId":"PROD-001","quantity":2,"unitPrice":150000,"totalAmount":300000,"status":"PROCESSED","processedAt":"2026-12-16T06:19:37.285Z"}
+GET /orders/W211-20261216061931-MISSING 404 {"message":"Order not found."}
+TC03 PASS
+
+=== DUPLICATE TEST ===
+Submission: 1
+POST /orders 202 {"orderId":"W211-20261216061931-DUP","status":"ACCEPTED"}
+{
+  "quantity": "2",
+  "totalAmount": "300000",
+  "orderId": "W211-20261216061931-DUP",
+  "processingCount": "1",
+  "status": "PROCESSED",
+  "unitPrice": "150000",
+  "processedAt": "2026-12-16T06:19:39.667Z",
+  "productId": "PROD-001",
+  "payloadFingerprint": "f6b1ce123d2eb484caadd971ae1a79948d98e42edbcc90c9d9b1ba3544f7e8a4"
+}
+Distinct successful SQS messages: 1 ['5b287ad9-77dd-404f-8685-37016e4235f3']
+Submission: 2
+POST /orders 202 {"orderId":"W211-20261216061931-DUP","status":"ACCEPTED"}
+Submission: 3
+POST /orders 202 {"orderId":"W211-20261216061931-DUP","status":"ACCEPTED"}
+{
+  "quantity": "2",
+  "totalAmount": "300000",
+  "orderId": "W211-20261216061931-DUP",
+  "processingCount": "1",
+  "status": "PROCESSED",
+  "unitPrice": "150000",
+  "processedAt": "2026-12-16T06:19:39.667Z",
+  "productId": "PROD-001",
+  "payloadFingerprint": "f6b1ce123d2eb484caadd971ae1a79948d98e42edbcc90c9d9b1ba3544f7e8a4"
+}
+Duplicate submissions: 3
+Distinct successful SQS messages: 1 ['dd49dd6b-ecd2-43e9-9dce-38f499b1d423']
+Distinct successful SQS messages: 3 ['5b287ad9-77dd-404f-8685-37016e4235f3', '8cf76113-38fa-4121-a8a0-8d03c6c2aa20', 'a1cccdf8-8667-49c6-abfc-d838cc762c2d']
+TC04 E2E PASS; structured SUCCESS/EXECUTED PASS
+
+=== TC13 SAFE ERROR LOGGING ===
+Expected sanitized FunctionError: Order processing failed.
+START RequestId: 2b614296-36c3-4885-ab64-1c5606f3c495 Version: $LATEST
+{"level":"ERROR","message":"Order processing failed","timestamp":"2026-12-16T06:20:02.827Z","service":"order-processing","sampling_rate":0,"xray_trace_id":"1-6b222d92-6929a5974e5ba08d312b185b","orderId":"W211-20261216061931-DUP","messageId":"W211-20261216061931-DIRECT-CONFLICT","runId":"W211-20261216061931","errorType":"IdempotencyValidationError","outcome":"FAILED"}
+2026-12-16T06:20:02.844Z	2b614296-36c3-4885-ab64-1c5606f3c495	ERROR	Invoke Error 	{"errorType":"Error","errorMessage":"Order processing failed.","stack":["Error: Order processing failed.","    at /var/task/dist/handlers/consumer.handler.js:74:23","    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)","    at async Runtime.handler (/var/task/dist/handlers/consumer.handler.js:117:5)"]}
+END RequestId: 2b614296-36c3-4885-ab64-1c5606f3c495
+REPORT RequestId: 2b614296-36c3-4885-ab64-1c5606f3c495	Duration: 45.71 ms	Billed Duration: 46 ms	Memory Size: 256 MB	Max Memory Used: 100 MB	
+
+TC13 SAFE ERROR LOGGING PASS
+Observed processingCount: 1
+GET /orders/W211-20261216061931-DUP 200 {"orderId":"W211-20261216061931-DUP","productId":"PROD-001","quantity":2,"unitPrice":150000,"totalAmount":300000,"status":"PROCESSED","processedAt":"2026-12-16T06:19:39.667Z"}
+
+=== FINAL QUEUE STATUS ===
+lambda-powertools-baseline-queue {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '0', 'ApproximateNumberOfMessagesDelayed': '0'}
+lambda-powertools-baseline-dlq {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '0', 'ApproximateNumberOfMessagesDelayed': '0'}
+lambda-powertools-baseline-queue {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '0', 'ApproximateNumberOfMessagesDelayed': '0'}
+lambda-powertools-baseline-dlq {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '0', 'ApproximateNumberOfMessagesDelayed': '0'}
+Finished: 2026-12-16 06:20:08.047257+00:00
+=== ALL TEST STEPS COMPLETED ===
+Exit code: 0

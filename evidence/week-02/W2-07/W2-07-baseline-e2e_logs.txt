@@ -1,0 +1,64 @@
+=== W2-07 BASELINE E2E ===
+Time: 2026-12-15 14:23:14.537390+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: 4e1b82fa7d135c10230b5f8ac6037bf19ec990d0
+Run ID: W207-20261215142313
+API URL: https://2x0xbuiajg.execute-api.us-east-1.amazonaws.com
+
+=== HEALTH CHECK ===
+GET /health 200 {"status":"OK"}
+HEALTH PASS
+
+=== TC01: VALID ORDER ===
+Payload: {"orderId": "W207-20261215142313-NORMAL", "productId": "PROD-001", "quantity": 2, "unitPrice": 150000}
+POST /orders 202 {"orderId":"W207-20261215142313-NORMAL","status":"ACCEPTED"}
+{
+  "orderId": "W207-20261215142313-NORMAL",
+  "payloadFingerprint": "58b3d81fd25fdfbb53ddf71a5c6433f7f1f3714f9490d42b4236b5f900478757",
+  "processedAt": "2026-12-15T14:23:15.750Z",
+  "processingCount": "1",
+  "productId": "PROD-001",
+  "quantity": "2",
+  "status": "PROCESSED",
+  "totalAmount": "300000",
+  "unitPrice": "150000"
+}
+TC01 PASS
+
+=== TC02: INVALID ORDER ===
+Payload: {"orderId": "W207-20261215142313-INVALID", "productId": "PROD-001", "quantity": 0, "unitPrice": 150000}
+POST /orders 400 {"message":"Invalid order input."}
+TC02 PASS
+
+=== TC03: GET ORDER ===
+GET /orders/W207-20261215142313-NORMAL 200 {"orderId":"W207-20261215142313-NORMAL","productId":"PROD-001","quantity":2,"unitPrice":150000,"totalAmount":300000,"status":"PROCESSED","processedAt":"2026-12-15T14:23:15.750Z"}
+GET /orders/W207-20261215142313-MISSING 404 {"message":"Order not found."}
+TC03 PASS
+
+=== DUPLICATE TEST ===
+Payload: {"orderId": "W207-20261215142313-DUP", "productId": "PROD-001", "quantity": 2, "unitPrice": 150000}
+Submission: 1
+POST /orders 202 {"orderId":"W207-20261215142313-DUP","status":"ACCEPTED"}
+Submission: 2
+POST /orders 202 {"orderId":"W207-20261215142313-DUP","status":"ACCEPTED"}
+Submission: 3
+POST /orders 202 {"orderId":"W207-20261215142313-DUP","status":"ACCEPTED"}
+{
+  "orderId": "W207-20261215142313-DUP",
+  "payloadFingerprint": "b93b4134c3918ffecd48222a34cb3a604729f99a04503f29e0c852f0bfa0ddcf",
+  "processedAt": "2026-12-15T14:23:19.073Z",
+  "processingCount": "3",
+  "productId": "PROD-001",
+  "quantity": "2",
+  "status": "PROCESSED",
+  "totalAmount": "300000",
+  "unitPrice": "150000"
+}
+Duplicate submissions: 3
+Observed processingCount: 3
+DUPLICATE OBSERVATION COMPLETED
+
+Finished: 2026-12-15 14:23:22.191654+00:00
+=== ALL TEST STEPS COMPLETED ===
+Exit code: 0

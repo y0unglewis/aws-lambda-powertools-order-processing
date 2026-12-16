@@ -56,13 +56,8 @@ Tags: `Project=lambda-powertools-order-processing`, `Owner=y0unglewis`, `Environ
 - Kiểm tra số dư thật và giới hạn lab; không ghi chi phí 0 nếu chưa xác minh.
 - Không chạy load test, deploy, redrive hoặc tạo thêm tài nguyên trong task tuần 1.
 - Sau khi kiểm tra, đóng lab theo quy định của khóa học; không tự xóa tài nguyên đã tồn tại, không ảnh hưởng lab khác.
-- Lưu ảnh và log thực tế theo quy định R4; không công khai credential. Kiểm tra nội dung trước khi push.
+- Lưu ảnh/log gốc có Account ID, Region, ngày giờ và kết quả theo yêu cầu GVHD; không crop/chỉnh sửa ảnh. Không công khai credentials; chụp lại an toàn nếu ảnh có bí mật.
 
-## 6. Nghiệm thu
+## 6. Kết quả và công việc tiếp theo
 
-- [x] Xác nhận môi trường lab và ngân sách, region.
-- [x] Đã thực hiện lệnh kiểm tra 5 dịch vụ; SQS thiếu exit code, không khẳng định quyền list độc lập.
-- [x] Kiểm tra LabRole và phạm vi quyền có thể xác minh, ghi rõ quyền chưa biết.
-- [ ] Review quy ước tên/tag, giới hạn chi phí và cleanup.
-- [x] Ghi kết quả thực tế, blocker và minh chứng; không đánh dấu PASS khi chưa kiểm tra.
-- [x] Đã review kiến trúc sơ bộ; chưa xác nhận khả năng triển khai AWS.
+Tuần 1 đã hoàn thành kiểm tra quyền đọc, Region, ngân sách và LabRole; GVHD đã duyệt báo cáo. Quyền Create/Update/PassRole, Cost Explorer, giới hạn concurrency và cấu hình tags/encryption cần kiểm chứng khi triển khai tuần 2. Không đánh dấu đạt trước khi có kết quả thực tế.

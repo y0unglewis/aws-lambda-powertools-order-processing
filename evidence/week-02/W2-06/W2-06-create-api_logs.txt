@@ -1,0 +1,23 @@
+Account ID: 507796976785
+Region: us-east-1
+Time: Tue Dec 15 08:02:37 PM +07 2026
+=== Existing HTTP APIs ===
+[]
+=== Create HTTP API ===
+{
+    "ApiEndpoint": "https://2x0xbuiajg.execute-api.us-east-1.amazonaws.com",
+    "ApiId": "2x0xbuiajg",
+    "ApiKeySelectionExpression": "$request.header.x-api-key",
+    "CreatedDate": "2026-12-15T13:02:39+00:00",
+    "DisableExecuteApiEndpoint": false,
+    "IpAddressType": "ipv4",
+    "Name": "lambda-powertools-baseline-http-api",
+    "ProtocolType": "HTTP",
+    "RouteSelectionExpression": "$request.method $request.path",
+    "Tags": {
+        "Variant": "baseline",
+        "Project": "lambda-powertools-order-processing",
+        "Owner": "y0unglewis",
+        "Environment": "lab"
+    }
+}
