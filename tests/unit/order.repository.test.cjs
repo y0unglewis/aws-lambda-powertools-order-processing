@@ -1,12 +1,17 @@
 const { beforeEach, jest: jestMock } = require("@jest/globals");
 
 const {
+    createPayloadFingerprint
+} = require("../../dist/services/order.service.js");
+
+const {
     OrderRepository
 } = require("../../dist/repositories/order.repository.js");
 
 const {
     UpdateCommand,
-    GetCommand
+    GetCommand,
+    PutCommand
 } = require("@aws-sdk/lib-dynamodb");
 
 const order = {
@@ -105,4 +110,93 @@ describe("Kiểm tra Order Repository", () => {
         );
     });
 
+    test("Chỉ tạo đơn hàng khi orderId chưa tồn tại", async () => {
+
+    client.send.mockResolvedValue({});
+
+    const result = await repository.saveOnce(order);
+    const command = client.send.mock.calls[0][0];
+
+    expect(command).toBeInstanceOf(PutCommand);
+
+    expect(command.input.ConditionExpression)
+        .toBe("attribute_not_exists(orderId)");
+
+    expect(result.processingCount).toBe(1);
+    expect(result.totalAmount).toBe(300000);
+});
+
+test("Trả lại đơn hàng cũ khi gửi trùng", async () => {
+
+    const existing = {
+        ...order,
+        payloadFingerprint: createPayloadFingerprint(order),
+        totalAmount: 300000,
+        processingCount: 1,
+        status: "PROCESSED",
+        processedAt: "2026-12-16T00:00:00.000Z"
+    };
+
+    const error = new Error("Order already exists");
+    error.name = "ConditionalCheckFailedException";
+
+    client.send
+        .mockRejectedValueOnce(error)
+        .mockResolvedValueOnce({ Item: existing });
+
+    const result = await repository.saveOnce(order);
+
+    expect(result).toEqual(existing);
+    expect(result.processingCount).toBe(1);
+    expect(client.send).toHaveBeenCalledTimes(2);
+
+    expect(client.send.mock.calls[1][0])
+        .toBeInstanceOf(GetCommand);
+});
+
+test("Từ chối đơn hàng có payload conflict", async () => {
+
+    const error = new Error("Order already exists");
+    error.name = "ConditionalCheckFailedException";
+
+    client.send
+        .mockRejectedValueOnce(error)
+        .mockResolvedValueOnce({
+            Item: {
+                ...order,
+                quantity: 3,
+                payloadFingerprint: createPayloadFingerprint({
+                    ...order,
+                    quantity: 3
+                })
+            }
+        });
+
+    await expect(repository.saveOnce(order))
+        .rejects.toThrow("Order payload conflict.");
+    });
+
+    test("Không bỏ qua lỗi khi không tìm thấy đơn cũ", async () => {
+
+        const error = new Error("Conditional write failed");
+        error.name = "ConditionalCheckFailedException";
+
+        client.send
+            .mockRejectedValueOnce(error)
+            .mockResolvedValueOnce({});
+
+        await expect(repository.saveOnce(order))
+            .rejects.toThrow("Conditional write failed");
+    });
+
+    test("Không bỏ qua lỗi kết nối DynamoDB", async () => {
+
+        client.send.mockRejectedValue(
+            new Error("DynamoDB unavailable")
+        );
+
+        await expect(repository.saveOnce(order))
+            .rejects.toThrow("DynamoDB unavailable");
+    });
+    
 });

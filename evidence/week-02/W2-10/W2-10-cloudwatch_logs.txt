@@ -1,0 +1,38 @@
+507796976785
+Wed Dec 16 01:33:24 AM UTC 2026
+Region: us-east-1
+Run ID: W210-20261216012611
+[
+  {
+    "timestamp": 1797384376648,
+    "message": "2026-12-16T01:26:16.648Z\t53c7d73a-59d5-4968-8125-1ad8bad43b8f\tINFO\tIdempotent operation executed: W210-20261216012611-DUP\n"
+  },
+  {
+    "timestamp": 1797384376684,
+    "message": "2026-12-16T01:26:16.684Z\t53c7d73a-59d5-4968-8125-1ad8bad43b8f\tINFO\tOrder result: W210-20261216012611-DUP, processingCount: 1, messageId: W210-20261216012611-DUP-DUP-1\n"
+  },
+  {
+    "timestamp": 1797384377544,
+    "message": "2026-12-16T01:26:17.544Z\t868e7d49-2089-4c05-a564-1f38e731d406\tINFO\tOrder result: W210-20261216012611-DUP, processingCount: 1, messageId: W210-20261216012611-DUP-DUP-2\n"
+  },
+  {
+    "timestamp": 1797384378345,
+    "message": "2026-12-16T01:26:18.345Z\te30385e1-d85c-46b5-953c-da4a70e07ab0\tINFO\tOrder result: W210-20261216012611-DUP, processingCount: 1, messageId: W210-20261216012611-DUP-DUP-3\n"
+  },
+  {
+    "timestamp": 1797384380029,
+    "message": "2026-12-16T01:26:20.029Z\tab3aaa79-5b4b-4cc3-a0d3-ebd109999b28\tINFO\tIdempotent operation executed: W210-20261216012611-OTHER\n"
+  },
+  {
+    "timestamp": 1797384380063,
+    "message": "2026-12-16T01:26:20.063Z\tab3aaa79-5b4b-4cc3-a0d3-ebd109999b28\tINFO\tOrder result: W210-20261216012611-OTHER, processingCount: 1, messageId: W210-20261216012611-OTHER-OTHER\n"
+  },
+  {
+    "timestamp": 1797384381663,
+    "message": "2026-12-16T01:26:21.663Z\td07b0f86-688b-49a5-a4c6-8c29acd49308\tERROR\tFailed to process message: W210-20261216012611-DUP-CONFLICT, errorType: IdempotencyValidationError\n"
+  },
+  {
+    "timestamp": 1797384381682,
+    "message": "2026-12-16T01:26:21.682Z\td07b0f86-688b-49a5-a4c6-8c29acd49308\tERROR\tInvoke Error \t{\"errorType\":\"IdempotencyValidationError\",\"errorMessage\":\"Payload does not match stored record for this event key\",\"name\":\"IdempotencyValidationError\",\"existingRecord\":{\"expiryTimestamp\":1797470777,\"idempotencyKey\":\"order-processing#kF1WlxvjGgwqMnrwjENqmw==\",\"inProgressExpiryTimestamp\":1797384386055,\"payloadHash\":\"+Fa99Dy9iqFZ4TeUtlJJ8Q==\",\"responseData\":{\"processingCount\":1,\"totalAmount\":300000,\"productId\":\"PROD-001\",\"status\":\"PROCESSED\",\"unitPrice\":150000,\"processedAt\":\"2026-12-16T01:26:16.546Z\",\"payloadFingerprint\":\"f96736367c48bcc79d635718c37e519a82a78949c1bac677be18a9cb3811d2cf\",\"orderId\":\"W210-20261216012611-DUP\",\"quantity\":2},\"status\":\"COMPLETED\"},\"stack\":[\"IdempotencyValidationError: Payload does not match stored record for this event key\",\"    at DynamoDBPersistenceLayer.validatePayload (/var/task/node_modules/@aws-lambda-powertools/idempotency/lib/cjs/persistence/BasePersistenceLayer.js:370:23)\",\"    at DynamoDBPersistenceLayer.processExistingRecord (/var/task/node_modules/@aws-lambda-powertools/idempotency/lib/cjs/persistence/BasePersistenceLayer.js:211:14)\",\"    at #saveInProgressOrReturnExistingResult (/var/task/node_modules/@aws-lambda-powertools/idempotency/lib/cjs/IdempotencyHandler.js:393:64)\",\"    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\",\"    at async IdempotencyHandler.handle (/var/task/node_modules/@aws-lambda-powertools/idempotency/lib/cjs/IdempotencyHandler.js:175:50)\",\"    at async /var/task/dist/handlers/consumer.handler.js:22:32\",\"    at async Runtime.handler (/var/task/dist/handlers/consumer.handler.js:73:5)\"]}\n"
+  }
+]

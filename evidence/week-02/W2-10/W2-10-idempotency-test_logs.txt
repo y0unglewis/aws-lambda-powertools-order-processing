@@ -1,0 +1,179 @@
+=== W2-10 IDEMPOTENCY TEST ===
+Account ID: 507796976785
+Wed Dec 16 01:26:12 AM UTC 2026
+Region: us-east-1
+Run ID: W210-20261216012611
+Mapping state: Disabled
+=== CHECK NEW TEST DATA ===
+{
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+true
+{
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+true
+Preflight: PASS
+=== TC04 DUPLICATE ===
+Invocation: DUP-1
+Order ID: W210-20261216012611-DUP
+{
+    "StatusCode": 200,
+    "ExecutedVersion": "$LATEST"
+}
+null
+true
+Invocation: DUP-2
+Order ID: W210-20261216012611-DUP
+{
+    "StatusCode": 200,
+    "ExecutedVersion": "$LATEST"
+}
+null
+true
+Invocation: DUP-3
+Order ID: W210-20261216012611-DUP
+{
+    "StatusCode": 200,
+    "ExecutedVersion": "$LATEST"
+}
+null
+true
+{
+    "Item": {
+        "quantity": {
+            "N": "2"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "orderId": {
+            "S": "W210-20261216012611-DUP"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "processedAt": {
+            "S": "2026-12-16T01:26:16.546Z"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "payloadFingerprint": {
+            "S": "f96736367c48bcc79d635718c37e519a82a78949c1bac677be18a9cb3811d2cf"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+true
+TC04 PASS
+=== TC06 DIFFERENT ORDER ===
+Invocation: OTHER
+Order ID: W210-20261216012611-OTHER
+{
+    "StatusCode": 200,
+    "ExecutedVersion": "$LATEST"
+}
+null
+true
+{
+    "Item": {
+        "quantity": {
+            "N": "2"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "orderId": {
+            "S": "W210-20261216012611-OTHER"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "processedAt": {
+            "S": "2026-12-16T01:26:20.017Z"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "payloadFingerprint": {
+            "S": "b7938de449aa117096ed3ccb87a0ca516ed2df9ea1ec7c9983da9118a2daf174"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+true
+TC06 PASS
+=== TC07 PAYLOAD CONFLICT ===
+Invocation: CONFLICT
+Order ID: W210-20261216012611-DUP
+{
+    "StatusCode": 200,
+    "FunctionError": "Unhandled",
+    "ExecutedVersion": "$LATEST"
+}
+{"errorType":"IdempotencyValidationError","errorMessage":"Payload does not match stored record for this event key","trace":["IdempotencyValidationError: Payload does not match stored record for this event key","    at DynamoDBPersistenceLayer.validatePayload (/var/task/node_modules/@aws-lambda-powertools/idempotency/lib/cjs/persistence/BasePersistenceLayer.js:370:23)","    at DynamoDBPersistenceLayer.processExistingRecord (/var/task/node_modules/@aws-lambda-powertools/idempotency/lib/cjs/persistence/BasePersistenceLayer.js:211:14)","    at #saveInProgressOrReturnExistingResult (/var/task/node_modules/@aws-lambda-powertools/idempotency/lib/cjs/IdempotencyHandler.js:393:64)","    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)","    at async IdempotencyHandler.handle (/var/task/node_modules/@aws-lambda-powertools/idempotency/lib/cjs/IdempotencyHandler.js:175:50)","    at async /var/task/dist/handlers/consumer.handler.js:22:32","    at async Runtime.handler (/var/task/dist/handlers/consumer.handler.js:73:5)"]}
+true
+true
+{
+    "Item": {
+        "quantity": {
+            "N": "2"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "orderId": {
+            "S": "W210-20261216012611-DUP"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "processedAt": {
+            "S": "2026-12-16T01:26:16.546Z"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "payloadFingerprint": {
+            "S": "f96736367c48bcc79d635718c37e519a82a78949c1bac677be18a9cb3811d2cf"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+TC07 PASS
+=== ALL W2-10 TESTS PASSED ===
+Exit code: 0

@@ -1,0 +1,83 @@
+=== W2-10 CREATE IDEMPOTENCY TABLE ===
+Account ID: 507796976785
+Wed Dec 16 01:10:50 AM UTC 2026
+Region: us-east-1
+{
+    "TableDescription": {
+        "AttributeDefinitions": [
+            {
+                "AttributeName": "id",
+                "AttributeType": "S"
+            }
+        ],
+        "TableName": "lambda-powertools-improved-idempotency",
+        "KeySchema": [
+            {
+                "AttributeName": "id",
+                "KeyType": "HASH"
+            }
+        ],
+        "TableStatus": "CREATING",
+        "CreationDateTime": "2026-12-16T01:10:51.339000+00:00",
+        "ProvisionedThroughput": {
+            "NumberOfDecreasesToday": 0,
+            "ReadCapacityUnits": 0,
+            "WriteCapacityUnits": 0
+        },
+        "TableSizeBytes": 0,
+        "ItemCount": 0,
+        "TableArn": "arn:aws:dynamodb:us-east-1:507796976785:table/lambda-powertools-improved-idempotency",
+        "TableId": "bc78d848-1e06-472a-95e4-7d46fb481f7e",
+        "BillingModeSummary": {
+            "BillingMode": "PAY_PER_REQUEST"
+        },
+        "DeletionProtectionEnabled": false
+    }
+}
+{
+    "TimeToLiveSpecification": {
+        "Enabled": true,
+        "AttributeName": "expiration"
+    }
+}
+{
+    "Name": "lambda-powertools-improved-idempotency",
+    "Status": "ACTIVE",
+    "KeySchema": [
+        {
+            "AttributeName": "id",
+            "KeyType": "HASH"
+        }
+    ],
+    "Billing": {
+        "BillingMode": "PAY_PER_REQUEST",
+        "LastUpdateToPayPerRequestDateTime": "2026-12-16T01:10:51.339000+00:00"
+    },
+    "SSE": null
+}
+{
+    "TimeToLiveDescription": {
+        "TimeToLiveStatus": "ENABLED",
+        "AttributeName": "expiration"
+    }
+}
+{
+    "Tags": [
+        {
+            "Key": "Variant",
+            "Value": "improved"
+        },
+        {
+            "Key": "Project",
+            "Value": "lambda-powertools-order-processing"
+        },
+        {
+            "Key": "Owner",
+            "Value": "y0unglewis"
+        },
+        {
+            "Key": "Environment",
+            "Value": "lab"
+        }
+    ]
+}
