@@ -129,3 +129,17 @@
 - **Nội dung AI tạo ra:** Script Python kiểm thử HTTP API sử dụng AWS IAM SigV4 Authentication, các câu lệnh AWS CLI để kiểm tra tài nguyên, kích hoạt SQS Event Source Mapping, truy vấn DynamoDB, thu thập CloudWatch Logs và xác minh trạng thái Orders Queue, DLQ. Hướng dẫn khắc phục lỗi biến môi trường GIT_SHA.
 - **Phần bạn đã sửa/hoàn thiện:** Trực tiếp thực hiện các bước kiểm thử trên AWS Learner Lab, thiết lập biến môi trường, khắc phục lỗi GIT_SHA theo hướng dẫn, kiểm tra kết quả trên DynamoDB và CloudWatch, đối chiếu số lần xử lý đơn hàng và thu thập ảnh, logs thực tế.
 - **Minh chứng:** `scripts/test_baseline_e2e.py`, `evidence/week-02/W2-07/`.
+
+## AI-12 — W2-08
+
+**Ngày:** 2026-12-16
+
+**Công cụ:** ChatGPT — GPT-6.2
+
+**Prompt đã dùng:** Hướng dẫn cố định phiên bản Baseline sau khi kiểm thử thành công trên AWS Learner Lab, xác minh lại cấu hình tài nguyên và dữ liệu đối chứng, chuẩn bị Git tag và phương án cô lập dữ liệu trước khi tích hợp Powertools.
+
+**Nội dung AI tạo ra:** Hướng dẫn sử dụng script xác minh cấu hình Baseline, cung cấp các lệnh AWS CLI kiểm tra Event Source Mapping, Lambda CodeSHA256, dữ liệu DynamoDB và trạng thái SQS/DLQ. Hỗ trợ xây dựng tài liệu BASELINE.md và đề xuất sử dụng Run ID riêng cho từng lượt kiểm thử.
+
+**Phần em đã sửa và hoàn thiện:** Em trực tiếp kiểm tra mã nguồn và thực hiện kiểm thử local, khởi động lại Learner Lab, xử lý lỗi xác minh Event Source Mapping, kiểm tra cấu hình tài nguyên và dữ liệu đối chứng. Em thu thập ảnh và logs thực tế, đối chiếu kết quả kiểm thử với phiên bản Baseline trước đó.
+
+**Minh chứng:** [Issue #17](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/17), `evidence/week-02/W2-08/`.
