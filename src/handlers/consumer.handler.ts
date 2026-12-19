@@ -11,6 +11,11 @@ import { OrderRepository } from "../repositories/order.repository";
 import { OrderInput, ProcessedOrder } from "../models/order";
 import { isValidId, isValidOrderEvent } from "../validators/order.validator";
 import { validateLabRegion } from "../config/region";
+import {
+    FaultConfig,
+    injectTestFault,
+    readFaultConfig
+} from "../config/fault-injection";
 
 import {
     createIdempotencyConfig,
@@ -70,7 +75,9 @@ function getSafeErrorType(error: unknown): string {
         "ConditionalCheckFailedException",
         "AccessDeniedException",
         "ProvisionedThroughputExceededException",
-        "ThrottlingException"
+        "ThrottlingException",
+        "SimulatedTransientError",
+        "SimulatedPersistentError"
     ];
 
     if (
@@ -86,7 +93,8 @@ function getSafeErrorType(error: unknown): string {
 // Tạo Consumer để kiểm thử độc lập
 export function createConsumerHandler(
     repository: OrderProcessor,
-    log: Pick<Logger, "info" | "error"> = logger
+    log: Pick<Logger, "info" | "error"> = logger,
+    faultConfig: FaultConfig = { mode: "off" }
 ) {
 
     return async function (event: SQSEvent): Promise<void> {
@@ -103,6 +111,9 @@ export function createConsumerHandler(
                 }
 
                 fields = getLogFields(record, order.orderId);
+
+                // Để Lambda/SQS tự thử lại khi lỗi; không sleep/retry lồng.
+                injectTestFault(faultConfig, order.orderId, fields.attempt);
 
                 const result = await repository.save(
                     order,
@@ -146,6 +157,7 @@ export async function handler(
     if (!consumerHandler) {
 
         const region = validateLabRegion(process.env.AWS_REGION);
+        const faultConfig = readFaultConfig(process.env);
 
         const tableName = process.env.ORDERS_TABLE_NAME;
         const idempotencyTableName =
@@ -198,7 +210,7 @@ export async function handler(
 
         consumerHandler = createConsumerHandler({
             save: processOrder
-        });
+        }, logger, faultConfig);
     }
 
     idempotencyConfig.registerLambdaContext(context);
