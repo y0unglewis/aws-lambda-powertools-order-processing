@@ -1,0 +1,30 @@
+Sat Dec 19 02:48:36 PM UTC 2026
+507796976785
+Region: us-east-1
+{
+    "State": "Active",
+    "LastUpdateStatus": "Successful",
+    "FaultMode": "off",
+    "FaultTarget": null,
+    "CodeSha256": "0yyCRSdm1edPksQEsfdcONYpLbDaWJGxnHCuhb6ICO8="
+}
+{
+    "State": "Disabled",
+    "BatchSize": 5
+}
+=== lambda-powertools-baseline-queue ===
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+=== lambda-powertools-baseline-dlq ===
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}

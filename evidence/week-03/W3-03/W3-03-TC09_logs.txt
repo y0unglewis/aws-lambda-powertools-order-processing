@@ -1,0 +1,24 @@
+Time: 2026-12-19T14:39:58.743044+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: 9760db8e630cdefc90ce4ffb9cbbe6f70229b745
+Run ID: W303-20261219143135
+Mode: APPLY: một message
+CodeSHA256: 0yyCRSdm1edPksQEsfdcONYpLbDaWJGxnHCuhb6ICO8=
+Fault mode: transient; target: W303-20261219143135-FAULT
+Mapping: 102e1ffb-a393-4298-a876-27c6c3d2f155 Enabled
+VisibilityTimeout: 60 maxReceiveCount: 5
+BatchSize: 5 FunctionResponseTypes: []
+Orders initial {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ initial {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+Sent one message: 147fe43d-806b-4ae1-8804-a5bb0b1a0aa4
+CloudWatch 2026-12-19T14:40:00.048000+00:00 {"orderId": "W303-20261219143135-FAULT", "messageId": "147fe43d-806b-4ae1-8804-a5bb0b1a0aa4", "runId": "W303-20261219143135", "attempt": 1, "outcome": "FAILED", "errorType": "SimulatedTransientError", "processingCount": null}
+CloudWatch 2026-12-19T14:40:59.475000+00:00 {"orderId": "W303-20261219143135-FAULT", "messageId": "147fe43d-806b-4ae1-8804-a5bb0b1a0aa4", "runId": "W303-20261219143135", "attempt": 2, "outcome": "FAILED", "errorType": "SimulatedTransientError", "processingCount": null}
+CloudWatch 2026-12-19T14:42:00.057000+00:00 {"orderId": "W303-20261219143135-FAULT", "messageId": "147fe43d-806b-4ae1-8804-a5bb0b1a0aa4", "runId": "W303-20261219143135", "attempt": 3, "outcome": "EXECUTED", "errorType": null, "processingCount": 1}
+CloudWatch 2026-12-19T14:42:00.087000+00:00 {"orderId": "W303-20261219143135-FAULT", "messageId": "147fe43d-806b-4ae1-8804-a5bb0b1a0aa4", "runId": "W303-20261219143135", "attempt": 3, "outcome": "SUCCESS", "errorType": null, "processingCount": 1}
+Queue counts after processing: [{'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}, {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}]
+Queue counts after processing: [{'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}, {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}]
+Observed receives: [1, 2, 3]
+Observed intervals (seconds): [(1, 2, 59.427), (2, 3, 60.612)]
+Orders: {"orderId": {"S": "W303-20261219143135-FAULT"}, "processingCount": {"N": "1"}, "totalAmount": {"N": "300000"}, "status": {"S": "PROCESSED"}}
+TC09 PASS — xác minh lỗi tạm thời, phục hồi và processingCount=1
