@@ -1,0 +1,13 @@
+Time: 2026-12-20T13:55:26.460640+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: a4cdbc6980d587aca02f58906de1eb8bf96b1f87
+Run ID: W307-20261220133509
+Phase: CLEANUP
+Apply: True
+CodeSHA256: E5vAYjy521dB+85th5pxgB0tswSX4xJ9ujPXIuuD14I=
+FaultMode: transient
+Mapping: 102e1ffb-a393-4298-a876-27c6c3d2f155 Enabled BatchSize: 5
+Orders cleanup-final {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ cleanup-final {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+TC14 CLEANUP PASS — fault off, mapping Disabled, queues rỗng (không purge/xóa tài nguyên)

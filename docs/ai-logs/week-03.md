@@ -110,3 +110,42 @@
 **Phần em đã sửa và hoàn thiện:** Em trực tiếp thực thi các câu lệnh, triển khai và kiểm thử trên AWS Learner Lab, cung cấp kết quả thực tế để phân tích, lưu ảnh và log minh chứng, kiểm tra source code, xác nhận kết quả kiểm thử và thực hiện quy trình Git.
 
 **Minh chứng:** [Issue #22](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/22), `evidence/week-03/W3-05/`.
+
+## AI-07 — W3-07
+
+- **Công cụ AI:** Antigravity
+- **Phiên bản/model:** Gemini Neon High
+- **Trạng thái:** APPROVED (ngày duyệt: 20/12/2026)
+
+**Prompt đã dùng:** Hỗ trợ tích hợp AWS Lambda Powertools Metrics vào Lambda Consumer Improved; xây dựng các chỉ số tùy chỉnh về số lần nhận, xử lý thành công, đơn trùng lặp, lỗi, retry, conflict và thời gian xử lý. Xây dựng script kiểm thử TC14, bổ sung unit test và regression test, tổng hợp tài liệu, worklog và minh chứng thực nghiệm.
+
+**Nội dung AI tạo ra:**
+
+- Mã nguồn tích hợp Powertools Metrics và cấu hình dependency.
+- Script kiểm thử `scripts/test_metrics_tc14.py`.
+- Unit tests và Python regression tests.
+- Tài liệu kỹ thuật W3-07, tổng hợp kết quả kiểm thử và cập nhật worklog.
+
+**Phần em đã sửa và hoàn thiện:** Rà soát mã nguồn và định nghĩa các metric; trực tiếp chạy typecheck, lint, build và kiểm thử local. Thực hiện đóng gói, xác minh Git SHA và ZIP SHA256, triển khai Lambda Consumer trên AWS Learner Lab, kiểm thử TC14, đối chiếu kết quả thực tế và kiểm tra lại nội dung tài liệu do AI hỗ trợ tạo ra trước khi commit.
+
+**Minh chứng:** [Issue #24](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/24), commit `a4cdbc6`, `evidence/week-03/W3-07/`.
+
+## AI-08 — W3-07
+
+- **Công cụ AI:** ChatGPT
+- **Phiên bản/model:** GPT-6.2 Sol Instant, GPT-6.2 Sol Medium, GPT-6.2 Sol High
+- **Trạng thái:** APPROVED (ngày duyệt: 20/12/2026)
+
+**Prompt đã dùng:** Hỗ trợ xây dựng kế hoạch thực hiện W3-07, xác định ý nghĩa và giá trị kỳ vọng của từng custom metric, thiết kế kịch bản TC14, hướng dẫn đóng gói và triển khai Lambda Consumer trên AWS Learner Lab. Hỗ trợ xử lý lỗi Git SHA, hướng dẫn kiểm tra CloudWatch Metrics, phân tích kết quả thực nghiệm và đối chiếu tiêu chí nghiệm thu.
+
+**Nội dung AI tạo ra:**
+
+- Prompt triển khai W3-07 dành cho Antigravity.
+- Kịch bản và tiêu chí kiểm thử TC14.
+- Hướng dẫn xác minh Git SHA, ZIP SHA256 và thực hiện các bước kiểm thử trên AWS.
+- Hướng dẫn kiểm tra biểu đồ CloudWatch, thu thập minh chứng và khôi phục cấu hình.
+- Phân tích kết quả kiểm thử, hạn chế và đề xuất nội dung báo cáo.
+
+**Phần em đã sửa và hoàn thiện:** Trực tiếp thực hiện các lệnh trên PowerShell và AWS CloudShell; xác minh checksum của artifact; triển khai và kiểm thử 10 message gồm 7 đơn hàng riêng biệt và 3 message trùng lặp; đối chiếu Structured Logs, EMF và CloudWatch Metrics. Thực hiện khôi phục cấu hình cuối phiên, thu thập 10 ảnh và 5 file log, kiểm tra kết quả và xác nhận thời gian thực tế 50 phút.
+
+**Minh chứng:** [Issue #24](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/24), commit `a4cdbc6`, `evidence/week-03/W3-07/`.
