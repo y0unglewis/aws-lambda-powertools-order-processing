@@ -5,6 +5,7 @@ const {
 } = require("../../dist/services/order.service.js");
 
 const {
+    OrderPayloadConflictError,
     OrderRepository
 } = require("../../dist/repositories/order.repository.js");
 
@@ -197,6 +198,61 @@ test("Từ chối đơn hàng có payload conflict", async () => {
 
         await expect(repository.saveOnce(order))
             .rejects.toThrow("DynamoDB unavailable");
+    });
+
+    test("saveOnceWithOutcome trả created=true khi ghi mới thành công", async () => {
+        client.send.mockResolvedValue({});
+
+        const result = await repository.saveOnceWithOutcome(order);
+
+        expect(result.created).toBe(true);
+        expect(result.order.orderId).toBe(order.orderId);
+        expect(result.order.processingCount).toBe(1);
+    });
+
+    test("saveOnceWithOutcome trả created=false khi conditional-write fallback trùng payload", async () => {
+        const existing = {
+            ...order,
+            payloadFingerprint: createPayloadFingerprint(order),
+            totalAmount: 300000,
+            processingCount: 1,
+            status: "PROCESSED",
+            processedAt: "2026-12-20T00:00:00.000Z"
+        };
+        const error = new Error("ConditionalCheckFailedException");
+        error.name = "ConditionalCheckFailedException";
+
+        client.send
+            .mockRejectedValueOnce(error)
+            .mockResolvedValueOnce({ Item: existing });
+
+        const result = await repository.saveOnceWithOutcome(order);
+
+        expect(result.created).toBe(false);
+        expect(result.order).toEqual(existing);
+    });
+
+    test("saveOnceWithOutcome ném OrderPayloadConflictError khi khác payload", async () => {
+        const error = new Error("Order already exists");
+        error.name = "ConditionalCheckFailedException";
+
+        client.send
+            .mockRejectedValueOnce(error)
+            .mockResolvedValueOnce({
+                Item: {
+                    ...order,
+                    quantity: 4,
+                    payloadFingerprint: createPayloadFingerprint({
+                        ...order,
+                        quantity: 4
+                    })
+                }
+            });
+
+        const caught = await repository.saveOnceWithOutcome(order).catch(err => err);
+        expect(caught).toBeInstanceOf(OrderPayloadConflictError);
+        expect(caught.name).toBe("OrderPayloadConflictError");
+        expect(caught.message).toBe("Order payload conflict.");
     });
     
 });

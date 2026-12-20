@@ -225,6 +225,7 @@ describe("Kiểm tra Lambda Consumer Handler với Partial Batch Failure", () =>
             requestId: "req-corr-01",
             batchSize: 1,
             processingCount: 1,
+            created: true,
             outcome: "SUCCESS"
         });
     });

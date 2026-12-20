@@ -18,10 +18,17 @@ const {
 } = require("@aws-lambda-powertools/logger");
 
 const {
+    Metrics
+} = require("@aws-lambda-powertools/metrics");
+
+const {
     IDEMPOTENCY_TTL_SECONDS,
+    METRICS_NAMESPACE,
+    METRICS_SERVICE_NAME,
     createBatchProcessor,
     createIdempotencyConfig,
-    createLogger
+    createLogger,
+    createMetrics
 } = require("../../dist/config/powertools.js");
 
 describe("Kiểm tra cấu hình Powertools", () => {
@@ -56,5 +63,20 @@ describe("Kiểm tra cấu hình Powertools", () => {
         expect(processor).toBeInstanceOf(BatchProcessor);
         expect(processor.eventType).toBe(EventType.SQS);
         expect(typeof processPartialResponse).toBe("function");
+    });
+
+    test("Khởi tạo Powertools Metrics với namespace và service dimension cố định", () => {
+        expect(METRICS_NAMESPACE).toBe("OrderProcessing");
+        expect(METRICS_SERVICE_NAME).toBe("order-processing");
+
+        const metrics = createMetrics();
+        expect(metrics).toBeInstanceOf(Metrics);
+
+        metrics.addMetric("OrdersReceived", "Count", 1);
+        const emf = metrics.serializeMetrics();
+        expect(emf._aws.CloudWatchMetrics[0].Namespace).toBe("OrderProcessing");
+        expect(emf._aws.CloudWatchMetrics[0].Dimensions).toEqual([["service"]]);
+        expect(emf.service).toBe("order-processing");
+        metrics.clearMetrics();
     });
 });
