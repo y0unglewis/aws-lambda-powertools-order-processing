@@ -1,7 +1,7 @@
 # Khai báo sử dụng AI — Tuần 3
 
 - Công cụ: ChatGPT, Antigravity
-- Model: GPT-6.2 Sol, GPT-6.2 Sol Medium, GPT-6.2 Instant, Gemini Neon Medium, Gemini Neon High
+- Model: GPT-6.2 Sol Instant, GPT-6.2 Sol Medium, GPT-6.2 Sol High, Gemini Neon Medium, Gemini Neon High
 - Các prompt được chuẩn hóa cách diễn đạt, giữ nguyên nội dung yêu cầu thực tế.
 
 ## AI-01 — W3-03
@@ -39,7 +39,7 @@
 ## AI-03 — W3-04
 
 - **Công cụ AI:** ChatGPT
-- **Phiên bản/model:** GPT-6.2 Instant
+- **Phiên bản/model:** GPT-6.2 Sol Instant
 - **Trạng thái:** APPROVED (ngày duyệt: 20/12/2026)
 
 **Prompt đã dùng:** Rà soát script kiểm thử TC10 và TC11, phân tích log thực nghiệm, hướng dẫn tiếp tục triển khai W3-04 trên AWS Learner Lab. Kiểm tra native SQS redrive, kết quả xử lý đơn hàng, trạng thái queue và cấu hình cuối phiên. Đánh giá các hạn chế của script và xây dựng yêu cầu cải thiện để tăng độ tin cậy của kiểm thử.
@@ -99,7 +99,7 @@
 ## AI-06 — W3-05
 
 - **Công cụ AI:** ChatGPT
-- **Phiên bản/model:** GPT-6.2 Sol
+- **Phiên bản/model:** GPT-6.2 Sol High, GPT-6.2 Sol Medium, GPT-6.2 Sol Instant
 - **Trạng thái:** APPROVED (ngày duyệt: 20/12/2026)
 
 **Prompt đã dùng:** Hướng dẫn triển khai và kiểm thử Partial Batch Failure với AWS Lambda Powertools. Phân tích kết quả thực nghiệm, xử lý trường hợp SQS chia batch, kiểm tra retry, DLQ, redrive, all-batch failure và corrected replay. Hướng dẫn thu thập minh chứng, khôi phục cấu hình AWS và kiểm tra trạng thái cuối phiên.

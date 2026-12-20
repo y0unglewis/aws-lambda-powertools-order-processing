@@ -3,8 +3,9 @@
 Mặc định chạy PREFLIGHT chỉ đọc, không gửi message. Chỉ gửi batch hỗn hợp gồm
 2 đơn hợp lệ (OK1, OK2) và 1 đơn lỗi persistent (FAULT) khi truyền cờ --apply.
 Không deploy, không tự đổi cấu hình Lambda/Event Source Mapping, không purge queue.
-Nếu AWS chia nhỏ các record sang nhiều Lambda invocation khác nhau, script dừng
-và không kết luận TC12 PASS.
+TC12 chấp nhận batch bị chia nếu có ít nhất một record hợp lệ và record lỗi cùng
+thuộc một Lambda invocation (mixed invocation thực tế); nếu không có mixed
+invocation thực tế thì script dừng và không kết luận TC12 PASS.
 """
 import argparse
 from datetime import datetime, timezone
