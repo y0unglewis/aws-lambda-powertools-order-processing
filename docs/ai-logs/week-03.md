@@ -1,9 +1,8 @@
 # Khai báo sử dụng AI — Tuần 3
 
-- Công cụ: ChatGPT
-- Model: GPT-6.2 Sol Medium
+- Công cụ: ChatGPT, Antigravity
+- Model: GPT-6.2 Sol Medium, GPT-6.2 Instant, Gemini Neon Medium, Gemini Neon High
 - Các prompt được chuẩn hóa cách diễn đạt, giữ nguyên nội dung yêu cầu thực tế.
-- Ngày duyệt: 19/12/2026
 
 ## AI-01 — W3-03
 
@@ -18,3 +17,64 @@
 **Phần em đã sửa và hoàn thiện:** Em rà soát mã nguồn và tài liệu, chạy typecheck/lint/build và 76/76 unit tests (9/9 suites) trên máy cá nhân, trực tiếp đóng gói và deploy Lambda Consumer Improved trên AWS Learner Lab, cấu hình fault injection, chạy preflight và kiểm thử TC09 xác nhận 3 lần nhận (khoảng cách 59.427s và 60.612s) với `processingCount = 1`, lưu ảnh/log minh chứng và tắt fault injection cùng Event Source Mapping sau khi kiểm thử.
 
 **Minh chứng:** [Issue #20](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/20), commit `9760db8`, `evidence/week-03/W3-03/`.
+
+## AI-02 — W3-04
+
+- **Công cụ AI:** Antigravity
+- **Phiên bản/model:** Gemini Neon Medium
+- **Trạng thái:** APPROVED (ngày duyệt: 20/12/2026)
+
+**Prompt đã dùng:** Triển khai W3-04 theo Issue #21 về DLQ và native SQS redrive. Xây dựng tài liệu thiết kế, script kiểm thử TC10 và TC11, hướng dẫn thực hiện trên AWS Learner Lab, thu thập minh chứng và khôi phục cấu hình sau kiểm thử. Tuân thủ các quy định của repository và không sử dụng SendMessage thay thế native SQS redrive khi gặp giới hạn quyền.
+
+**Nội dung AI tạo ra:**
+- Xây dựng tài liệu thiết kế DLQ và native SQS redrive.
+- Xây dựng script kiểm thử TC10 và TC11.
+- Hỗ trợ triển khai kiểm thử lỗi kéo dài và thu thập minh chứng trên AWS.
+
+**Phần em đã sửa và hoàn thiện:**
+- Thực hiện các bước kiểm thử trên AWS Learner Lab.
+- Kiểm tra kết quả retry, DLQ và trạng thái dữ liệu trong DynamoDB.
+- Rà soát các lỗi phát sinh trong quá trình thực hiện và tiếp tục hiệu chỉnh với ChatGPT.
+
+## AI-03 — W3-04
+
+- **Công cụ AI:** ChatGPT
+- **Phiên bản/model:** GPT-6.2 Instant
+- **Trạng thái:** APPROVED (ngày duyệt: 20/12/2026)
+
+**Prompt đã dùng:** Rà soát script kiểm thử TC10 và TC11, phân tích log thực nghiệm, hướng dẫn tiếp tục triển khai W3-04 trên AWS Learner Lab. Kiểm tra native SQS redrive, kết quả xử lý đơn hàng, trạng thái queue và cấu hình cuối phiên. Đánh giá các hạn chế của script và xây dựng yêu cầu cải thiện để tăng độ tin cậy của kiểm thử.
+
+**Nội dung AI tạo ra:**
+- Hỗ trợ kiểm tra và nghiệm thu kết quả TC10, TC11.
+- Hướng dẫn xác minh native SQS redrive và dữ liệu trong DynamoDB.
+- Hướng dẫn tắt fault injection, vô hiệu hóa Event Source Mapping và giữ lại tài nguyên phục vụ W3-05.
+- Rà soát minh chứng, phát hiện các hạn chế của script và đề xuất cải thiện.
+
+**Phần em đã sửa và hoàn thiện:**
+- Trực tiếp thực hiện các lệnh kiểm thử và xác minh trên AWS.
+- Đối chiếu kết quả CloudWatch Logs, SQS và DynamoDB.
+- Thu thập ảnh chụp màn hình và log thực nghiệm.
+- Kiểm tra nội dung đề xuất trước khi tiếp tục cải thiện script.
+
+## AI-04 — W3-04
+
+- **Công cụ AI:** Antigravity
+- **Phiên bản/model:** Gemini Neon High
+- **Trạng thái:** APPROVED (ngày duyệt: 20/12/2026)
+
+**Prompt đã dùng:** Cải thiện script kiểm thử TC10 và TC11 dựa trên kết quả rà soát. Siết chặt kiểm tra attempt, tương quan orderId, runId và messageId; xác định chính xác native redrive task; kiểm tra số lượng message được chuyển; phân biệt lỗi quyền truy cập với lỗi API hoặc cấu hình. Bổ sung unit/regression tests mock và cập nhật tài liệu thiết kế. Không thay đổi minh chứng AWS đã thu thập và không tự thực hiện lại kiểm thử trên AWS.
+
+**Nội dung AI tạo ra:**
+- Cải thiện cơ chế xác minh attempt 1–5 của TC10.
+- Bổ sung cơ chế xác định danh tính native SQS redrive task và kiểm tra số lượng message được chuyển.
+- Tăng độ chính xác khi tương quan CloudWatch Logs sau redrive.
+- Phân biệt lỗi AccessDenied với các lỗi API hoặc cấu hình khác.
+- Cập nhật tài liệu về tác động của ReceiveMessage đối với ApproximateReceiveCount.
+- Bổ sung 18 unit/regression tests mock.
+
+**Phần em đã sửa và hoàn thiện:**
+- Rà soát source code và kết quả kiểm thử local.
+- Kiểm tra kết quả 76/76 Jest tests, 18/18 DLQ regression tests và 4/4 worklog tests.
+- Giữ nguyên minh chứng thực nghiệm AWS của commit 30923d74de82d2fa33f41138553d6c0b14b82a51.
+- Phân biệt kết quả kiểm thử AWS thực tế với kết quả kiểm thử mock của phiên bản script cải tiến.
+- Kiểm tra và commit các thay đổi vào repository.
