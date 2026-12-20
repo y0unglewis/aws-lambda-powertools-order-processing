@@ -1,5 +1,14 @@
-import type { Context, SQSEvent, SQSRecord } from "aws-lambda";
+import type {
+    Context,
+    SQSBatchResponse,
+    SQSEvent,
+    SQSRecord
+} from "aws-lambda";
 import type { Logger } from "@aws-lambda-powertools/logger";
+import {
+    BatchProcessor,
+    processPartialResponse
+} from "@aws-lambda-powertools/batch";
 
 import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
 import { DynamoDBDocumentClient } from "@aws-sdk/lib-dynamodb";
@@ -18,6 +27,7 @@ import {
 } from "../config/fault-injection";
 
 import {
+    createBatchProcessor,
     createIdempotencyConfig,
     createLogger
 } from "../config/powertools";
@@ -27,6 +37,8 @@ type LogFields = {
     messageId: string | null;
     runId: string | null;
     attempt: number | null;
+    requestId: string | null;
+    batchSize: number;
 };
 
 interface OrderProcessor {
@@ -38,10 +50,12 @@ interface OrderProcessor {
 
 const logger = createLogger();
 
-// Lấy thông tin phục vụ truy vết từng SQS record
+// Lấy thông tin phục vụ truy vết từng SQS record và phiên Lambda invocation
 function getLogFields(
     record: SQSRecord,
-    orderId: string | null
+    orderId: string | null,
+    requestId: string | null,
+    batchSize: number
 ): LogFields {
 
     const attempt = Number(
@@ -60,15 +74,18 @@ function getLogFields(
         runId,
         attempt: Number.isInteger(attempt) && attempt > 0
             ? attempt
-            : null
+            : null,
+        requestId,
+        batchSize
     };
 }
 
-// Chỉ sử dụng tên lỗi đã xác định, không ghi lỗi gốc
+// Chỉ sử dụng tên lỗi đã xác định, không ghi lỗi gốc hoặc payload
 function getSafeErrorType(error: unknown): string {
 
     const allowedTypes = [
         "SyntaxError",
+        "TimeoutError",
         "IdempotencyValidationError",
         "IdempotencyAlreadyInProgressError",
         "IdempotencyPersistenceLayerError",
@@ -90,18 +107,28 @@ function getSafeErrorType(error: unknown): string {
     return "ProcessingError";
 }
 
-// Tạo Consumer để kiểm thử độc lập
+// Tạo Consumer hỗ trợ partial batch response để kiểm thử độc lập
 export function createConsumerHandler(
     repository: OrderProcessor,
     log: Pick<Logger, "info" | "error"> = logger,
-    faultConfig: FaultConfig = { mode: "off" }
+    faultConfig: FaultConfig = { mode: "off" },
+    processor: BatchProcessor = createBatchProcessor()
 ) {
 
-    return async function (event: SQSEvent): Promise<void> {
+    return async function (
+        event: SQSEvent,
+        context?: Context
+    ): Promise<SQSBatchResponse> {
 
-        for (const record of event.Records) {
+        const batchSize = Array.isArray(event.Records)
+            ? event.Records.length
+            : 0;
+        const requestId = isValidId(context?.awsRequestId)
+            ? context.awsRequestId
+            : null;
 
-            let fields = getLogFields(record, null);
+        const recordHandler = async (record: SQSRecord): Promise<void> => {
+            let fields = getLogFields(record, null, requestId, batchSize);
 
             try {
                 const order: unknown = JSON.parse(record.body);
@@ -110,7 +137,12 @@ export function createConsumerHandler(
                     throw new Error("Invalid order event.");
                 }
 
-                fields = getLogFields(record, order.orderId);
+                fields = getLogFields(
+                    record,
+                    order.orderId,
+                    requestId,
+                    batchSize
+                );
 
                 // Để Lambda/SQS tự thử lại khi lỗi; không sleep/retry lồng.
                 injectTestFault(faultConfig, order.orderId, fields.attempt);
@@ -134,16 +166,26 @@ export function createConsumerHandler(
                     outcome: "FAILED"
                 });
 
-                // Không chuyển lỗi gốc ra Lambda runtime vì
-                // có thể chứa dữ liệu existingRecord.
+                // Không chuyển lỗi gốc ra Powertools Batch hoặc Lambda runtime
+                // vì có thể chứa dữ liệu existingRecord hoặc payload.
                 // eslint-disable-next-line preserve-caught-error -- Bảo vệ dữ liệu nhạy cảm trong lỗi gốc.
                 throw new Error("Order processing failed.");
             }
-        }
+        };
+
+        // Xử lý tuần tự từng record để tránh tranh chấp Idempotency nội batch
+        // khi SQS Standard giao trùng orderId; giữ throwOnFullBatchFailure=true
+        // để toàn batch lỗi không bị báo thành công giả.
+        return processPartialResponse(event, recordHandler, processor, {
+            context,
+            processInParallel: false,
+            throwOnFullBatchFailure: true
+        });
     };
 }
 
 const idempotencyConfig = createIdempotencyConfig();
+const batchProcessor = createBatchProcessor();
 
 let consumerHandler:
     ReturnType<typeof createConsumerHandler> | undefined;
@@ -152,7 +194,7 @@ let consumerHandler:
 export async function handler(
     event: SQSEvent,
     context: Context
-): Promise<void> {
+): Promise<SQSBatchResponse> {
 
     if (!consumerHandler) {
 
@@ -184,6 +226,7 @@ export async function handler(
             tableName: idempotencyTableName
         });
 
+        // Bọc Powertools Idempotency riêng cho từng record, kết hợp conditional write.
         const processOrder = makeIdempotent(
             async (
                 order: OrderInput,
@@ -208,12 +251,15 @@ export async function handler(
             }
         );
 
-        consumerHandler = createConsumerHandler({
-            save: processOrder
-        }, logger, faultConfig);
+        consumerHandler = createConsumerHandler(
+            { save: processOrder },
+            logger,
+            faultConfig,
+            batchProcessor
+        );
     }
 
     idempotencyConfig.registerLambdaContext(context);
 
-    await consumerHandler(event);
+    return consumerHandler(event, context);
 }

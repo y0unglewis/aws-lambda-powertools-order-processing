@@ -1,4 +1,10 @@
 const {
+    BatchProcessor,
+    EventType,
+    processPartialResponse
+} = require("@aws-lambda-powertools/batch");
+
+const {
     IdempotencyConfig,
     makeIdempotent
 } = require("@aws-lambda-powertools/idempotency");
@@ -13,6 +19,7 @@ const {
 
 const {
     IDEMPOTENCY_TTL_SECONDS,
+    createBatchProcessor,
     createIdempotencyConfig,
     createLogger
 } = require("../../dist/config/powertools.js");
@@ -41,5 +48,13 @@ describe("Kiểm tra cấu hình Powertools", () => {
         const logger = createLogger();
 
         expect(logger).toBeInstanceOf(Logger);
+    });
+
+    test("Khởi tạo Powertools BatchProcessor cho SQS Standard", () => {
+        const processor = createBatchProcessor();
+
+        expect(processor).toBeInstanceOf(BatchProcessor);
+        expect(processor.eventType).toBe(EventType.SQS);
+        expect(typeof processPartialResponse).toBe("function");
     });
 });

@@ -1,4 +1,5 @@
 const { jest: jestMock } = require("@jest/globals");
+const { FullBatchFailureError } = require("@aws-lambda-powertools/batch");
 const {
     readFaultConfig,
     injectTestFault
@@ -17,10 +18,10 @@ const order = {
 const transient = { mode: "transient", orderId: order.orderId };
 const persistent = { mode: "persistent", orderId: order.orderId };
 
-function event(receiveCount, data = order) {
+function event(receiveCount, data = order, messageId = "MSG-001") {
     return {
         Records: [{
-            messageId: "MSG-001",
+            messageId,
             body: JSON.stringify(data),
             attributes: { ApproximateReceiveCount: receiveCount }
         }]
@@ -64,7 +65,7 @@ describe("Giả lập lỗi và thử lại có kiểm soát", () => {
     test("Lỗi tạm thời hai lượt nhận đầu, lượt thứ ba thành công", async () => {
         const { repository, logger, handler } = setup(transient);
         for (const attempt of [1, 2]) {
-            await expect(handler(event(String(attempt)))).rejects.toThrow("Order processing failed.");
+            await expect(handler(event(String(attempt)))).rejects.toThrow(FullBatchFailureError);
             expect(logger.error).toHaveBeenLastCalledWith("Order processing failed",
                 expect.objectContaining({
                     orderId: order.orderId, messageId: "MSG-001",
@@ -72,7 +73,8 @@ describe("Giả lập lỗi và thử lại có kiểm soát", () => {
                 }));
         }
         expect(repository.save).not.toHaveBeenCalled();
-        await handler(event("3"));
+        const result = await handler(event("3"));
+        expect(result).toEqual({ batchItemFailures: [] });
         expect(repository.save).toHaveBeenCalledTimes(1);
         expect(logger.info).toHaveBeenLastCalledWith("Order processing completed",
             expect.objectContaining({ attempt: 3, processingCount: 1, outcome: "SUCCESS" }));
@@ -82,7 +84,7 @@ describe("Giả lập lỗi và thử lại có kiểm soát", () => {
         "Không bỏ qua lỗi khi metadata nhận không hợp lệ: %s",
         async count => {
             const { repository, handler } = setup(transient);
-            await expect(handler(event(count))).rejects.toThrow("Order processing failed.");
+            await expect(handler(event(count))).rejects.toThrow(FullBatchFailureError);
             expect(repository.save).not.toHaveBeenCalled();
         }
     );
@@ -90,7 +92,7 @@ describe("Giả lập lỗi và thử lại có kiểm soát", () => {
     test("Lỗi kéo dài không ghi nghiệp vụ qua năm lần nhận mô phỏng", async () => {
         const { repository, logger, handler } = setup(persistent);
         for (let count = 1; count <= 5; count++) {
-            await expect(handler(event(String(count)))).rejects.toThrow("Order processing failed.");
+            await expect(handler(event(String(count)))).rejects.toThrow(FullBatchFailureError);
         }
         expect(repository.save).not.toHaveBeenCalled();
         expect(logger.error).toHaveBeenLastCalledWith("Order processing failed",
@@ -99,14 +101,42 @@ describe("Giả lập lỗi và thử lại có kiểm soát", () => {
 
     test("Bản ghi ngoài phạm vi ID thử nghiệm không bị ảnh hưởng", async () => {
         const { repository, handler } = setup(persistent);
-        await handler(event("1", { ...order, orderId: "ORD-001" }));
+        const result = await handler(event("1", { ...order, orderId: "ORD-001" }));
+        expect(result).toEqual({ batchItemFailures: [] });
         expect(repository.save).toHaveBeenCalledTimes(1);
+    });
+
+    test("Batch hỗn hợp với persistent fault chỉ trả về messageId của bản ghi lỗi", async () => {
+        const { repository, handler } = setup(persistent);
+        const result = await handler({
+            Records: [
+                {
+                    messageId: "MSG-VALID-1",
+                    body: JSON.stringify({ ...order, orderId: "W305-20261220010000-OK1" }),
+                    attributes: { ApproximateReceiveCount: "1" }
+                },
+                {
+                    messageId: "MSG-FAULT",
+                    body: JSON.stringify(order),
+                    attributes: { ApproximateReceiveCount: "1" }
+                },
+                {
+                    messageId: "MSG-VALID-2",
+                    body: JSON.stringify({ ...order, orderId: "W305-20261220010000-OK2" }),
+                    attributes: { ApproximateReceiveCount: "1" }
+                }
+            ]
+        });
+        expect(result).toEqual({
+            batchItemFailures: [{ itemIdentifier: "MSG-FAULT" }]
+        });
+        expect(repository.save).toHaveBeenCalledTimes(2);
     });
 
     test("Không cho client bật lỗi bằng thuộc tính trong body", async () => {
         const { repository, handler } = setup({ mode: "off" });
         await expect(handler(event("1", { ...order, faultMode: "persistent" })))
-            .rejects.toThrow("Order processing failed.");
+            .rejects.toThrow(FullBatchFailureError);
         expect(repository.save).not.toHaveBeenCalled();
     });
 });

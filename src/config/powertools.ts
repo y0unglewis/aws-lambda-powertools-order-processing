@@ -1,3 +1,4 @@
+import { BatchProcessor, EventType } from "@aws-lambda-powertools/batch";
 import { IdempotencyConfig } from "@aws-lambda-powertools/idempotency";
 import { Logger } from "@aws-lambda-powertools/logger";
 
@@ -19,4 +20,9 @@ export function createLogger(): Logger {
     return new Logger({
         serviceName: "order-processing"
     });
+}
+
+// Khởi tạo bộ xử lý lỗi từng phần cho SQS Standard
+export function createBatchProcessor(): BatchProcessor {
+    return new BatchProcessor(EventType.SQS);
 }
