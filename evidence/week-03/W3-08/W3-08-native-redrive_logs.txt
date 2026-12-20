@@ -1,0 +1,12 @@
+Account: 507796976785
+Region: us-east-1
+Order ID: W308-20261220153243-FAULT
+UTC: 2026-12-20T15:50:26.416770+00:00
+Phase: recover
+lambda-powertools-order-processing-lambda-errors-alarm 2026-12-20T15:35:53.795000+00:00 ALARM
+lambda-powertools-order-processing-lambda-errors-alarm 2026-12-20T15:45:53.796000+00:00 OK
+lambda-powertools-order-processing-dlq-messages-alarm 2026-12-20T15:42:37.991000+00:00 ALARM
+DLQ order verified: W308-20261220153243-FAULT
+Fault mode: off
+Native SQS redrive started
+Exit code: 0

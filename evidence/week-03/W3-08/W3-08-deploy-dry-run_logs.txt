@@ -1,0 +1,9 @@
+Time: 2026-12-20T15:13:34.036236+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: 7e5d551221375512fb0f93d0546c6daf39f3c794
+Phase: DEPLOY
+Apply: False
+DRY-RUN PLAN: {"dashboard": {"name": "lambda-powertools-order-processing-monitoring", "action": "create", "widgets": 8}, "alarms": [{"name": "lambda-powertools-order-processing-dlq-messages-alarm", "action": "create", "namespace": "AWS/SQS", "metric": "ApproximateNumberOfMessagesVisible", "statistic": "Maximum", "threshold": 1.0}, {"name": "lambda-powertools-order-processing-lambda-errors-alarm", "action": "create", "namespace": "AWS/Lambda", "metric": "Errors", "statistic": "Sum", "threshold": 1.0}]}
+W3-08 DEPLOY DRY-RUN — chưa thay đổi AWS (cần --apply)
+Exit code: 0

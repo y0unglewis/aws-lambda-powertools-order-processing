@@ -1,0 +1,9 @@
+Time: 2026-12-20T15:14:03.277860+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: 7e5d551221375512fb0f93d0546c6daf39f3c794
+Phase: DEPLOY
+Apply: True
+Saved manifest: /home/cloudshell-user/.w3-08-monitoring-manifest.json
+W3-08 DEPLOY PASS — đã tạo/cập nhật idempotent 1 Dashboard và 2 Alarms
+Exit code: 0

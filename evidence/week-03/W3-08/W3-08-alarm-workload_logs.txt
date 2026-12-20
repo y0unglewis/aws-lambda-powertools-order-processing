@@ -1,0 +1,15 @@
+Account: 507796976785
+Region: us-east-1
+Order ID: W308-20261220153243-FAULT
+UTC: 2026-12-20T15:33:50.381838+00:00
+Phase: run
+Alarm states: {"lambda-powertools-order-processing-dlq-messages-alarm": "OK", "lambda-powertools-order-processing-lambda-errors-alarm": "OK"}
+Fault mode: persistent
+Mapping state: Enabling
+Mapping state: Enabling
+Mapping state: Enabling
+Mapping state: Enabling
+Mapping state: Enabled
+Sent one message: 0c9d6092-bfee-41c5-a6cc-43512820ff4f
+SUBMISSION PASS — awaiting alarms and DLQ
+Exit code: 0

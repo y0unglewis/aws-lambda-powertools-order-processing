@@ -149,3 +149,38 @@
 **Phần em đã sửa và hoàn thiện:** Trực tiếp thực hiện các lệnh trên PowerShell và AWS CloudShell; xác minh checksum của artifact; triển khai và kiểm thử 10 message gồm 7 đơn hàng riêng biệt và 3 message trùng lặp; đối chiếu Structured Logs, EMF và CloudWatch Metrics. Thực hiện khôi phục cấu hình cuối phiên, thu thập 10 ảnh và 5 file log, kiểm tra kết quả và xác nhận thời gian thực tế 50 phút.
 
 **Minh chứng:** [Issue #24](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/24), commit `a4cdbc6`, `evidence/week-03/W3-07/`.
+
+## AI-09 — W3-08
+
+- **Công cụ AI:** Google Antigravity
+- **Phiên bản/model:** Gemini Neon High
+- **Trạng thái:** APPROVED (ngày duyệt: 20/12/2026)
+
+**Prompt đã dùng:** Triển khai W3-08 theo Issue #25 về CloudWatch Dashboard và Alarms (`scripts/manage_cloudwatch_monitoring.py`, mock regression tests, tài liệu W3-08, CI); rà soát và gia cố an toàn `GetMetricStatistics`, `PutDashboard` warning, manifest atomic và cleanup; sau đó hoàn thiện báo cáo, kiểm kê evidence, cập nhật worklog 120 phút và bản nháp AI log, không tự ý commit/push hay thao tác AWS.
+
+**Nội dung AI tạo ra:**
+
+- Xây dựng và gia cố `scripts/manage_cloudwatch_monitoring.py` (preflight, deploy dry-run/apply, verify, cleanup, manifest atomic, căn chỉnh/phân đoạn `GetMetricStatistics` theo phút UTC tối đa 1440 datapoints, xử lý `DashboardValidationMessages`, đối chiếu ownership trước khi cleanup).
+- Bổ sung mock regression tests (`tests/test_cloudwatch_monitoring.py`) và tích hợp CI (`.github/workflows/ci.yml`).
+- Cập nhật tài liệu `docs/knowledge/W3-08-Monitoring.md`, nhật ký `docs/worklogs/week-03-y0unglewis.md`, `docs/worklogs/SUMMARY.md` và kiểm tra minh chứng tại `evidence/week-03/W3-08/`.
+
+**Phần em đã sửa và hoàn thiện:** Trực tiếp thực thi các bước trên AWS Learner Lab (preflight, deploy dry-run/apply, verify, chạy workload persistent fault, quan sát ALARM/OK, native SQS redrive, kiểm tra recovery và tài nguyên cuối phiên), chụp và thay thế lại ảnh 24 & 26, thu thập 28 PNG + 11 TXT, xác nhận giờ công thực tế 120 phút và rà soát kết quả trước khi commit.
+
+**Minh chứng:** [Issue #25](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/25), commit `7e5d551`, `evidence/week-03/W3-08/`.
+
+## AI-10 — W3-08
+
+- **Công cụ AI:** OpenAI ChatGPT
+- **Phiên bản/model:** GPT-6.2 Sol High, GPT-6.2 Sol Medium, GPT-6.2 Sol Instant
+- **Trạng thái:** APPROVED (ngày duyệt: 20/12/2026)
+
+**Prompt đã dùng:** Hỗ trợ rà soát, hướng dẫn triển khai và kiểm thử CloudWatch Dashboard và Alarms (W3-08) trên AWS Learner Lab bằng lỗi persistent fault thực tế, quan sát chuyển trạng thái ALARM/OK, thực hiện native SQS redrive, kiểm tra khôi phục cuối phiên và soạn yêu cầu hoàn thiện báo cáo/evidence.
+
+**Nội dung AI tạo ra:**
+
+- Hỗ trợ hướng dẫn rà soát, triển khai, kiểm thử Alarm bằng lỗi thực tế và native SQS redrive trên AWS Learner Lab.
+- Hỗ trợ kiểm tra kết quả log/ảnh minh chứng và quy trình khôi phục cuối phiên.
+
+**Phần em đã sửa và hoàn thiện:** Trực tiếp chạy lệnh trên AWS CloudShell/PowerShell, xác minh từng trạng thái thực tế trên Console, xử lý lỗi Git SHA ở preflight attempt 01, thu thập minh chứng gốc và kiểm chứng lại kết quả trước khi tổng hợp báo cáo.
+
+**Minh chứng:** [Issue #25](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/25), commit `7e5d551`, `evidence/week-03/W3-08/`.

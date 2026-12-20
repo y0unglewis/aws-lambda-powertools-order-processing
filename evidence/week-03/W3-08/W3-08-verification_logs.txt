@@ -1,0 +1,11 @@
+Time: 2026-12-20T15:14:23.408629+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: 7e5d551221375512fb0f93d0546c6daf39f3c794
+Phase: VERIFY
+Apply: False
+Dashboard verified: lambda-powertools-order-processing-monitoring
+Alarm states (không dùng SetAlarmState): {"lambda-powertools-order-processing-dlq-messages-alarm": {"StateValue": "INSUFFICIENT_DATA", "StateReason": "Unchecked: Initial alarm creation"}, "lambda-powertools-order-processing-lambda-errors-alarm": {"StateValue": "INSUFFICIENT_DATA", "StateReason": "Unchecked: Initial alarm creation"}}
+Historical datapoints (24h, None = không có datapoint): {"OrderProcessing/OrdersReceived": {"datapoints": 3, "Sum": 12.0}, "OrderProcessing/OrdersProcessed": {"datapoints": 2, "Sum": 7.0}, "OrderProcessing/DuplicateOrders": {"datapoints": 1, "Sum": 3.0}, "OrderProcessing/OrderConflicts": null, "OrderProcessing/OrderErrors": {"datapoints": 2, "Sum": 2.0}, "OrderProcessing/OrderRetries": {"datapoints": 2, "Sum": 2.0}, "OrderProcessing/ProcessingDuration": {"datapoints": 3, "SampleCount": 12.0, "Average": 338.1517300833347}, "AWS/Lambda/Errors": {"datapoints": 34, "Sum": 40.0}, "AWS/SQS/DLQVisible": {"datapoints": 1101, "Maximum": 3.0}}
+W3-08 VERIFY PASS — cấu hình Dashboard và 2 Alarms hợp lệ (chưa tự cleanup)
+Exit code: 0
