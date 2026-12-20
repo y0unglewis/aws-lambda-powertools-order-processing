@@ -1,0 +1,13 @@
+Time: 2026-12-20T15:13:08.517960+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: 7e5d551221375512fb0f93d0546c6daf39f3c794
+Phase: PREFLIGHT
+Apply: False
+Total dashboards in region: 0
+Existing W3-08 dashboard: False
+Existing W3-08 alarms: {"lambda-powertools-order-processing-dlq-messages-alarm": false, "lambda-powertools-order-processing-lambda-errors-alarm": false}
+Discovered custom metrics (OrderProcessing): ["DuplicateOrders", "OrderErrors", "OrderRetries", "OrdersProcessed", "OrdersReceived", "ProcessingDuration"]
+Planned resources: {"dashboard": "lambda-powertools-order-processing-monitoring", "alarms": ["lambda-powertools-order-processing-dlq-messages-alarm", "lambda-powertools-order-processing-lambda-errors-alarm"]}
+W3-08 PREFLIGHT PASS — chỉ đọc, đã xác minh quyền và kiểm tra va chạm tên
+Exit code: 0

@@ -1,0 +1,29 @@
+Account: 507796976785
+Region: us-east-1
+Order ID: W308-20261220153243-FAULT
+UTC: 2026-12-20T15:35:27.395933+00:00
+Phase: observe
+Source counts: [0, 1, 0]
+DLQ counts: [0, 0, 0]
+Orders item: null
+Alarm states: {"lambda-powertools-order-processing-dlq-messages-alarm": "OK", "lambda-powertools-order-processing-lambda-errors-alarm": "OK"}
+Account: 507796976785
+Region: us-east-1
+Order ID: W308-20261220153243-FAULT
+UTC: 2026-12-20T15:37:08.655731+00:00
+Phase: observe
+Source counts: [0, 1, 0]
+DLQ counts: [0, 0, 0]
+Orders item: null
+Alarm states: {"lambda-powertools-order-processing-dlq-messages-alarm": "OK", "lambda-powertools-order-processing-lambda-errors-alarm": "ALARM"}
+lambda-powertools-order-processing-lambda-errors-alarm 2026-12-20T15:35:53.795000+00:00 ALARM
+Account: 507796976785
+Region: us-east-1
+Order ID: W308-20261220153243-FAULT
+UTC: 2026-12-20T15:41:13.075146+00:00
+Phase: observe
+Source counts: [0, 0, 0]
+DLQ counts: [1, 0, 0]
+Orders item: null
+Alarm states: {"lambda-powertools-order-processing-dlq-messages-alarm": "OK", "lambda-powertools-order-processing-lambda-errors-alarm": "ALARM"}
+lambda-powertools-order-processing-lambda-errors-alarm 2026-12-20T15:35:53.795000+00:00 ALARM
