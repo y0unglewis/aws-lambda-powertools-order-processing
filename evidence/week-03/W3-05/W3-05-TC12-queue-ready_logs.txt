@@ -1,0 +1,11 @@
+Sun Dec 20 01:39:40 AM UTC 2026
+=== CHECK 1 ===
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "3",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+=== TC12 QUEUE READY PASS ===
+Exit code: 0

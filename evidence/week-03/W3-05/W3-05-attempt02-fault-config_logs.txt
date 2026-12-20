@@ -1,0 +1,52 @@
+=== W3-05 ATTEMPT 02 FAULT CONFIG ===
+Sun Dec 20 02:12:03 AM UTC 2026
+Git SHA: 047ba7fbba053fa89c132bd19621588e458693dd
+Run ID: W305-20261220020644
+=== VERIFY MAPPING ===
+{
+    "UUID": "102e1ffb-a393-4298-a876-27c6c3d2f155",
+    "BatchSize": 5,
+    "MaximumBatchingWindowInSeconds": 10,
+    "EventSourceArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-queue",
+    "MetricsConfig": {
+        "Metrics": []
+    },
+    "ScalingConfig": {
+        "MaximumConcurrency": 5
+    },
+    "FunctionArn": "arn:aws:lambda:us-east-1:507796976785:function:lambda-powertools-baseline-consumer",
+    "LastModified": "2026-12-20T02:05:04.543000+00:00",
+    "State": "Disabled",
+    "StateTransitionReason": "USER_INITIATED",
+    "FunctionResponseTypes": [
+        "ReportBatchItemFailures"
+    ],
+    "EventSourceMappingArn": "arn:aws:lambda:us-east-1:507796976785:event-source-mapping:102e1ffb-a393-4298-a876-27c6c3d2f155"
+}
+true
+=== VERIFY CONSUMER ===
+{
+  "State": "Active",
+  "LastUpdateStatus": "Successful",
+  "CodeSha256": "zMQUOU4fEwFgw/qM7aaqJXjmsBv3Ue98VqwG4r3JeGA=",
+  "Role": "arn:aws:iam::507796976785:role/LabRole",
+  "FaultMode": "off",
+  "FaultTarget": null
+}
+true
+=== CONFIGURE NEW FAULT TARGET ===
+{
+    "FunctionName": "lambda-powertools-baseline-consumer",
+    "LastUpdateStatus": "InProgress"
+}
+=== VERIFY FAULT CONFIGURATION ===
+{
+    "State": "Active",
+    "LastUpdateStatus": "Successful",
+    "CodeSha256": "zMQUOU4fEwFgw/qM7aaqJXjmsBv3Ue98VqwG4r3JeGA=",
+    "FaultMode": "persistent",
+    "FaultTarget": "W305-20261220020644-FAULT"
+}
+true
+=== W3-05 ATTEMPT 02 FAULT CONFIG PASS ===
+Exit code: 0

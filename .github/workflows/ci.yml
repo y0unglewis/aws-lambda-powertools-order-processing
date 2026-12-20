@@ -29,7 +29,10 @@ jobs:
         run: npm run lint
       - name: Build and unit tests
         run: npm test
-      - name: Check worklog tooling
+      - name: Check worklog and Python regression tests
         run: |
-          python3 -m unittest discover -s tests -p 'test_summarize_worklogs.py'
+          python3 -m py_compile scripts/summarize_worklogs.py scripts/test_dlq_tc10_tc11.py scripts/test_partial_batch_tc12.py tests/test_summarize_worklogs.py tests/test_dlq_tc10_tc11.py tests/test_partial_batch_tc12.py
+          python3 -m unittest discover -s tests -p 'test_summarize_worklogs.py' -v
+          python3 -m unittest discover -s tests -p 'test_dlq_tc10_tc11.py' -v
+          python3 -m unittest discover -s tests -p 'test_partial_batch_tc12.py' -v
           python3 scripts/summarize_worklogs.py --check

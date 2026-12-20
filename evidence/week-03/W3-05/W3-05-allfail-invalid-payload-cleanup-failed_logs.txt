@@ -1,0 +1,24 @@
+Account: 507796976785
+Region: us-east-1
+UTC: 2026-12-20 03:41:58
+Order: W305-20261220030214-FAULT
+{"messageId": "257e8f0c-1fca-4e43-a864-da6e606d36c3", "body": {"orderId": "W305-20261220030214-FAULT", "productId": "PROD-001", "quantity": 2, "unitPrice": 150000}}
+{"messageId": "11b94ba0-9ddd-4d8e-b7a1-52fa682f575f", "body": {"orderId": "W305-20261220030214-FAULT", "productId": "PROD-001", "quantity": 2, "unitPrice": 150000}}
+{"messageId": "c7de1e1f-6ccd-4718-8bf8-113d85e54e41", "body": {"orderId": "W305-20261220030214-FAULT", "productId": "PROD-001", "quantity": 2, "unitPrice": 150000}}
+VERIFIED: 3 invalid test payloads
+Missing schemaVersion and submittedAt
+Type DELETE-3 to delete these test messages: Traceback (most recent call last):
+  File "/home/cloudshell-user/w305_cleanup_invalid.py", line 148, in <module>
+    require(
+    ~~~~~~~^
+        input("Type DELETE-3 to delete these test messages: ").strip()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        == "DELETE-3",
+        ^^^^^^^^^^^^^^
+        "Cleanup cancelled"
+        ^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/cloudshell-user/w305_cleanup_invalid.py", line 24, in require
+    raise RuntimeError(message)
+RuntimeError: Cleanup cancelled

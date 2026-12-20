@@ -1,0 +1,21 @@
+=== W3-05 ATTEMPT 01 DLQ VERIFICATION ===
+Sun Dec 20 01:59:15 AM UTC 2026
+Run ID: W305-20261220012601
+=== VERIFY FAULT TARGET ===
+{
+    "FaultMode": "persistent",
+    "FaultTarget": "W305-20261220012601-FAULT"
+}
+true
+=== VERIFY DLQ MESSAGE ===
+[
+    {
+        "MessageId": "c02d8569-9853-4735-aa11-c5ca40bc4b12",
+        "Body": "{\"orderId\": \"W305-20261220012601-FAULT\", \"productId\": \"PROD-001\", \"quantity\": 2, \"unitPrice\": 150000, \"schemaVersion\": 1, \"submittedAt\": \"2026-12-20T01:37:43.350059+00:00\"}",
+        "ReceiveCount": "6"
+    }
+]
+true
+=== ATTEMPT 01 DLQ VERIFICATION PASS ===
+No message deleted or redriven.
+Exit code: 0

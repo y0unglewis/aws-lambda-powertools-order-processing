@@ -1,0 +1,20 @@
+=== CORRECTED REPLAY ===
+Sun Dec 20 03:46:06 AM UTC 2026
+Order: W305-20261220030214-FAULT
+true
+true
+true
+true
+true
+=== POST 1 ===
+HTTP: 202
+{"orderId":"W305-20261220030214-FAULT","status":"ACCEPTED"}
+=== POST 2 ===
+HTTP: 202
+{"orderId":"W305-20261220030214-FAULT","status":"ACCEPTED"}
+=== POST 3 ===
+HTTP: 202
+{"orderId":"W305-20261220030214-FAULT","status":"ACCEPTED"}
+=== CORRECTED REPLAY SUBMISSION PASS ===
+Sun Dec 20 03:46:13 AM UTC 2026
+Exit code: 0

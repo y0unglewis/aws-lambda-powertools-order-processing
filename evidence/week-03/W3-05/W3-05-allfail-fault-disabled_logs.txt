@@ -1,0 +1,19 @@
+=== DISABLE ALL-FAILURE FAULT ===
+Sun Dec 20 03:29:49 AM UTC 2026
+true
+{
+    "State": "Active",
+    "LastUpdateStatus": "InProgress"
+}
+{
+    "CodeSha256": "zMQUOU4fEwFgw/qM7aaqJXjmsBv3Ue98VqwG4r3JeGA=",
+    "Timeout": 10,
+    "State": "Active",
+    "LastUpdateStatus": "Successful",
+    "FaultMode": "off",
+    "FaultTarget": null
+}
+true
+=== FAULT DISABLED PASS ===
+Sun Dec 20 03:29:57 AM UTC 2026
+Exit code: 0

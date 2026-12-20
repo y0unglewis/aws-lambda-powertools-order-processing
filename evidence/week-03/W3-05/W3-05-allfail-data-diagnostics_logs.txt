@@ -1,0 +1,28 @@
+=== ALL-FAILURE DATA VERIFICATION ===
+Sun Dec 20 03:25:48 AM UTC 2026
+Run ID: W305-20261220030214
+{
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+true
+=== lambda-powertools-baseline-queue ===
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+=== lambda-powertools-baseline-dlq ===
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "3",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+=== DATA DIAGNOSTICS COMPLETED ===
+Exit code: 0

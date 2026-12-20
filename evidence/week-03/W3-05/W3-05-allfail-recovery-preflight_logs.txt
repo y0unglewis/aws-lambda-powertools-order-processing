@@ -1,0 +1,54 @@
+=== ALL-FAILURE RECOVERY PREFLIGHT ===
+Sun Dec 20 03:27:02 AM UTC 2026
+{
+    "CodeSha256": "zMQUOU4fEwFgw/qM7aaqJXjmsBv3Ue98VqwG4r3JeGA=",
+    "Timeout": 10,
+    "State": "Active",
+    "LastUpdateStatus": "Successful"
+}
+=== FAULT CONFIGURATION ===
+{
+  "ORDER_TEST_FAULT_ORDER_ID": "W305-20261220030214-FAULT",
+  "ORDER_TEST_FAULT_MODE": "persistent"
+}
+=== DLQ MESSAGE IDENTITIES ===
+[
+  {
+    "MessageId": "f9542ff5-176b-4f37-b3b6-6d2c28897a50",
+    "ReceiveCount": "6",
+    "Body": {
+      "orderId": "W305-20261220030214-FAULT",
+      "productId": "PROD-001",
+      "quantity": 2,
+      "unitPrice": 150000
+    }
+  },
+  {
+    "MessageId": "f9542ff5-176b-4f37-b3b6-6d2c28897a50",
+    "ReceiveCount": "7",
+    "Body": {
+      "orderId": "W305-20261220030214-FAULT",
+      "productId": "PROD-001",
+      "quantity": 2,
+      "unitPrice": 150000
+    }
+  },
+  {
+    "MessageId": "f9542ff5-176b-4f37-b3b6-6d2c28897a50",
+    "ReceiveCount": "8",
+    "Body": {
+      "orderId": "W305-20261220030214-FAULT",
+      "productId": "PROD-001",
+      "quantity": 2,
+      "unitPrice": 150000
+    }
+  }
+]
+=== EXPECTED MESSAGE IDS ===
+[
+  "57f84e22-57d7-4b79-b9c2-c732dcf9729f",
+  "f8aeacac-2baa-4aef-968c-79bcea3b2bdb",
+  "f9542ff5-176b-4f37-b3b6-6d2c28897a50"
+]
+=== PREFLIGHT COMPLETED ===
+Exit code: 0

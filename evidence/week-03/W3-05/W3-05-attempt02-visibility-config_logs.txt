@@ -1,0 +1,35 @@
+=== W3-05 ATTEMPT 02 VISIBILITY CONFIG ===
+Sun Dec 20 02:16:07 AM UTC 2026
+=== VERIFY MAPPING DISABLED ===
+true
+=== VERIFY CURRENT QUEUE ===
+{
+    "Attributes": {
+        "QueueArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-queue",
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0",
+        "CreatedTimestamp": "1797323332",
+        "LastModifiedTimestamp": "1797323332",
+        "VisibilityTimeout": "60",
+        "MaximumMessageSize": "1048576",
+        "MessageRetentionPeriod": "345600",
+        "DelaySeconds": "0",
+        "Policy": "{\"Version\":\"2012-10-17\",\"Id\":\"__default_policy_ID\",\"Statement\":[{\"Sid\":\"__owner_statement\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::507796976785:root\"},\"Action\":\"SQS:*\",\"Resource\":\"arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-queue\"}]}",
+        "RedrivePolicy": "{\"deadLetterTargetArn\":\"arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-dlq\",\"maxReceiveCount\":5}",
+        "ReceiveMessageWaitTimeSeconds": "20",
+        "SqsManagedSseEnabled": "true"
+    }
+}
+true
+=== UPDATE VISIBILITY TIMEOUT ===
+=== VERIFY UPDATED CONFIGURATION ===
+{
+    "Attributes": {
+        "VisibilityTimeout": "70",
+        "RedrivePolicy": "{\"deadLetterTargetArn\":\"arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-dlq\",\"maxReceiveCount\":5}"
+    }
+}
+true
+=== W3-05 ATTEMPT 02 VISIBILITY CONFIG PASS ===
+Exit code: 0

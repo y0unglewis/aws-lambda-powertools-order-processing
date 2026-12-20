@@ -1,0 +1,29 @@
+=== W3-05 ATTEMPT 02 FAULT CONFIG ===
+Sun Dec 20 02:06:44 AM UTC 2026
+Old Run ID: W305-20261220012601
+New Run ID: W305-20261220020644
+=== VERIFY MAPPING ===
+{
+    "UUID": "102e1ffb-a393-4298-a876-27c6c3d2f155",
+    "BatchSize": 5,
+    "MaximumBatchingWindowInSeconds": 10,
+    "EventSourceArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-queue",
+    "MetricsConfig": {
+        "Metrics": []
+    },
+    "ScalingConfig": {
+        "MaximumConcurrency": 5
+    },
+    "FunctionArn": "arn:aws:lambda:us-east-1:507796976785:function:lambda-powertools-baseline-consumer",
+    "LastModified": "2026-12-20T02:05:04.543000+00:00",
+    "State": "Disabled",
+    "StateTransitionReason": "USER_INITIATED",
+    "FunctionResponseTypes": [
+        "ReportBatchItemFailures"
+    ],
+    "EventSourceMappingArn": "arn:aws:lambda:us-east-1:507796976785:event-source-mapping:102e1ffb-a393-4298-a876-27c6c3d2f155"
+}
+true
+=== VERIFY CONSUMER ===
+false
+Exit code: 1

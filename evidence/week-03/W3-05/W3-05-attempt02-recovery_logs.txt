@@ -1,0 +1,216 @@
+=== W3-05 ATTEMPT 02 RECOVERY ===
+Sun Dec 20 02:34:36 AM UTC 2026
+Run ID: W305-20261220020644
+=== WAIT FOR REDRIVE COMPLETION ===
+{
+    "Results": [
+        {
+            "Status": "COMPLETED",
+            "SourceArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-dlq",
+            "DestinationArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-queue",
+            "MaxNumberOfMessagesPerSecond": 1,
+            "ApproximateNumberOfMessagesMoved": 1,
+            "ApproximateNumberOfMessagesToMove": 1,
+            "StartedTimestamp": 1797734044487
+        }
+    ]
+}
+=== WAIT FOR FAULT ORDER RECOVERY ===
+{
+    "Item": {
+        "quantity": {
+            "N": "2"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "orderId": {
+            "S": "W305-20261220020644-FAULT"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "processedAt": {
+            "S": "2026-12-20T02:34:25.704Z"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "payloadFingerprint": {
+            "S": "ab1b16dda387f9ec4d08388ba7d218dddb397121c471d1cd39c8d210c73b1389"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+=== VERIFY ALL THREE ORDERS ===
+Order: W305-20261220020644-OK1
+{
+    "Item": {
+        "quantity": {
+            "N": "2"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "orderId": {
+            "S": "W305-20261220020644-OK1"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "processedAt": {
+            "S": "2026-12-20T02:24:54.518Z"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "payloadFingerprint": {
+            "S": "04c8cacefd97d0ea7deb835fac7d6dba819dc810c4f109a6d4a98c84ec9226c0"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+true
+Order: W305-20261220020644-OK2
+{
+    "Item": {
+        "quantity": {
+            "N": "1"
+        },
+        "totalAmount": {
+            "N": "200000"
+        },
+        "orderId": {
+            "S": "W305-20261220020644-OK2"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "200000"
+        },
+        "processedAt": {
+            "S": "2026-12-20T02:24:54.611Z"
+        },
+        "productId": {
+            "S": "PROD-002"
+        },
+        "payloadFingerprint": {
+            "S": "bd38e0be4d1891d4ce61d9ac5491cf4c60387e2c4cd3fa5afd04d2e4fe2ae8db"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+true
+Order: W305-20261220020644-FAULT
+{
+    "Item": {
+        "quantity": {
+            "N": "2"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "orderId": {
+            "S": "W305-20261220020644-FAULT"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "processedAt": {
+            "S": "2026-12-20T02:34:25.704Z"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "payloadFingerprint": {
+            "S": "ab1b16dda387f9ec4d08388ba7d218dddb397121c471d1cd39c8d210c73b1389"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+true
+=== VERIFY CLOUDWATCH RECOVERY ===
+[
+    "{\"level\":\"ERROR\",\"message\":\"Order processing failed\",\"timestamp\":\"2026-12-20T02:24:54.839Z\",\"service\":\"order-processing\",\"sampling_rate\":0,\"xray_trace_id\":\"1-6b273c75-ea769f89c12ec17091c15a23\",\"orderId\":\"W305-20261220020644-FAULT\",\"messageId\":\"614c1a20-3872-495c-82f1-4b6494156e33\",\"runId\":\"W305-20261220020644\",\"attempt\":1,\"requestId\":\"b0c0457b-95f3-5422-849d-26daab52f0c1\",\"batchSize\":2,\"errorType\":\"SimulatedPersistentError\",\"outcome\":\"FAILED\"}\n",
+    "{\"level\":\"ERROR\",\"message\":\"Order processing failed\",\"timestamp\":\"2026-12-20T02:26:03.692Z\",\"service\":\"order-processing\",\"sampling_rate\":0,\"xray_trace_id\":\"1-6b273cbb-28a410c267ebeaf9126537f0\",\"orderId\":\"W305-20261220020644-FAULT\",\"messageId\":\"614c1a20-3872-495c-82f1-4b6494156e33\",\"runId\":\"W305-20261220020644\",\"attempt\":2,\"requestId\":\"5e73e6ea-26ee-54e0-94d3-854b18319003\",\"batchSize\":1,\"errorType\":\"SimulatedPersistentError\",\"outcome\":\"FAILED\"}\n",
+    "{\"level\":\"ERROR\",\"message\":\"Order processing failed\",\"timestamp\":\"2026-12-20T02:27:13.516Z\",\"service\":\"order-processing\",\"sampling_rate\":0,\"xray_trace_id\":\"1-6b273d01-58a5d753e367d2d5ecc1aafa\",\"orderId\":\"W305-20261220020644-FAULT\",\"messageId\":\"614c1a20-3872-495c-82f1-4b6494156e33\",\"runId\":\"W305-20261220020644\",\"attempt\":3,\"requestId\":\"0535fe81-b6da-5c2c-b16c-9d2089c7154d\",\"batchSize\":1,\"errorType\":\"SimulatedPersistentError\",\"outcome\":\"FAILED\"}\n",
+    "{\"level\":\"ERROR\",\"message\":\"Order processing failed\",\"timestamp\":\"2026-12-20T02:28:14.512Z\",\"service\":\"order-processing\",\"sampling_rate\":0,\"xray_trace_id\":\"1-6b273d3e-d4bb08dade97f343db8207a2\",\"orderId\":\"W305-20261220020644-FAULT\",\"messageId\":\"614c1a20-3872-495c-82f1-4b6494156e33\",\"runId\":\"W305-20261220020644\",\"attempt\":4,\"requestId\":\"ccf649ce-6912-5e74-bf5d-2a6f567ada97\",\"batchSize\":1,\"errorType\":\"SimulatedPersistentError\",\"outcome\":\"FAILED\"}\n",
+    "{\"level\":\"ERROR\",\"message\":\"Order processing failed\",\"timestamp\":\"2026-12-20T02:29:33.554Z\",\"service\":\"order-processing\",\"sampling_rate\":0,\"xray_trace_id\":\"1-6b273d8d-0a448ff873f13f7c27590bf6\",\"orderId\":\"W305-20261220020644-FAULT\",\"messageId\":\"614c1a20-3872-495c-82f1-4b6494156e33\",\"runId\":\"W305-20261220020644\",\"attempt\":5,\"requestId\":\"7c9f2ad4-9c51-58c5-abaf-4975a3f4d026\",\"batchSize\":1,\"errorType\":\"SimulatedPersistentError\",\"outcome\":\"FAILED\"}\n",
+    "{\"level\":\"INFO\",\"message\":\"Idempotent operation executed\",\"timestamp\":\"2026-12-20T02:34:25.782Z\",\"service\":\"order-processing\",\"sampling_rate\":0,\"xray_trace_id\":\"1-6b273eb0-3bf962f886fd328e0a70da34\",\"orderId\":\"W305-20261220020644-FAULT\",\"messageId\":\"9d3669b1-0bf9-48d0-a35b-45240793c1d4\",\"runId\":\"W305-20261220020644\",\"attempt\":1,\"requestId\":\"67e4e90f-2f64-58db-ba56-8aae6fbf9038\",\"batchSize\":1,\"processingCount\":1,\"outcome\":\"EXECUTED\"}\n",
+    "{\"level\":\"INFO\",\"message\":\"Order processing completed\",\"timestamp\":\"2026-12-20T02:34:26.003Z\",\"service\":\"order-processing\",\"sampling_rate\":0,\"xray_trace_id\":\"1-6b273eb0-3bf962f886fd328e0a70da34\",\"orderId\":\"W305-20261220020644-FAULT\",\"messageId\":\"9d3669b1-0bf9-48d0-a35b-45240793c1d4\",\"runId\":\"W305-20261220020644\",\"attempt\":1,\"requestId\":\"67e4e90f-2f64-58db-ba56-8aae6fbf9038\",\"batchSize\":1,\"processingCount\":1,\"outcome\":\"SUCCESS\"}\n"
+]
+=== VERIFY QUEUES EMPTY ===
+Verification round: 1
+Queue: lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+true
+Queue: lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+true
+Verification round: 2
+Queue: lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+true
+Queue: lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+true
+=== W3-05 ATTEMPT 02 RECOVERY PASS ===
+Exit code: 0

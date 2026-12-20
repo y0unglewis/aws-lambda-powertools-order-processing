@@ -1,0 +1,43 @@
+=== W3-05 ADDITIONAL TEST PREFLIGHT ===
+Sun Dec 20 02:57:47 AM UTC 2026
+Account: 507796976785
+Region: us-east-1
+{
+    "Runtime": "nodejs22.x",
+    "Timeout": 10,
+    "CodeSha256": "zMQUOU4fEwFgw/qM7aaqJXjmsBv3Ue98VqwG4r3JeGA=",
+    "State": "Active",
+    "LastUpdateStatus": "Successful",
+    "FaultMode": "off"
+}
+{
+    "State": "Enabled",
+    "BatchSize": 5,
+    "Window": 0,
+    "ResponseTypes": [
+        "ReportBatchItemFailures"
+    ],
+    "Scaling": {
+        "MaximumConcurrency": 5
+    }
+}
+=== lambda-powertools-baseline-queue ===
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0",
+        "VisibilityTimeout": "60",
+        "RedrivePolicy": "{\"deadLetterTargetArn\":\"arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-dlq\",\"maxReceiveCount\":5}"
+    }
+}
+=== lambda-powertools-baseline-dlq ===
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0",
+        "VisibilityTimeout": "60"
+    }
+}
+=== PREFLIGHT COMPLETED ===
