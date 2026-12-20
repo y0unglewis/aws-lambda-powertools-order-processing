@@ -1,0 +1,50 @@
+=== W3-04 TC11 VERIFICATION ===
+Sun Dec 20 12:22:26 AM UTC 2026
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: 30923d74de82d2fa33f41138553d6c0b14b82a51
+Run ID: W304-20261219235920
+=== NATIVE REDRIVE TASK ===
+[
+    {
+        "Status": "COMPLETED",
+        "SourceArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-dlq",
+        "DestinationArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-queue",
+        "Moved": 1,
+        "ToMove": 1,
+        "StartedTimestamp": 1797726047545
+    }
+]
+=== DYNAMODB ORDER ===
+{
+    "quantity": {
+        "N": "2"
+    },
+    "totalAmount": {
+        "N": "300000"
+    },
+    "orderId": {
+        "S": "W304-20261219235920-FAULT"
+    },
+    "processingCount": {
+        "N": "1"
+    },
+    "status": {
+        "S": "PROCESSED"
+    },
+    "unitPrice": {
+        "N": "150000"
+    },
+    "processedAt": {
+        "S": "2026-12-20T00:20:48.783Z"
+    },
+    "productId": {
+        "S": "PROD-001"
+    },
+    "payloadFingerprint": {
+        "S": "051cb5979dd31043b4547d5e19b0271202c94c2d00e51609ccb9747d7576281a"
+    }
+}
+true
+=== ORDER VERIFICATION PASS ===
+Exit code: 0

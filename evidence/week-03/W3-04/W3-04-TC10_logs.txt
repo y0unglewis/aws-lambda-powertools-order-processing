@@ -1,0 +1,32 @@
+Time: 2026-12-20T00:02:12.009581+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: 30923d74de82d2fa33f41138553d6c0b14b82a51
+Run ID: W304-20261219235920
+Phase: TC10
+Mode: APPLY
+CodeSHA256: 0yyCRSdm1edPksQEsfdcONYpLbDaWJGxnHCuhb6ICO8=
+Mapping: 102e1ffb-a393-4298-a876-27c6c3d2f155 Enabled
+VisibilityTimeout: 60 maxReceiveCount: 5
+BatchSize: 5 FunctionResponseTypes: []
+Fault mode: persistent; target: W304-20261219235920-FAULT
+Orders initial {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ initial {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+Sent one message: 9fd1c8b7-2c0e-4d7f-85c4-2cf6fa046d7a
+CloudWatch 2026-12-20T00:02:13.386000+00:00 {"orderId": "W304-20261219235920-FAULT", "messageId": "9fd1c8b7-2c0e-4d7f-85c4-2cf6fa046d7a", "runId": "W304-20261219235920", "attempt": 1, "outcome": "FAILED", "errorType": "SimulatedPersistentError", "processingCount": null}
+CloudWatch 2026-12-20T00:03:12.824000+00:00 {"orderId": "W304-20261219235920-FAULT", "messageId": "9fd1c8b7-2c0e-4d7f-85c4-2cf6fa046d7a", "runId": "W304-20261219235920", "attempt": 2, "outcome": "FAILED", "errorType": "SimulatedPersistentError", "processingCount": null}
+CloudWatch 2026-12-20T00:04:12.806000+00:00 {"orderId": "W304-20261219235920-FAULT", "messageId": "9fd1c8b7-2c0e-4d7f-85c4-2cf6fa046d7a", "runId": "W304-20261219235920", "attempt": 3, "outcome": "FAILED", "errorType": "SimulatedPersistentError", "processingCount": null}
+CloudWatch 2026-12-20T00:05:12.891000+00:00 {"orderId": "W304-20261219235920-FAULT", "messageId": "9fd1c8b7-2c0e-4d7f-85c4-2cf6fa046d7a", "runId": "W304-20261219235920", "attempt": 4, "outcome": "FAILED", "errorType": "SimulatedPersistentError", "processingCount": null}
+CloudWatch 2026-12-20T00:06:12.804000+00:00 {"orderId": "W304-20261219235920-FAULT", "messageId": "9fd1c8b7-2c0e-4d7f-85c4-2cf6fa046d7a", "runId": "W304-20261219235920", "attempt": 5, "outcome": "FAILED", "errorType": "SimulatedPersistentError", "processingCount": null}
+Queue counts: {'Orders': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 1, 'ApproximateNumberOfMessagesDelayed': 0}, 'DLQ': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}}
+Queue counts: {'Orders': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 1, 'ApproximateNumberOfMessagesDelayed': 0}, 'DLQ': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}}
+Queue counts: {'Orders': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 1, 'ApproximateNumberOfMessagesDelayed': 0}, 'DLQ': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}}
+Queue counts: {'Orders': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 1, 'ApproximateNumberOfMessagesDelayed': 0}, 'DLQ': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}}
+Queue counts: {'Orders': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}, 'DLQ': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}}
+Queue counts: {'Orders': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}, 'DLQ': {'ApproximateNumberOfMessages': 1, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}}
+Queue counts: {'Orders': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}, 'DLQ': {'ApproximateNumberOfMessages': 1, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}}
+Observed receives: [1, 2, 3, 4, 5]
+Observed intervals (seconds): [(1, 2, 59.438), (2, 3, 59.982), (3, 4, 60.085), (4, 5, 59.913)]
+DLQ verified message: {"messageId": "9fd1c8b7-2c0e-4d7f-85c4-2cf6fa046d7a", "orderId": "W304-20261219235920-FAULT", "dlqReceiveCount": "6"}
+Orders item: None
+TC10 PASS — xác minh lỗi kéo dài, không ghi Orders và message đã chuyển vào DLQ
