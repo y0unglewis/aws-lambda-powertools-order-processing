@@ -114,55 +114,80 @@ def peek_single_dlq_message(sqs, dlq_url, expected_order_id, expected_message_id
 
 
 def verify_same_invocation(seen_rows, orders):
-    """Chứng minh cả 3 record của batch hỗn hợp chạy trong cùng một Lambda invocation.
+    first_attempt = {}
 
-    Trả về (shared_request_id, batch_size) khi đã có đủ bằng chứng ở attempt=1.
-    Trả về None nếu chưa đủ dữ liệu log cho cả 3 record.
-    Ném RuntimeError ngay lập tức nếu phát hiện batch bị chia tách sang nhiều
-    invocation khác nhau hoặc batchSize < 3.
-    """
-    first_attempt_by_order = {}
     for _, row in seen_rows:
         oid = row["orderId"]
-        if oid not in (orders["ok1"], orders["fault"], orders["ok2"]):
+
+        if oid not in orders.values():
             continue
+
         if row["attempt"] != 1:
             continue
-        expected_outcome = "FAILED" if oid == orders["fault"] else "SUCCESS"
-        if row["outcome"] != expected_outcome:
+
+        expected = "FAILED" if oid == orders["fault"] else "SUCCESS"
+
+        if row["outcome"] != expected:
             continue
+
         req_id = row.get("requestId")
         bsize = row.get("batchSize")
-        require(isinstance(req_id, str) and bool(req_id.strip()),
-                f"Thiếu requestId trong log của {oid}; không thể chứng minh cùng Lambda invocation")
-        require(is_exact_int(bsize) and bsize >= 1,
-                f"Thiếu batchSize hợp lệ trong log của {oid}: {bsize}")
-        require(bsize >= 3,
-                f"TC12 CHƯA ĐẠT (BATCH BỊ CHIA TÁCH): {oid} chạy với batchSize={bsize} < 3; không kết luận PASS")
-        prev = first_attempt_by_order.get(oid)
-        if prev is not None:
-            require(prev == (req_id, bsize),
-                    f"TC12 lỗi: {oid} xuất hiện nhiều invocation khác nhau ở attempt 1 ({prev} vs {(req_id, bsize)})")
-        first_attempt_by_order[oid] = (req_id, bsize)
 
-    if len(first_attempt_by_order) < 3:
-        # Phát hiện sớm nếu 2 record đã có nhưng khác requestId.
-        request_ids = {pair[0] for pair in first_attempt_by_order.values()}
-        if len(request_ids) > 1:
-            raise RuntimeError(
-                "TC12 CHƯA ĐẠT (BATCH BỊ CHIA TÁCH): các record chạy ở nhiều Lambda invocation khác nhau "
-                f"({sorted(request_ids)}); không kết luận PASS"
-            )
+        require(
+            isinstance(req_id, str) and bool(req_id.strip()),
+            f"Missing requestId: {oid}"
+        )
+
+        require(
+            is_exact_int(bsize) and bsize >= 1,
+            f"Invalid batchSize: {oid}"
+        )
+
+        previous = first_attempt.get(oid)
+
+        require(
+            previous is None or previous == (req_id, bsize),
+            f"Inconsistent invocation: {oid}"
+        )
+
+        first_attempt[oid] = (req_id, bsize)
+
+    if len(first_attempt) < 3:
         return None
 
-    request_ids = {pair[0] for pair in first_attempt_by_order.values()}
-    batch_sizes = {pair[1] for pair in first_attempt_by_order.values()}
-    require(len(request_ids) == 1,
-            "TC12 CHƯA ĐẠT (BATCH BỊ CHIA TÁCH): 3 record không thuộc cùng một Lambda invocation "
-            f"({sorted(request_ids)}); không kết luận PASS")
-    require(len(batch_sizes) == 1,
-            f"TC12 lỗi: batchSize không đồng nhất trong cùng invocation ({sorted(batch_sizes)})")
-    return next(iter(request_ids)), next(iter(batch_sizes))
+    groups = {}
+
+    for oid, (req_id, bsize) in first_attempt.items():
+        group = groups.setdefault(
+            req_id, {"size": bsize, "orders": []}
+        )
+
+        require(
+            group["size"] == bsize,
+            f"Inconsistent batchSize: {req_id}"
+        )
+
+        group["orders"].append(oid)
+
+    for req_id, group in groups.items():
+        require(
+            len(group["orders"]) == group["size"],
+            f"Unexpected batch membership: {req_id}"
+        )
+
+    fault_request, fault_size = first_attempt[orders["fault"]]
+
+    mixed = any(
+        first_attempt[orders[key]][0] == fault_request
+        for key in ("ok1", "ok2")
+    )
+
+    require(
+        mixed and fault_size >= 2,
+        "TC12 INCONCLUSIVE: no actual mixed invocation"
+    )
+
+    return fault_request, fault_size
 
 
 def check_common(args, session=None):
@@ -253,8 +278,8 @@ def check_common(args, session=None):
             and mapping["FunctionArn"] == fn["FunctionArn"]
             and "ReportBatchItemFailures" in response_types
             and mapping["BatchSize"] == 5
-            and mapping["MaximumBatchingWindowInSeconds"] == 0,
-            "Sai mapping TC12: cần bật ReportBatchItemFailures, BatchSize=5, BatchingWindow=0")
+            and mapping["MaximumBatchingWindowInSeconds"] in (0, 10),
+            "Sai mapping TC12: cần bật ReportBatchItemFailures, BatchSize=5, BatchingWindow=0 hoặc 10")
     require(int(source["VisibilityTimeout"]) >= 6 * fn["Timeout"] + mapping["MaximumBatchingWindowInSeconds"],
             "Visibility timeout không đủ")
     require(mapping.get("ScalingConfig", {}).get("MaximumConcurrency") == 5

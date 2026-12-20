@@ -248,33 +248,94 @@ class TC12Tests(unittest.TestCase):
         self.assertIn('"batchSize": 3', output)
         self.assertIn("Fault observed receives: [1, 2, 3, 4, 5]", output)
 
-    def test_tc12_rejects_split_batch_across_different_invocations(self):
-        sqs = FakeSQS(queue_counts_seq=[{"avail": 0}], dlq_counts_seq=[{"avail": 0}])
-        ddb = FakeDynamoDB({OK1_ID: [None], FAULT_ID: [None], OK2_ID: [None]})
-        logs = FakeLogs(make_tc12_events(ok1_req="req-A", fault_req_1="req-B", ok2_req="req-A"))
-        ctx = make_ctx(sqs, logs, ddb)
-        clock = make_clock(1_797_730_000.0, step_s=10.0)
-        with redirect_stdout(io.StringIO()):
-            with self.assertRaisesRegex(RuntimeError, "BATCH BỊ CHIA TÁCH"):
-                mod.run_tc12(
-                    make_args(apply=True), ctx,
-                    sleep_fn=lambda _: None, monotonic_fn=clock, time_fn=lambda: 1_797_730_000.0,
-                    timeout_seconds=60, check_interval_seconds=1,
-                )
+    def _make_invocation_rows(self, assignments):
+        orders = mod.target_order_ids(RUN_ID)
+        rows = []
 
-    def test_tc12_rejects_batch_size_less_than_3(self):
-        sqs = FakeSQS(queue_counts_seq=[{"avail": 0}], dlq_counts_seq=[{"avail": 0}])
-        ddb = FakeDynamoDB({OK1_ID: [None], FAULT_ID: [None], OK2_ID: [None]})
-        logs = FakeLogs(make_tc12_events(batch_size_1=2))
-        ctx = make_ctx(sqs, logs, ddb)
-        clock = make_clock(1_797_730_000.0, step_s=10.0)
-        with redirect_stdout(io.StringIO()):
-            with self.assertRaisesRegex(RuntimeError, "BATCH BỊ CHIA TÁCH"):
-                mod.run_tc12(
-                    make_args(apply=True), ctx,
-                    sleep_fn=lambda _: None, monotonic_fn=clock, time_fn=lambda: 1_797_730_000.0,
-                    timeout_seconds=60, check_interval_seconds=1,
-                )
+        for key, (request_id, batch_size) in assignments.items():
+            rows.append((0, {
+                "orderId": orders[key],
+                "attempt": 1,
+                "requestId": request_id,
+                "batchSize": batch_size,
+                "outcome": "FAILED" if key == "fault" else "SUCCESS",
+            }))
+
+        return rows
+
+    def test_tc12_pass_mixed_batch_with_ok1(self):
+        rows = self._make_invocation_rows({
+            "ok1": ("req-A", 2),
+            "fault": ("req-A", 2),
+            "ok2": ("req-B", 1),
+        })
+
+        self.assertEqual(
+            mod.verify_same_invocation(rows, mod.target_order_ids(RUN_ID)),
+            ("req-A", 2),
+        )
+
+    def test_tc12_pass_mixed_batch_with_ok2(self):
+        rows = self._make_invocation_rows({
+            "ok1": ("req-A", 1),
+            "fault": ("req-B", 2),
+            "ok2": ("req-B", 2),
+        })
+
+        self.assertEqual(
+            mod.verify_same_invocation(rows, mod.target_order_ids(RUN_ID)),
+            ("req-B", 2),
+        )
+
+    def test_tc12_inconclusive_when_fault_is_isolated(self):
+        rows = self._make_invocation_rows({
+            "ok1": ("req-A", 2),
+            "fault": ("req-B", 1),
+            "ok2": ("req-A", 2),
+        })
+
+        with self.assertRaisesRegex(RuntimeError, "TC12 INCONCLUSIVE"):
+            mod.verify_same_invocation(rows, mod.target_order_ids(RUN_ID))
+
+    def test_tc12_inconclusive_when_all_records_are_isolated(self):
+        rows = self._make_invocation_rows({
+            "ok1": ("req-A", 1),
+            "fault": ("req-B", 1),
+            "ok2": ("req-C", 1),
+        })
+
+        with self.assertRaisesRegex(RuntimeError, "TC12 INCONCLUSIVE"):
+            mod.verify_same_invocation(rows, mod.target_order_ids(RUN_ID))
+
+    def test_tc12_rejects_inconsistent_batch_membership(self):
+        rows = self._make_invocation_rows({
+            "ok1": ("req-A", 2),
+            "fault": ("req-A", 2),
+            "ok2": ("req-A", 2),
+        })
+
+        with self.assertRaisesRegex(RuntimeError, "Unexpected batch membership"):
+            mod.verify_same_invocation(rows, mod.target_order_ids(RUN_ID))
+
+    def test_tc12_rejects_inconsistent_batch_size(self):
+        rows = self._make_invocation_rows({
+            "ok1": ("req-A", 2),
+            "fault": ("req-A", 3),
+            "ok2": ("req-B", 1),
+        })
+
+        with self.assertRaisesRegex(RuntimeError, "Inconsistent batchSize"):
+            mod.verify_same_invocation(rows, mod.target_order_ids(RUN_ID))
+
+    def test_tc12_waits_for_incomplete_logs(self):
+        rows = self._make_invocation_rows({
+            "ok1": ("req-A", 2),
+            "fault": ("req-A", 2),
+        })
+
+        self.assertIsNone(
+            mod.verify_same_invocation(rows, mod.target_order_ids(RUN_ID))
+        )
 
     def test_tc12_rejects_valid_record_retried(self):
         sqs = FakeSQS(queue_counts_seq=[{"avail": 0}], dlq_counts_seq=[{"avail": 0}])

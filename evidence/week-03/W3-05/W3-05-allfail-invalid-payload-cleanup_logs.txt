@@ -1,0 +1,19 @@
+Account: 507796976785
+Region: us-east-1
+UTC: 2026-12-20 03:44:10
+Order: W305-20261220030214-FAULT
+{"messageId": "c7de1e1f-6ccd-4718-8bf8-113d85e54e41", "body": {"orderId": "W305-20261220030214-FAULT", "productId": "PROD-001", "quantity": 2, "unitPrice": 150000}}
+{"messageId": "257e8f0c-1fca-4e43-a864-da6e606d36c3", "body": {"orderId": "W305-20261220030214-FAULT", "productId": "PROD-001", "quantity": 2, "unitPrice": 150000}}
+{"messageId": "11b94ba0-9ddd-4d8e-b7a1-52fa682f575f", "body": {"orderId": "W305-20261220030214-FAULT", "productId": "PROD-001", "quantity": 2, "unitPrice": 150000}}
+VERIFIED: 3 invalid test payloads
+Missing schemaVersion and submittedAt
+Deleted verified test message: c7de1e1f-6ccd-4718-8bf8-113d85e54e41
+Deleted verified test message: 257e8f0c-1fca-4e43-a864-da6e606d36c3
+Deleted verified test message: 11b94ba0-9ddd-4d8e-b7a1-52fa682f575f
+Source: (0, 0, 0) DLQ: (0, 0, 0)
+Source: (0, 0, 0) DLQ: (3, 0, 0)
+Source: (0, 0, 0) DLQ: (0, 0, 0)
+Source: (0, 0, 0) DLQ: (0, 0, 0)
+Source: (0, 0, 0) DLQ: (0, 0, 0)
+INVALID PAYLOAD CLEANUP PASS
+Exit code: 0

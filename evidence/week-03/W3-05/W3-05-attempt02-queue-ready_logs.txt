@@ -1,0 +1,25 @@
+=== W3-05 ATTEMPT 02 QUEUE READY ===
+Sun Dec 20 02:22:43 AM UTC 2026
+Run ID: W305-20261220020644
+=== VERIFY STATE FILE ===
+{
+  "runId": "W305-20261220020644",
+  "startMs": 1797733228563,
+  "sentIds": {
+    "W305-20261220020644-OK1": "b6e70e87-a434-4b2e-9792-4d5edb1c5c91",
+    "W305-20261220020644-FAULT": "614c1a20-3872-495c-82f1-4b6494156e33",
+    "W305-20261220020644-OK2": "7063c6b6-c353-43ef-89a5-14b2f3ae23b0"
+  }
+}true
+=== VERIFY MAPPING DISABLED ===
+true
+=== CHECK 1 ===
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "3",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+=== ATTEMPT 02 QUEUE READY PASS ===
+Exit code: 0

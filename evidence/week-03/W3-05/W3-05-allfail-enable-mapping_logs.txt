@@ -1,0 +1,17 @@
+=== ALL-FAILURE ENABLE MAPPING ===
+Sun Dec 20 03:05:06 AM UTC 2026
+Run ID: W305-20261220030214
+true
+true
+{
+    "UUID": "102e1ffb-a393-4298-a876-27c6c3d2f155",
+    "State": "Enabling"
+}
+Mapping: Enabling
+Mapping: Enabling
+Mapping: Enabling
+Mapping: Enabling
+Mapping: Enabled
+=== ENABLE MAPPING PASS ===
+Sun Dec 20 03:05:27 AM UTC 2026
+Exit code: 0

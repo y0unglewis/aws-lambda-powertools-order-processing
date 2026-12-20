@@ -1,0 +1,44 @@
+=== ALL-FAILURE NATIVE REDRIVE ===
+Sun Dec 20 03:31:04 AM UTC 2026
+Run ID: W305-20261220030214
+true
+true
+=== SOURCE QUEUE CHECK ===
+true
+=== DLQ CHECK ===
+true
+=== EXISTING REDRIVE TASKS ===
+[
+  {
+    "Status": "COMPLETED",
+    "SourceArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-dlq",
+    "DestinationArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-queue",
+    "MaxNumberOfMessagesPerSecond": 1,
+    "ApproximateNumberOfMessagesMoved": 1,
+    "ApproximateNumberOfMessagesToMove": 1,
+    "StartedTimestamp": 1797734044487
+  },
+  {
+    "Status": "COMPLETED",
+    "SourceArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-dlq",
+    "DestinationArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-queue",
+    "MaxNumberOfMessagesPerSecond": 1,
+    "ApproximateNumberOfMessagesMoved": 1,
+    "ApproximateNumberOfMessagesToMove": 1,
+    "StartedTimestamp": 1797732148798
+  },
+  {
+    "Status": "COMPLETED",
+    "SourceArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-dlq",
+    "DestinationArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-queue",
+    "MaxNumberOfMessagesPerSecond": 1,
+    "ApproximateNumberOfMessagesMoved": 1,
+    "ApproximateNumberOfMessagesToMove": 1,
+    "StartedTimestamp": 1797726047545
+  }
+]
+true
+true
+=== NATIVE REDRIVE STARTED ===
+Sun Dec 20 03:31:11 AM UTC 2026
+Exit code: 0

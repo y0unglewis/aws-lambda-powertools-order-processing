@@ -1,7 +1,7 @@
 # Khai báo sử dụng AI — Tuần 3
 
 - Công cụ: ChatGPT, Antigravity
-- Model: GPT-6.2 Sol Medium, GPT-6.2 Instant, Gemini Neon Medium, Gemini Neon High
+- Model: GPT-6.2 Sol, GPT-6.2 Sol Medium, GPT-6.2 Instant, Gemini Neon Medium, Gemini Neon High
 - Các prompt được chuẩn hóa cách diễn đạt, giữ nguyên nội dung yêu cầu thực tế.
 
 ## AI-01 — W3-03
@@ -78,3 +78,35 @@
 - Giữ nguyên minh chứng thực nghiệm AWS của commit 30923d74de82d2fa33f41138553d6c0b14b82a51.
 - Phân biệt kết quả kiểm thử AWS thực tế với kết quả kiểm thử mock của phiên bản script cải tiến.
 - Kiểm tra và commit các thay đổi vào repository.
+
+## AI-05 — W3-05
+
+- **Công cụ AI:** Antigravity
+- **Phiên bản/model:** Gemini Neon High
+- **Trạng thái:** APPROVED (ngày duyệt: 20/12/2026)
+
+**Prompt đã dùng:** Hỗ trợ hoàn thiện W3-05, tổng hợp kết quả kiểm thử Partial Batch Failure, retry, DLQ, native redrive, all-batch failure và corrected replay. Cập nhật tài liệu kiến thức, worklog, AI log và kiểm tra tính hợp lệ của minh chứng. Không thay đổi nghiệp vụ, không triển khai lại AWS và không tự động commit hoặc push.
+
+**Nội dung AI tạo ra:**
+- Tích hợp `@aws-lambda-powertools/batch@2.37.0` và refactor `src/handlers/consumer.handler.ts`, `src/config/powertools.ts` sử dụng `BatchProcessor(EventType.SQS)` và `processPartialResponse` (`SQSBatchResponse`, `throwOnFullBatchFailure: true`, bổ sung `requestId` và `batchSize` trong log).
+- Cập nhật và bổ sung unit tests (`tests/unit/powertools.test.cjs`, `tests/unit/consumer.handler.test.cjs`, `tests/unit/fault-injection.test.cjs`), regression tests mock (`tests/test_partial_batch_tc12.py`), script `scripts/test_partial_batch_tc12.py`, workflow CI (`.github/workflows/ci.yml`) và tài liệu `docs/knowledge/W3-05-Partial-Batch-Failure.md`.
+- Tổng hợp kết quả thực nghiệm từ `evidence/week-03/W3-05/`, cập nhật worklog tuần 3 và `docs/worklogs/SUMMARY.md`.
+
+**Phần em đã sửa và hoàn thiện:** Em trực tiếp thực hiện các bước kiểm thử trên AWS Learner Lab, thu thập ảnh và log minh chứng, xác nhận thời gian thực tế 190 phút, kiểm tra kết quả thực nghiệm và rà soát nội dung tài liệu trước khi commit.
+
+**Minh chứng:** [Issue #22](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/22), commit `047ba7f`, `evidence/week-03/W3-05/`.
+
+## AI-06 — W3-05
+
+- **Công cụ AI:** ChatGPT
+- **Phiên bản/model:** GPT-6.2 Sol
+- **Trạng thái:** APPROVED (ngày duyệt: 20/12/2026)
+
+**Prompt đã dùng:** Hướng dẫn triển khai và kiểm thử Partial Batch Failure với AWS Lambda Powertools. Phân tích kết quả thực nghiệm, xử lý trường hợp SQS chia batch, kiểm tra retry, DLQ, redrive, all-batch failure và corrected replay. Hướng dẫn thu thập minh chứng, khôi phục cấu hình AWS và kiểm tra trạng thái cuối phiên.
+
+**Nội dung AI tạo ra:**
+- Hỗ trợ hướng dẫn thực nghiệm W3-05 trên AWS Learner Lab (deploy Consumer, kiểm thử TC12 attempt01/attempt02, xử lý split batch, kiểm thử all-batch failure, chẩn đoán payload thiếu `schemaVersion`/`submittedAt`, cleanup 3 message test có kiểm soát, corrected replay qua API Gateway và final verification).
+
+**Phần em đã sửa và hoàn thiện:** Em trực tiếp thực thi các câu lệnh, triển khai và kiểm thử trên AWS Learner Lab, cung cấp kết quả thực tế để phân tích, lưu ảnh và log minh chứng, kiểm tra source code, xác nhận kết quả kiểm thử và thực hiện quy trình Git.
+
+**Minh chứng:** [Issue #22](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/22), `evidence/week-03/W3-05/`.

@@ -1,0 +1,404 @@
+=== ALL-FAILURE LOG DIAGNOSTICS ===
+Sun Dec 20 03:25:04 AM UTC 2026
+Run ID: W305-20261220030214
+Expected order: W305-20261220030214-FAULT
+Expected message IDs: ["57f84e22-57d7-4b79-b9c2-c732dcf9729f","f8aeacac-2baa-4aef-968c-79bcea3b2bdb","f9542ff5-176b-4f37-b3b6-6d2c28897a50"]
+=== PREVIOUS RAW LOG COUNT ===
+0
+=== FETCH LOGS WITHOUT FILTER PATTERN ===
+Total CloudWatch events:
+62
+=== MATCH BY MESSAGE ID ===
+[
+  {
+    "timestamp": 1797735919160,
+    "messageId": "57f84e22-57d7-4b79-b9c2-c732dcf9729f",
+    "orderId": null,
+    "runId": null,
+    "requestId": "5c60f9a6-8448-5aed-a5d0-9a07cc66dcc5",
+    "batchSize": 2,
+    "attempt": 1,
+    "errorType": "ProcessingError",
+    "outcome": "FAILED"
+  },
+  {
+    "timestamp": 1797735919162,
+    "messageId": "f8aeacac-2baa-4aef-968c-79bcea3b2bdb",
+    "orderId": null,
+    "runId": null,
+    "requestId": "5c60f9a6-8448-5aed-a5d0-9a07cc66dcc5",
+    "batchSize": 2,
+    "attempt": 1,
+    "errorType": "ProcessingError",
+    "outcome": "FAILED"
+  },
+  {
+    "timestamp": 1797735919212,
+    "messageId": "f9542ff5-176b-4f37-b3b6-6d2c28897a50",
+    "orderId": null,
+    "runId": null,
+    "requestId": "0d73f143-f26f-5840-b45e-92e2ba41fb4f",
+    "batchSize": 1,
+    "attempt": 1,
+    "errorType": "ProcessingError",
+    "outcome": "FAILED"
+  },
+  {
+    "timestamp": 1797735978569,
+    "messageId": "57f84e22-57d7-4b79-b9c2-c732dcf9729f",
+    "orderId": null,
+    "runId": null,
+    "requestId": "18dbec0a-f3c7-5515-90a3-8fabbb99a33d",
+    "batchSize": 1,
+    "attempt": 2,
+    "errorType": "ProcessingError",
+    "outcome": "FAILED"
+  },
+  {
+    "timestamp": 1797735978616,
+    "messageId": "f9542ff5-176b-4f37-b3b6-6d2c28897a50",
+    "orderId": null,
+    "runId": null,
+    "requestId": "32dbad31-f12a-544f-8ac8-ce90b97c4978",
+    "batchSize": 1,
+    "attempt": 2,
+    "errorType": "ProcessingError",
+    "outcome": "FAILED"
+  },
+  {
+    "timestamp": 1797735978630,
+    "messageId": "f8aeacac-2baa-4aef-968c-79bcea3b2bdb",
+    "orderId": null,
+    "runId": null,
+    "requestId": "bee93c0e-1e4c-52ed-8de7-5faf561361e2",
+    "batchSize": 1,
+    "attempt": 2,
+    "errorType": "ProcessingError",
+    "outcome": "FAILED"
+  },
+  {
+    "timestamp": 1797736038510,
+    "messageId": "f9542ff5-176b-4f37-b3b6-6d2c28897a50",
+    "orderId": null,
+    "runId": null,
+    "requestId": "d7324e71-27f7-574f-99ac-2dd06f6dda78",
+    "batchSize": 1,
+    "attempt": 3,
+    "errorType": "ProcessingError",
+    "outcome": "FAILED"
+  },
+  {
+    "timestamp": 1797736038537,
+    "messageId": "57f84e22-57d7-4b79-b9c2-c732dcf9729f",
+    "orderId": null,
+    "runId": null,
+    "requestId": "fb223ed4-3b8e-5665-b33c-5d75731c7901",
+    "batchSize": 2,
+    "attempt": 3,
+    "errorType": "ProcessingError",
+    "outcome": "FAILED"
+  },
+  {
+    "timestamp": 1797736038538,
+    "messageId": "f8aeacac-2baa-4aef-968c-79bcea3b2bdb",
+    "orderId": null,
+    "runId": null,
+    "requestId": "fb223ed4-3b8e-5665-b33c-5d75731c7901",
+    "batchSize": 2,
+    "attempt": 3,
+    "errorType": "ProcessingError",
+    "outcome": "FAILED"
+  },
+  {
+    "timestamp": 1797736098549,
+    "messageId": "f9542ff5-176b-4f37-b3b6-6d2c28897a50",
+    "orderId": null,
+    "runId": null,
+    "requestId": "c7026f16-076d-5722-8c28-0cb74fbaa10a",
+    "batchSize": 2,
+    "attempt": 4,
+    "errorType": "ProcessingError",
+    "outcome": "FAILED"
+  },
+  {
+    "timestamp": 1797736098568,
+    "messageId": "57f84e22-57d7-4b79-b9c2-c732dcf9729f",
+    "orderId": null,
+    "runId": null,
+    "requestId": "c7026f16-076d-5722-8c28-0cb74fbaa10a",
+    "batchSize": 2,
+    "attempt": 4,
+    "errorType": "ProcessingError",
+    "outcome": "FAILED"
+  },
+  {
+    "timestamp": 1797736098636,
+    "messageId": "f8aeacac-2baa-4aef-968c-79bcea3b2bdb",
+    "orderId": null,
+    "runId": null,
+    "requestId": "794ca807-34ca-5256-a688-cba67c04741b",
+    "batchSize": 1,
+    "attempt": 4,
+    "errorType": "ProcessingError",
+    "outcome": "FAILED"
+  },
+  {
+    "timestamp": 1797736158516,
+    "messageId": "f9542ff5-176b-4f37-b3b6-6d2c28897a50",
+    "orderId": null,
+    "runId": null,
+    "requestId": "c1453c29-e5ea-5fa9-809e-5f88acf9f0cd",
+    "batchSize": 1,
+    "attempt": 5,
+    "errorType": "ProcessingError",
+    "outcome": "FAILED"
+  },
+  {
+    "timestamp": 1797736158532,
+    "messageId": "57f84e22-57d7-4b79-b9c2-c732dcf9729f",
+    "orderId": null,
+    "runId": null,
+    "requestId": "eb74612a-268f-5e38-a153-028b6f9c4875",
+    "batchSize": 2,
+    "attempt": 5,
+    "errorType": "ProcessingError",
+    "outcome": "FAILED"
+  },
+  {
+    "timestamp": 1797736158532,
+    "messageId": "f8aeacac-2baa-4aef-968c-79bcea3b2bdb",
+    "orderId": null,
+    "runId": null,
+    "requestId": "eb74612a-268f-5e38-a153-028b6f9c4875",
+    "batchSize": 2,
+    "attempt": 5,
+    "errorType": "ProcessingError",
+    "outcome": "FAILED"
+  }
+]
+=== SUMMARY BY MESSAGE ===
+[
+  {
+    "messageId": "57f84e22-57d7-4b79-b9c2-c732dcf9729f",
+    "attempts": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "errorTypes": [
+      "ProcessingError"
+    ],
+    "outcomes": [
+      "FAILED"
+    ]
+  },
+  {
+    "messageId": "f8aeacac-2baa-4aef-968c-79bcea3b2bdb",
+    "attempts": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "errorTypes": [
+      "ProcessingError"
+    ],
+    "outcomes": [
+      "FAILED"
+    ]
+  },
+  {
+    "messageId": "f9542ff5-176b-4f37-b3b6-6d2c28897a50",
+    "attempts": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "errorTypes": [
+      "ProcessingError"
+    ],
+    "outcomes": [
+      "FAILED"
+    ]
+  }
+]
+=== SUMMARY BY INVOCATION ===
+[
+  {
+    "requestId": "0d73f143-f26f-5840-b45e-92e2ba41fb4f",
+    "batchSizes": [
+      1
+    ],
+    "recordCount": 1,
+    "messageIds": [
+      "f9542ff5-176b-4f37-b3b6-6d2c28897a50"
+    ],
+    "outcomes": [
+      "FAILED"
+    ]
+  },
+  {
+    "requestId": "18dbec0a-f3c7-5515-90a3-8fabbb99a33d",
+    "batchSizes": [
+      1
+    ],
+    "recordCount": 1,
+    "messageIds": [
+      "57f84e22-57d7-4b79-b9c2-c732dcf9729f"
+    ],
+    "outcomes": [
+      "FAILED"
+    ]
+  },
+  {
+    "requestId": "32dbad31-f12a-544f-8ac8-ce90b97c4978",
+    "batchSizes": [
+      1
+    ],
+    "recordCount": 1,
+    "messageIds": [
+      "f9542ff5-176b-4f37-b3b6-6d2c28897a50"
+    ],
+    "outcomes": [
+      "FAILED"
+    ]
+  },
+  {
+    "requestId": "5c60f9a6-8448-5aed-a5d0-9a07cc66dcc5",
+    "batchSizes": [
+      2
+    ],
+    "recordCount": 2,
+    "messageIds": [
+      "57f84e22-57d7-4b79-b9c2-c732dcf9729f",
+      "f8aeacac-2baa-4aef-968c-79bcea3b2bdb"
+    ],
+    "outcomes": [
+      "FAILED"
+    ]
+  },
+  {
+    "requestId": "794ca807-34ca-5256-a688-cba67c04741b",
+    "batchSizes": [
+      1
+    ],
+    "recordCount": 1,
+    "messageIds": [
+      "f8aeacac-2baa-4aef-968c-79bcea3b2bdb"
+    ],
+    "outcomes": [
+      "FAILED"
+    ]
+  },
+  {
+    "requestId": "bee93c0e-1e4c-52ed-8de7-5faf561361e2",
+    "batchSizes": [
+      1
+    ],
+    "recordCount": 1,
+    "messageIds": [
+      "f8aeacac-2baa-4aef-968c-79bcea3b2bdb"
+    ],
+    "outcomes": [
+      "FAILED"
+    ]
+  },
+  {
+    "requestId": "c1453c29-e5ea-5fa9-809e-5f88acf9f0cd",
+    "batchSizes": [
+      1
+    ],
+    "recordCount": 1,
+    "messageIds": [
+      "f9542ff5-176b-4f37-b3b6-6d2c28897a50"
+    ],
+    "outcomes": [
+      "FAILED"
+    ]
+  },
+  {
+    "requestId": "c7026f16-076d-5722-8c28-0cb74fbaa10a",
+    "batchSizes": [
+      2
+    ],
+    "recordCount": 2,
+    "messageIds": [
+      "57f84e22-57d7-4b79-b9c2-c732dcf9729f",
+      "f9542ff5-176b-4f37-b3b6-6d2c28897a50"
+    ],
+    "outcomes": [
+      "FAILED"
+    ]
+  },
+  {
+    "requestId": "d7324e71-27f7-574f-99ac-2dd06f6dda78",
+    "batchSizes": [
+      1
+    ],
+    "recordCount": 1,
+    "messageIds": [
+      "f9542ff5-176b-4f37-b3b6-6d2c28897a50"
+    ],
+    "outcomes": [
+      "FAILED"
+    ]
+  },
+  {
+    "requestId": "eb74612a-268f-5e38-a153-028b6f9c4875",
+    "batchSizes": [
+      2
+    ],
+    "recordCount": 2,
+    "messageIds": [
+      "57f84e22-57d7-4b79-b9c2-c732dcf9729f",
+      "f8aeacac-2baa-4aef-968c-79bcea3b2bdb"
+    ],
+    "outcomes": [
+      "FAILED"
+    ]
+  },
+  {
+    "requestId": "fb223ed4-3b8e-5665-b33c-5d75731c7901",
+    "batchSizes": [
+      2
+    ],
+    "recordCount": 2,
+    "messageIds": [
+      "57f84e22-57d7-4b79-b9c2-c732dcf9729f",
+      "f8aeacac-2baa-4aef-968c-79bcea3b2bdb"
+    ],
+    "outcomes": [
+      "FAILED"
+    ]
+  }
+]
+=== LAMBDA INVOCATION ERRORS ===
+2026-12-20T03:05:19.163Z	5c60f9a6-8448-5aed-a5d0-9a07cc66dcc5	ERROR	Invoke Error 	{"errorType":"FullBatchFailureError","errorMessage":"All records failed processing. See individual errors below.","name":"FullBatchFailureError","recordErrors":[{"errorType":"Error","errorMessage":"Order processing failed.","stack":["Error: Order processing failed.","    at BatchProcessor.recordHandler (/var/task/dist/handlers/consumer.handler.js:89:23)","    at BatchProcessor.processRecord (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BatchProcessor.js:174:39)","    at #processRecordsSequentially (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:177:46)","    at BatchProcessor.process (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:96:53)","    at processPartialResponse (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/processPartialResponse.js:76:21)","    at /var/task/dist/handlers/consumer.handler.js:95:51","    at Runtime.handler (/var/task/dist/handlers/consumer.handler.js:141:12)","    at Runtime.handleOnceNonStreaming (file:///var/runtime/index.mjs:1207:29)"]},{"errorType":"Error","errorMessage":"Order processing failed.","stack":["Error: Order processing failed.","    at BatchProcessor.recordHandler (/var/task/dist/handlers/consumer.handler.js:89:23)","    at BatchProcessor.processRecord (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BatchProcessor.js:174:39)","    at #processRecordsSequentially (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:177:46)","    at async BatchProcessor.process (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:96:15)","    at async processPartialResponse (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/processPartialResponse.js:76:5)"]}],"stack":["FullBatchFailureError: All records failed processing. See individual errors below.","    at BatchProcessor.clean (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialBatchProcessor.js:79:19)","    at BatchProcessor.process (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:97:14)","    at async processPartialResponse (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/processPartialResponse.js:76:5)"]}
+
+2026-12-20T03:05:19.215Z	0d73f143-f26f-5840-b45e-92e2ba41fb4f	ERROR	Invoke Error 	{"errorType":"FullBatchFailureError","errorMessage":"All records failed processing. See individual errors below.","name":"FullBatchFailureError","recordErrors":[{"errorType":"Error","errorMessage":"Order processing failed.","stack":["Error: Order processing failed.","    at BatchProcessor.recordHandler (/var/task/dist/handlers/consumer.handler.js:89:23)","    at BatchProcessor.processRecord (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BatchProcessor.js:174:39)","    at #processRecordsSequentially (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:177:46)","    at BatchProcessor.process (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:96:53)","    at processPartialResponse (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/processPartialResponse.js:76:21)","    at /var/task/dist/handlers/consumer.handler.js:95:51","    at Runtime.handler (/var/task/dist/handlers/consumer.handler.js:141:12)","    at Runtime.handleOnceNonStreaming (file:///var/runtime/index.mjs:1207:29)"]}],"stack":["FullBatchFailureError: All records failed processing. See individual errors below.","    at BatchProcessor.clean (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialBatchProcessor.js:79:19)","    at BatchProcessor.process (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:97:14)","    at async processPartialResponse (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/processPartialResponse.js:76:5)"]}
+
+2026-12-20T03:06:18.588Z	18dbec0a-f3c7-5515-90a3-8fabbb99a33d	ERROR	Invoke Error 	{"errorType":"FullBatchFailureError","errorMessage":"All records failed processing. See individual errors below.","name":"FullBatchFailureError","recordErrors":[{"errorType":"Error","errorMessage":"Order processing failed.","stack":["Error: Order processing failed.","    at BatchProcessor.recordHandler (/var/task/dist/handlers/consumer.handler.js:89:23)","    at BatchProcessor.processRecord (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BatchProcessor.js:174:39)","    at #processRecordsSequentially (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:177:46)","    at BatchProcessor.process (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:96:53)","    at processPartialResponse (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/processPartialResponse.js:76:21)","    at /var/task/dist/handlers/consumer.handler.js:95:51","    at Runtime.handler (/var/task/dist/handlers/consumer.handler.js:141:12)","    at Runtime.handleOnceNonStreaming (file:///var/runtime/index.mjs:1207:29)"]}],"stack":["FullBatchFailureError: All records failed processing. See individual errors below.","    at BatchProcessor.clean (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialBatchProcessor.js:79:19)","    at BatchProcessor.process (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:97:14)","    at async processPartialResponse (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/processPartialResponse.js:76:5)"]}
+
+2026-12-20T03:06:18.616Z	32dbad31-f12a-544f-8ac8-ce90b97c4978	ERROR	Invoke Error 	{"errorType":"FullBatchFailureError","errorMessage":"All records failed processing. See individual errors below.","name":"FullBatchFailureError","recordErrors":[{"errorType":"Error","errorMessage":"Order processing failed.","stack":["Error: Order processing failed.","    at BatchProcessor.recordHandler (/var/task/dist/handlers/consumer.handler.js:89:23)","    at BatchProcessor.processRecord (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BatchProcessor.js:174:39)","    at #processRecordsSequentially (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:177:46)","    at BatchProcessor.process (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:96:53)","    at processPartialResponse (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/processPartialResponse.js:76:21)","    at /var/task/dist/handlers/consumer.handler.js:95:51","    at Runtime.handler (/var/task/dist/handlers/consumer.handler.js:141:12)","    at Runtime.handleOnceNonStreaming (file:///var/runtime/index.mjs:1207:29)"]}],"stack":["FullBatchFailureError: All records failed processing. See individual errors below.","    at BatchProcessor.clean (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialBatchProcessor.js:79:19)","    at BatchProcessor.process (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:97:14)","    at async processPartialResponse (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/processPartialResponse.js:76:5)"]}
+
+2026-12-20T03:06:18.630Z	bee93c0e-1e4c-52ed-8de7-5faf561361e2	ERROR	Invoke Error 	{"errorType":"FullBatchFailureError","errorMessage":"All records failed processing. See individual errors below.","name":"FullBatchFailureError","recordErrors":[{"errorType":"Error","errorMessage":"Order processing failed.","stack":["Error: Order processing failed.","    at BatchProcessor.recordHandler (/var/task/dist/handlers/consumer.handler.js:89:23)","    at BatchProcessor.processRecord (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BatchProcessor.js:174:39)","    at #processRecordsSequentially (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:177:46)","    at BatchProcessor.process (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:96:53)","    at processPartialResponse (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/processPartialResponse.js:76:21)","    at /var/task/dist/handlers/consumer.handler.js:95:51","    at Runtime.handler (/var/task/dist/handlers/consumer.handler.js:141:12)","    at Runtime.handleOnceNonStreaming (file:///var/runtime/index.mjs:1207:29)"]}],"stack":["FullBatchFailureError: All records failed processing. See individual errors below.","    at BatchProcessor.clean (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialBatchProcessor.js:79:19)","    at BatchProcessor.process (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:97:14)","    at async processPartialResponse (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/processPartialResponse.js:76:5)"]}
+
+2026-12-20T03:07:18.528Z	d7324e71-27f7-574f-99ac-2dd06f6dda78	ERROR	Invoke Error 	{"errorType":"FullBatchFailureError","errorMessage":"All records failed processing. See individual errors below.","name":"FullBatchFailureError","recordErrors":[{"errorType":"Error","errorMessage":"Order processing failed.","stack":["Error: Order processing failed.","    at BatchProcessor.recordHandler (/var/task/dist/handlers/consumer.handler.js:89:23)","    at BatchProcessor.processRecord (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BatchProcessor.js:174:39)","    at #processRecordsSequentially (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:177:46)","    at BatchProcessor.process (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:96:53)","    at processPartialResponse (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/processPartialResponse.js:76:21)","    at /var/task/dist/handlers/consumer.handler.js:95:51","    at Runtime.handler (/var/task/dist/handlers/consumer.handler.js:141:12)","    at Runtime.handleOnceNonStreaming (file:///var/runtime/index.mjs:1207:29)"]}],"stack":["FullBatchFailureError: All records failed processing. See individual errors below.","    at BatchProcessor.clean (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialBatchProcessor.js:79:19)","    at BatchProcessor.process (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:97:14)","    at async processPartialResponse (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/processPartialResponse.js:76:5)"]}
+
+2026-12-20T03:07:18.538Z	fb223ed4-3b8e-5665-b33c-5d75731c7901	ERROR	Invoke Error 	{"errorType":"FullBatchFailureError","errorMessage":"All records failed processing. See individual errors below.","name":"FullBatchFailureError","recordErrors":[{"errorType":"Error","errorMessage":"Order processing failed.","stack":["Error: Order processing failed.","    at BatchProcessor.recordHandler (/var/task/dist/handlers/consumer.handler.js:89:23)","    at BatchProcessor.processRecord (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BatchProcessor.js:174:39)","    at #processRecordsSequentially (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:177:46)","    at BatchProcessor.process (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:96:53)","    at processPartialResponse (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/processPartialResponse.js:76:21)","    at /var/task/dist/handlers/consumer.handler.js:95:51","    at Runtime.handler (/var/task/dist/handlers/consumer.handler.js:141:12)","    at Runtime.handleOnceNonStreaming (file:///var/runtime/index.mjs:1207:29)"]},{"errorType":"Error","errorMessage":"Order processing failed.","stack":["Error: Order processing failed.","    at BatchProcessor.recordHandler (/var/task/dist/handlers/consumer.handler.js:89:23)","    at BatchProcessor.processRecord (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BatchProcessor.js:174:39)","    at #processRecordsSequentially (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:177:46)","    at async BatchProcessor.process (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:96:15)","    at async processPartialResponse (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/processPartialResponse.js:76:5)"]}],"stack":["FullBatchFailureError: All records failed processing. See individual errors below.","    at BatchProcessor.clean (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialBatchProcessor.js:79:19)","    at BatchProcessor.process (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:97:14)","    at async processPartialResponse (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/processPartialResponse.js:76:5)"]}
+
+2026-12-20T03:08:18.588Z	c7026f16-076d-5722-8c28-0cb74fbaa10a	ERROR	Invoke Error 	{"errorType":"FullBatchFailureError","errorMessage":"All records failed processing. See individual errors below.","name":"FullBatchFailureError","recordErrors":[{"errorType":"Error","errorMessage":"Order processing failed.","stack":["Error: Order processing failed.","    at BatchProcessor.recordHandler (/var/task/dist/handlers/consumer.handler.js:89:23)","    at BatchProcessor.processRecord (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BatchProcessor.js:174:39)","    at #processRecordsSequentially (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:177:46)","    at BatchProcessor.process (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:96:53)","    at processPartialResponse (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/processPartialResponse.js:76:21)","    at /var/task/dist/handlers/consumer.handler.js:95:51","    at Runtime.handler (/var/task/dist/handlers/consumer.handler.js:141:12)","    at Runtime.handleOnceNonStreaming (file:///var/runtime/index.mjs:1207:29)"]},{"errorType":"Error","errorMessage":"Order processing failed.","stack":["Error: Order processing failed.","    at BatchProcessor.recordHandler (/var/task/dist/handlers/consumer.handler.js:89:23)","    at BatchProcessor.processRecord (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BatchProcessor.js:174:39)","    at #processRecordsSequentially (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:177:46)","    at async BatchProcessor.process (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:96:15)","    at async processPartialResponse (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/processPartialResponse.js:76:5)"]}],"stack":["FullBatchFailureError: All records failed processing. See individual errors below.","    at BatchProcessor.clean (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialBatchProcessor.js:79:19)","    at BatchProcessor.process (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:97:14)","    at async processPartialResponse (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/processPartialResponse.js:76:5)"]}
+
+2026-12-20T03:08:18.655Z	794ca807-34ca-5256-a688-cba67c04741b	ERROR	Invoke Error 	{"errorType":"FullBatchFailureError","errorMessage":"All records failed processing. See individual errors below.","name":"FullBatchFailureError","recordErrors":[{"errorType":"Error","errorMessage":"Order processing failed.","stack":["Error: Order processing failed.","    at BatchProcessor.recordHandler (/var/task/dist/handlers/consumer.handler.js:89:23)","    at BatchProcessor.processRecord (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BatchProcessor.js:174:39)","    at #processRecordsSequentially (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:177:46)","    at BatchProcessor.process (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:96:53)","    at processPartialResponse (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/processPartialResponse.js:76:21)","    at /var/task/dist/handlers/consumer.handler.js:95:51","    at Runtime.handler (/var/task/dist/handlers/consumer.handler.js:141:12)","    at Runtime.handleOnceNonStreaming (file:///var/runtime/index.mjs:1207:29)"]}],"stack":["FullBatchFailureError: All records failed processing. See individual errors below.","    at BatchProcessor.clean (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialBatchProcessor.js:79:19)","    at BatchProcessor.process (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:97:14)","    at async processPartialResponse (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/processPartialResponse.js:76:5)"]}
+
+2026-12-20T03:09:18.517Z	c1453c29-e5ea-5fa9-809e-5f88acf9f0cd	ERROR	Invoke Error 	{"errorType":"FullBatchFailureError","errorMessage":"All records failed processing. See individual errors below.","name":"FullBatchFailureError","recordErrors":[{"errorType":"Error","errorMessage":"Order processing failed.","stack":["Error: Order processing failed.","    at BatchProcessor.recordHandler (/var/task/dist/handlers/consumer.handler.js:89:23)","    at BatchProcessor.processRecord (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BatchProcessor.js:174:39)","    at #processRecordsSequentially (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:177:46)","    at BatchProcessor.process (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:96:53)","    at processPartialResponse (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/processPartialResponse.js:76:21)","    at /var/task/dist/handlers/consumer.handler.js:95:51","    at Runtime.handler (/var/task/dist/handlers/consumer.handler.js:141:12)","    at Runtime.handleOnceNonStreaming (file:///var/runtime/index.mjs:1207:29)"]}],"stack":["FullBatchFailureError: All records failed processing. See individual errors below.","    at BatchProcessor.clean (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialBatchProcessor.js:79:19)","    at BatchProcessor.process (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:97:14)","    at async processPartialResponse (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/processPartialResponse.js:76:5)"]}
+
+2026-12-20T03:09:18.532Z	eb74612a-268f-5e38-a153-028b6f9c4875	ERROR	Invoke Error 	{"errorType":"FullBatchFailureError","errorMessage":"All records failed processing. See individual errors below.","name":"FullBatchFailureError","recordErrors":[{"errorType":"Error","errorMessage":"Order processing failed.","stack":["Error: Order processing failed.","    at BatchProcessor.recordHandler (/var/task/dist/handlers/consumer.handler.js:89:23)","    at BatchProcessor.processRecord (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BatchProcessor.js:174:39)","    at #processRecordsSequentially (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:177:46)","    at BatchProcessor.process (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:96:53)","    at processPartialResponse (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/processPartialResponse.js:76:21)","    at /var/task/dist/handlers/consumer.handler.js:95:51","    at Runtime.handler (/var/task/dist/handlers/consumer.handler.js:141:12)","    at Runtime.handleOnceNonStreaming (file:///var/runtime/index.mjs:1207:29)"]},{"errorType":"Error","errorMessage":"Order processing failed.","stack":["Error: Order processing failed.","    at BatchProcessor.recordHandler (/var/task/dist/handlers/consumer.handler.js:89:23)","    at BatchProcessor.processRecord (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BatchProcessor.js:174:39)","    at #processRecordsSequentially (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:177:46)","    at async BatchProcessor.process (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:96:15)","    at async processPartialResponse (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/processPartialResponse.js:76:5)"]}],"stack":["FullBatchFailureError: All records failed processing. See individual errors below.","    at BatchProcessor.clean (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialBatchProcessor.js:79:19)","    at BatchProcessor.process (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:97:14)","    at async processPartialResponse (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/processPartialResponse.js:76:5)"]}
+
+=== DIAGNOSTICS COMPLETED ===
+Exit code: 0

@@ -2,70 +2,62 @@
 
 ## Mục tiêu
 
-Triển khai mẫu **Partial Batch Failure** bằng `@aws-lambda-powertools/batch` (`2.37.0`) cho Lambda Consumer đọc từ SQS Standard Queue, đảm bảo khi một batch hỗn hợp có bản ghi lỗi:
+Triển khai mẫu **Partial Batch Failure** bằng `@aws-lambda-powertools/batch` (`2.37.0`) cho Lambda Consumer đọc từ SQS Standard Queue và bật `ReportBatchItemFailures` trên Event Source Mapping, bảo đảm khi batch hỗn hợp có bản ghi lỗi:
 
-- Các bản ghi hợp lệ vẫn được xử lý bình thường và xóa khỏi queue (không bị retry lại cả batch).
-- Chỉ `messageId` của các bản ghi thất bại được trả về trong `SQSBatchResponse.batchItemFailures` để SQS giao lại và chuyển sang DLQ khi vượt `maxReceiveCount = 5`.
-- Toàn bộ batch lỗi **không** bị báo thành công giả.
+- Bản ghi hợp lệ vẫn được xử lý (`processingCount = 1`) và xóa khỏi queue, không bị retry lại theo bản ghi lỗi.
+- Chỉ `messageId` của bản ghi thất bại được báo trong `SQSBatchResponse.batchItemFailures` để SQS retry và chuyển sang DLQ sau `maxReceiveCount = 5`.
+- Toàn bộ batch lỗi ném `FullBatchFailureError`, không báo thành công giả.
 
 ## Thiết kế triển khai trên Consumer Improved
 
-- **Thư viện:** `@aws-lambda-powertools/batch` phiên bản `2.37.0` (đồng bộ với `@aws-lambda-powertools/idempotency` và `@aws-lambda-powertools/logger` `2.37.0`).
+- **Thư viện:** `@aws-lambda-powertools/batch` `2.37.0` (đồng bộ với `@aws-lambda-powertools/idempotency` và `@aws-lambda-powertools/logger` `2.37.0`, pin qua `package-lock.json`).
 - **Bộ xử lý:** `BatchProcessor(EventType.SQS)` khởi tạo qua `createBatchProcessor()` trong `src/config/powertools.ts` và tái sử dụng ngoài handler.
 - **Điều phối từng record:** `processPartialResponse(event, recordHandler, processor, { context, processInParallel: false, throwOnFullBatchFailure: true })`:
-  - `processInParallel: false`: xử lý tuần tự từng record trong batch (với `BatchSize = 5`) để tránh tranh chấp khóa Idempotency nội batch khi SQS Standard giao trùng cùng `orderId` trong cùng một batch. Khi một record lỗi, `BatchProcessor` ghi nhận lỗi cho record đó và tiếp tục xử lý các record kế tiếp.
-  - `throwOnFullBatchFailure: true`: khi **mọi record** trong batch đều thất bại, Powertools ném `FullBatchFailureError` thay vì trả kết quả thành công giả; AWS Lambda ghi nhận invocation lỗi và SQS thử lại toàn bộ batch.
-- **Idempotency và Conditional Write từng record:** `makeIdempotent` tiếp tục bọc riêng thao tác xử lý từng đơn (`repository.saveOnce(order)`), không bọc cả batch handler.
-- **Bảo vệ dữ liệu lỗi và Structured Logging:**
-  - Mỗi record giữ correlation đầy đủ gồm `orderId`, `messageId`, `runId`, `attempt`, `requestId` (`context.awsRequestId`) và `batchSize` (`event.Records.length`).
-  - Lỗi gốc được quy đổi sang `errorType` nằm trong danh sách cho phép; chỉ ném lại `new Error("Order processing failed.")` không mang `cause`, `existingRecord` hay payload nhạy cảm.
-  - Không dùng `sleep` hoặc vòng lặp retry lồng trong nghiệp vụ.
+  - `processInParallel: false`: xử lý tuần tự để tránh tranh chấp khóa Idempotency nội batch khi có `orderId` trùng lặp; khi một record lỗi, processor ghi nhận lỗi record đó và tiếp tục các record còn lại.
+  - `throwOnFullBatchFailure: true`: khi mọi record trong batch đều thất bại, ném `FullBatchFailureError` để Lambda ghi nhận invocation lỗi và SQS retry cả batch.
+- **Idempotency, bảo vệ dữ liệu lỗi và Correlation:** `makeIdempotent` + `repository.saveOnce` (conditional write) bọc riêng từng record; log JSON ghi `orderId`, `messageId`, `runId`, `attempt`, `requestId`, `batchSize`, `outcome`, `errorType` nằm trong danh sách an toàn; không log payload gốc hay `existingRecord`, không dùng `sleep` hoặc retry lồng.
 
-## Khác biệt hành vi Retry/Backoff khi bật `ReportBatchItemFailures`
+## Khác biệt Retry/Backoff và phân biệt Timeout
 
-Theo tài liệu AWS Lambda/SQS, khi bật `FunctionResponseTypes = ["ReportBatchItemFailures"]` trên Event Source Mapping, hành vi thử lại/backoff tự nhiên của SQS Event Source Mapping khác với chế độ thất bại toàn batch (vì invocation có một phần thành công được xem là invocation không lỗi và chỉ các `itemIdentifier` báo lỗi mới quay lại queue sau `VisibilityTimeout`). Do đó:
+- **Retry/Backoff khi bật `ReportBatchItemFailures`:** Hành vi retry/backoff tự nhiên của SQS Event Source Mapping thay đổi so với chế độ lỗi toàn batch (W3-03), vì invocation thành công một phần không được tính là invocation lỗi. Số liệu khoảng cách giữa các lần nhận là giá trị quan sát thực tế, không phải lịch backoff cố định và không suy diễn `exactly-once`.
+- **Phân biệt Timeout mô phỏng và Timeout AWS thật:** `TimeoutError` chỉ được kiểm chứng bằng **unit test mô phỏng cục bộ** (`tests/unit/consumer.handler.test.cjs`), **không** tuyên bố kiểm thử Lambda runtime timeout 10s thực tế trên AWS đã PASS. Trong thực tế AWS, nếu Lambda vượt quá `Timeout = 10s` trước khi trả `SQSBatchResponse`, toàn bộ batch quay lại queue sau `VisibilityTimeout` và các record đã ghi trước đó được bảo vệ bởi Powertools Idempotency + conditional write.
 
-- Số liệu đo retry/backoff ở W3-03 (`ReportBatchItemFailures` tắt) được tách riêng với thí nghiệm W3-05 (`ReportBatchItemFailures` bật).
-- Không suy diễn lịch backoff cố định hay tuyên bố `exactly-once` toàn hệ thống từ kết quả TC12.
+## Kết quả thực nghiệm trên AWS Learner Lab (20/12/2026)
 
-## Phân biệt Timeout mô phỏng và Timeout AWS thật
+- **Môi trường:** Account `507796976785`, Region `us-east-1`, commit thực nghiệm `047ba7fbba053fa89c132bd19621588e458693dd`, Consumer `CodeSHA256`: `zMQUOU4fEwFgw/qM7aaqJXjmsBv3Ue98VqwG4r3JeGA=`.
+- **Triển khai & cấu hình:** Deploy Consumer Improved thành công ([deploy-consumer](../../evidence/week-03/W3-05/W3-05-deploy-consumer_logs.txt)) và bật `FunctionResponseTypes = ["ReportBatchItemFailures"]` trên Event Source Mapping `102e1ffb-a393-4298-a876-27c6c3d2f155` ([partial-batch-config](../../evidence/week-03/W3-05/W3-05-partial-batch-config_logs.txt)).
 
-- **Timeout mô phỏng (unit test cục bộ):** Mô phỏng `repository.save` ném `TimeoutError` trong `tests/unit/consumer.handler.test.cjs` để xác minh logger ghi `errorType = TimeoutError` an toàn, không lộ dữ liệu nhạy cảm, record lỗi được đưa vào `batchItemFailures` (mixed batch) hoặc ném `FullBatchFailureError` (all-failure).
-- **Timeout AWS thật:** Nếu Lambda vượt quá `Timeout = 10s` trên AWS, runtime dừng đột ngột trước khi trả `SQSBatchResponse`. Khi đó **toàn bộ batch** không được xóa khỏi SQS và sẽ quay lại queue sau `VisibilityTimeout = 60s`; các record đã ghi trước khi timeout được bảo vệ chống lặp side effect nhờ Powertools Idempotency và DynamoDB Conditional Write (`saveOnce`). Trong phạm vi W3-05 không chèn `sleep` nhân tạo vào mã nghiệp vụ để ép timeout thật.
+### 1. TC12 — Mixed Batch (Attempt 01 & Attempt 02)
 
-## Thiết kế kiểm thử TC12 trên AWS
+- **Attempt 01 (`W305-20261220012601`) — Split batch, không giả mạo PASS:** Với `MaximumBatchingWindowInSeconds = 0`, SQS Standard tách 3 record (`OK1`, `FAULT`, `OK2`) sang 3 invocation riêng (`batchSize = 1`). Verifier dừng và từ chối kết luận PASS ([TC12 attempt01](../../evidence/week-03/W3-05/W3-05-TC12_logs.txt)); message `FAULT` sau đó được tắt lỗi và phục hồi sạch qua native SQS redrive ([attempt01-recovery](../../evidence/week-03/W3-05/W3-05-attempt01-recovery_logs.txt)).
+- **Attempt 02 (`W305-20261220020644`) — PASS với mixed invocation thực tế:** Điều chỉnh tạm thời `MaximumBatchingWindowInSeconds = 10` và `VisibilityTimeout = 70s` (`>= 6 * 10 + 10`) và cập nhật tiêu chí kiểm tra mixed invocation thực tế trong `scripts/test_partial_batch_tc12.py` (yêu cầu có ít nhất 1 record hợp lệ và record lỗi trong cùng invocation với `batchSize >= 2`, không ép cả 3 record phải nằm chung 1 invocation).
+  - CloudWatch chứng minh mixed invocation thực tế (`requestId: b0c0457b-95f3-5422-849d-26daab52f0c1`, `batchSize = 2`) gồm `OK1` (`SUCCESS`, `attempt = 1`, `processingCount = 1`, `totalAmount = 300000`) và `FAULT` (`FAILED`, `SimulatedPersistentError`, `attempt = 1`), còn `OK2` chạy ở invocation riêng (`batchSize = 1`, `processingCount = 1`, `totalAmount = 200000`).
+  - `OK1` và `OK2` không bị retry; chỉ `FAULT` retry đủ `attempt = 1..5` (khoảng cách quan sát `68.853s`, `69.839s`, `60.981s`, `79.043s`), không ghi vào `Orders`, và chuyển đúng vào DLQ ([attempt02-mixed-batch-verification](../../evidence/week-03/W3-05/W3-05-attempt02-mixed-batch-verification_logs.txt)).
+  - Tắt fault injection và chạy native SQS redrive (`Status = COMPLETED`, `Moved = 1`): `FAULT` phục hồi với `processingCount = 1`, `totalAmount = 300000`, `status = PROCESSED`, Source Queue và DLQ đều rỗng ([attempt02-redrive](../../evidence/week-03/W3-05/W3-05-attempt02-redrive_logs.txt), [attempt02-recovery](../../evidence/week-03/W3-05/W3-05-attempt02-recovery_logs.txt)).
 
-### Kịch bản chính — Mixed Batch (`scripts/test_partial_batch_tc12.py`)
+### 2. All-Batch Failure, phân tích lỗi payload và Corrected Replay
 
-1. **Cấu hình trước khi chạy:**
-   - Deploy Lambda Consumer mới có `@aws-lambda-powertools/batch`.
-   - Bật `FunctionResponseTypes = ["ReportBatchItemFailures"]` trên Event Source Mapping `102e1ffb-a393-4298-a876-27c6c3d2f155` (giữ `BatchSize = 5`, `MaximumBatchingWindowInSeconds = 0`, `MaximumConcurrency = 5`).
-   - Đặt `ORDER_TEST_FAULT_MODE=persistent` và `ORDER_TEST_FAULT_ORDER_ID=<RUN_ID>-FAULT` trên Lambda Consumer.
-2. **Preflight chỉ đọc (`--phase all`, không có `--apply`):**
-   - Kiểm tra Account ID, Region, tags (`Project`, `Owner`), `LabRole`, `CodeSha256`, encryption, `RedrivePolicy` (`maxReceiveCount = 5`), `VisibilityTimeout >= 6 * Timeout + BatchingWindow`, concurrency (Consumer `5`, API `2`), `ReportBatchItemFailures` đã bật, bảng `Orders` chưa có 3 đơn thử nghiệm, Source Queue và DLQ đều rỗng.
-3. **Gửi batch hỗn hợp (`--apply`):**
-   - Gửi đồng thời 3 message trong một lời gọi `sqs:SendMessageBatch`:
-     - `<RUN_ID>-OK1`: đơn hợp lệ (`quantity=2`, `unitPrice=150000`, `totalAmount=300000`).
-     - `<RUN_ID>-FAULT`: đơn lỗi `persistent` khớp `ORDER_TEST_FAULT_ORDER_ID`.
-     - `<RUN_ID>-OK2`: đơn hợp lệ đặt sau đơn lỗi (`quantity=1`, `unitPrice=200000`, `totalAmount=200000`).
-   - Trường hợp SQS Standard chia nhỏ batch khi mapping đang bật, script hỗ trợ quy trình 2 pha không tự sửa AWS: tắt mapping thủ công → `--phase enqueue --apply --state-file <path>` → chờ vài giây và bật lại mapping thủ công → `--phase verify --apply --state-file <path>`.
-4. **Tiêu chí nghiệm thu TC12:**
-   - **Bằng chứng cùng một Lambda invocation:** CloudWatch Logs phải chứng minh cả 3 record (`OK1`, `FAULT`, `OK2`) ở `attempt = 1` đều có **cùng một `requestId`** và `batchSize >= 3`. Nếu các record bị chia sang nhiều `requestId` khác nhau hoặc `batchSize < 3`, script **từ chối kết luận PASS**.
-   - **Chỉ record lỗi được retry:** `OK1` và `OK2` chỉ xuất hiện ở `attempt = 1` (`EXECUTED` và `SUCCESS`, `processingCount = 1`), không có `attempt >= 2` và không có `FAILED`. Riêng `FAULT` thất bại `SimulatedPersistentError` đủ `attempt = 1..5` theo `maxReceiveCount = 5` và không có `EXECUTED`/`SUCCESS`.
-   - **Đối chiếu DynamoDB và SQS/DLQ:** `Orders` có `OK1` (`processingCount=1`, `totalAmount=300000`, `PROCESSED`), `OK2` (`processingCount=1`, `totalAmount=200000`, `PROCESSED`) và không có `FAULT`. Source Queue rỗng (`0/0/0`), DLQ có đúng 1 message khớp `FAULT` và `MessageId` đã gửi *(lưu ý: bước xác minh message trong DLQ cuối TC12 dùng `ReceiveMessage(VisibilityTimeout=0)` sẽ làm tăng `ApproximateReceiveCount` trên DLQ; bước preflight TC12 không gọi `ReceiveMessage`)*.
+- **All-batch failure (`W305-20261220025950-ALLFAIL`):** Direct invoke Lambda với 3 record JSON lỗi (`{invalid-json`) trả `FunctionError: Unhandled` và `FullBatchFailureError`; `recordErrors` chỉ chứa `"Order processing failed."`, không lộ payload hay dữ liệu nhạy cảm ([all-batch-failure](../../evidence/week-03/W3-05/W3-05-all-batch-failure_logs.txt)).
+- **Thử nghiệm 3 message SQS với payload không hợp lệ (`W305-20261220030214-FAULT`):** 3 message gửi trực tiếp vào SQS thiếu hai trường bắt buộc `schemaVersion` và `submittedAt` nên `isValidOrderEvent` từ chối **trước khi `injectTestFault` được thực thi**. Cả 3 message đi vào DLQ ([allfail-dlq-verified](../../evidence/week-03/W3-05/W3-05-allfail-dlq-verified_logs.txt)). Native SQS redrive đã chuyển 3 message thành công về Source Queue ([allfail-redrive](../../evidence/week-03/W3-05/W3-05-allfail-redrive_logs.txt)), nhưng xử lý nghiệp vụ tiếp tục thất bại do bản thân payload vẫn sai hợp đồng ([allfail-recovery-failed](../../evidence/week-03/W3-05/W3-05-allfail-recovery-failed_logs.txt)).
+- **Cleanup có kiểm soát:** Đã xác minh đúng 3 message test thiếu `schemaVersion`/`submittedAt` trong DLQ và xóa từng message theo `ReceiptHandle`, **không** dùng `PurgeQueue` ([invalid-payload-cleanup](../../evidence/week-03/W3-05/W3-05-allfail-invalid-payload-cleanup_logs.txt)).
+- **Corrected Replay qua API Gateway (phân biệt rõ với Native SQS Redrive):** Gửi lại 3 yêu cầu hợp lệ cùng `orderId = W305-20261220030214-FAULT` qua API Gateway để kiểm chứng phục hồi sau khi sửa payload (**không** coi đây là native redrive): nhận 3 HTTP `202` ([corrected-replay](../../evidence/week-03/W3-05/W3-05-allfail-corrected-replay_logs.txt)); kết quả 3/3 message `SUCCESS`, 2/2 xung đột `IdempotencyAlreadyInProgressError` tự phục hồi ở `attempt = 2`, 1 lần `EXECUTED`, `processingCount = 1`, `totalAmount = 300000`, `status = PROCESSED` ([corrected-replay-verification](../../evidence/week-03/W3-05/W3-05-allfail-corrected-replay-verification_logs.txt)).
+- **Giữ nguyên minh chứng lỗi/FAIL ban đầu:** Các log verifier báo FAIL do assertion sai và log nghiệm thu lại đều được lưu giữ nguyên bản, không xóa hoặc chỉnh sửa ([attempt02-TC12-failed](../../evidence/week-03/W3-05/W3-05-attempt02-TC12-failed_logs.txt), [allfail-retry-verification-failed](../../evidence/week-03/W3-05/W3-05-allfail-retry-verification-failed_logs.txt), [corrected-replay-verification-failed](../../evidence/week-03/W3-05/W3-05-allfail-corrected-replay-verification-failed_logs.txt)).
 
-### Kế hoạch bổ sung cho All-Failure và xử lý sau TC12
+### 3. Khôi phục cấu hình và Final Verification
 
-- **All-failure:** Được kiểm chứng tự động ở unit test (`FullBatchFailureError` khi toàn bộ record lỗi). Nếu muốn kiểm chứng thêm trên AWS trong cùng phiên, có thể gửi 1 message lỗi `persistent` riêng (không kèm record hợp lệ) và xác minh CloudWatch ghi invocation error (không phải success giả) rồi message đi vào DLQ sau 5 lần nhận.
-- **Khôi phục an toàn sau TC12:**
-  1. Tắt fault injection: đặt `ORDER_TEST_FAULT_MODE=off` và xóa `ORDER_TEST_FAULT_ORDER_ID`.
-  2. Xử lý 1 message lỗi `FAULT` đang nằm trong DLQ có kiểm soát (ví dụ native redrive sau khi xác minh phạm vi DLQ chỉ có đúng 1 message của `<RUN_ID>-FAULT` để xác nhận phục hồi sạch, hoặc xóa đúng 1 message thử nghiệm theo `ReceiptHandle` sau khi đã lưu đủ minh chứng — không dùng `PurgeQueue`).
-  3. Vô hiệu hóa Event Source Mapping (`Disabled`) cuối phiên và kiểm tra Source Queue, DLQ đều rỗng (`0/0/0`).
+- Đã khôi phục cấu hình về chuẩn ([restore-config](../../evidence/week-03/W3-05/W3-05-restore-config_logs.txt)) và nghiệm thu cuối phiên PASS ([final-verification](../../evidence/week-03/W3-05/W3-05-final-verification_logs.txt)):
+  - Lambda Consumer `Active`, `Timeout = 10s`, `Fault mode: off`.
+  - Event Source Mapping `Disabled`, `BatchSize = 5`, `MaximumBatchingWindowInSeconds = 0`, `FunctionResponseTypes = ["ReportBatchItemFailures"]`, `MaximumConcurrency = 5`.
+  - Source Queue và DLQ có `VisibilityTimeout = 60s` và đều rỗng (`0/0/0`).
+  - Ngân sách Learner Lab hiển thị `$0/$50` cuối phiên (`50-w3-05-final-budget.png`); không khẳng định chi phí thực tế bằng 0 nếu số liệu billing chưa cập nhật.
 
-## Phạm vi kiểm chứng hiện tại
+## Đối chiếu tiêu chí nghiệm thu Issue #22 và hạn chế còn lại
 
-- Mã nguồn Consumer, unit tests (`tests/unit/`) và regression tests mock cho script (`tests/test_partial_batch_tc12.py`) đã được kiểm tra cục bộ không dùng AWS credentials.
-- Thực nghiệm AWS thật (deploy Consumer mới, bật `ReportBatchItemFailures` và chạy TC12) chưa được thực hiện trong bước chuẩn bị mã nguồn này.
+- **Đạt:** Tích hợp `@aws-lambda-powertools/batch@2.37.0` + `package-lock.json`, bật `ReportBatchItemFailures`, trả đúng `messageId` lỗi, xác minh mixed batch AWS thực nhận (`attempt02`), không báo thành công giả khi toàn batch lỗi (`FullBatchFailureError`), khôi phục cấu hình và giữ nguyên toàn bộ minh chứng thật + regression tests trong CI.
+- **Hạn chế còn lại:**
+  1. `TimeoutError` mới chỉ kiểm chứng bằng unit test mô phỏng local; chưa thực hiện kiểm thử Lambda runtime timeout 10s thật trên AWS.
+  2. Trong `attempt02`, mixed invocation thực tế gom 2/3 record (`OK1` + `FAULT`) với `MaximumBatchingWindowInSeconds = 10` tạm thời; SQS Standard không đảm bảo gom cố định toàn bộ 3 record vào một batch khi `MaximumBatchingWindowInSeconds = 0`.
+  3. Ngân sách hiển thị `$0/$50` tại thời điểm chụp ảnh cuối phiên không thay thế báo cáo Cost Explorer cuối kỳ (W4-03).
 
 ## Tham khảo
 

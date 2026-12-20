@@ -1,0 +1,26 @@
+true
+{
+    "UUID": "102e1ffb-a393-4298-a876-27c6c3d2f155",
+    "BatchSize": 5,
+    "MaximumBatchingWindowInSeconds": 0,
+    "EventSourceArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-queue",
+    "MetricsConfig": {
+        "Metrics": []
+    },
+    "ScalingConfig": {
+        "MaximumConcurrency": 5
+    },
+    "FunctionArn": "arn:aws:lambda:us-east-1:507796976785:function:lambda-powertools-baseline-consumer",
+    "LastModified": "2026-12-20T01:40:27.733000+00:00",
+    "State": "Enabling",
+    "StateTransitionReason": "USER_INITIATED",
+    "FunctionResponseTypes": [
+        "ReportBatchItemFailures"
+    ],
+    "EventSourceMappingArn": "arn:aws:lambda:us-east-1:507796976785:event-source-mapping:102e1ffb-a393-4298-a876-27c6c3d2f155"
+}
+Mapping state: Enabling
+Mapping state: Enabling
+Mapping state: Enabled
+=== TC12 MAPPING ENABLED PASS ===
+Exit code: 0
