@@ -206,7 +206,7 @@
 ## AI-12 — W3-09
 
 - **Công cụ AI:** OpenAI ChatGPT
-- **Phiên bản/model:** GPT-6.2 Medium, GPT-6.2 High
+- **Phiên bản/model:** GPT-6.2 Sol Medium, GPT-6.2 Sol High
 - **Trạng thái:** APPROVED (ngày duyệt: 21/12/2026)
 
 **Prompt đã dùng:** Review mã nguồn W3-09, hướng dẫn thực nghiệm trên AWS Learner Lab, phân tích các lỗi phát sinh trong quá trình kiểm thử TC05, TC08 và TC15. Kiểm tra kết quả thực nghiệm, hướng dẫn thu thập minh chứng, sao lưu, cleanup và hoàn thiện tài liệu.
@@ -216,3 +216,17 @@
 **Phần em đã sửa và hoàn thiện:** Em trực tiếp thực hiện các lệnh trên PowerShell và AWS CloudShell, kiểm tra kết quả từng bước, thu thập log và ảnh thực tế. Em lưu trữ các gói minh chứng, thực hiện cleanup tài nguyên và cung cấp kết quả để đối chiếu trước khi hoàn thiện repository.
 
 **Minh chứng:** [Issue #26](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/26), `evidence/week-03/W3-09/README.md`.
+
+## AI-13 — Báo cáo tuần 3
+
+- **Công cụ AI:** Google Antigravity
+- **Phiên bản/model:** Gemini Neon High
+- **Trạng thái:** APPROVED (ngày duyệt: 21/12/2026)
+
+**Prompt đã dùng:** Hỗ trợ tổng hợp và hoàn thiện báo cáo tuần 3 dựa trên kết quả thực nghiệm, mã nguồn, worklog và minh chứng của các nhiệm vụ đã hoàn thành. Rà soát thông tin cá nhân trong minh chứng, sao lưu dữ liệu, kiểm tra tính nhất quán của tài liệu, cập nhật README và kiểm tra các điều kiện phát hành phiên bản v0.2.0-reliable.
+
+**Nội dung AI tạo ra:** Hỗ trợ tổng hợp báo cáo tiến độ tuần 3 (`docs/reports/week-03.md`), cập nhật `README.md`, bổ sung chú thích kết quả thực nghiệm TC09 trong `docs/knowledge/W3-03-Retry-Backoff.md`, rà soát PII trên toàn bộ 100 ảnh PNG tuần 3 bằng OCR và kiểm tra trực tiếp, kiểm tra sai khác thời gian W3-07 giữa `AI-08` và worklog, chạy lại các quality gates cục bộ và soạn dự thảo gói phát hành ứng viên `v0.2.0-reliable`.
+
+**Phần em đã sửa và hoàn thiện:** Em cung cấp kết quả thực nghiệm và minh chứng, rà soát nội dung báo cáo, đối chiếu kết quả kiểm thử, xác nhận thời gian thực hiện các nhiệm vụ và kiểm tra phương án lưu trữ minh chứng. Em chịu trách nhiệm kiểm tra nội dung cuối cùng trước khi commit và phát hành phiên bản.
+
+**Minh chứng:** [Báo cáo tuần 3](../reports/week-03.md), [README.md](../../README.md), [W3-03 — Retry & Backoff](../knowledge/W3-03-Retry-Backoff.md), [nhánh feature/w3-final-report](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/tree/feature/w3-final-report).

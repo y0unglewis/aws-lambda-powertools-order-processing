@@ -25,6 +25,8 @@ Chạy unit test để chứng minh lỗi có kiểm soát không gọi reposito
 
 Trạng thái ban đầu: code và thiết kế; AWS TC09 chưa được thực hiện cho đến khi có log thực tế.
 
+> **Cập nhật thực nghiệm (19/12/2026):** TC09 đã thực nghiệm **PASS** trên AWS Learner Lab (`us-east-1`, Run ID `W303-20261219143135`, Git SHA `9760db8e630cdefc90ce4ffb9cbbe6f70229b745`, Consumer `CodeSHA256`: `0yyCRSdm1edPksQEsfdcONYpLbDaWJGxnHCuhb6ICO8=`): cùng một SQS message (`147fe43d-806b-4ae1-8804-a5bb0b1a0aa4`) thất bại ở lượt 1–2 và thành công ở lượt 3 với khoảng cách quan sát `59,427s` và `60,612s`, `processingCount = 1`, `totalAmount = 300000`, `status = PROCESSED` ([W3-03-TC09_logs.txt](../../evidence/week-03/W3-03/W3-03-TC09_logs.txt), [W3-03-final-verification_logs.txt](../../evidence/week-03/W3-03/W3-03-final-verification_logs.txt)).
+
 ## Tham khảo
 
 - [Lambda/SQS error handling](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html)
