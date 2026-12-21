@@ -123,7 +123,7 @@ class FakeIntegrationAWS(FakeImprovedAWS):
                 run_id = "-".join(body["orderId"].split("-")[:2])
                 log_line = parent.conflict_tail_override
                 if log_line is None:
-                    log_line = json.dumps({
+                    structured = json.dumps({
                         "orderId": body["orderId"],
                         "runId": run_id,
                         "messageId": rec["messageId"],
@@ -131,14 +131,37 @@ class FakeIntegrationAWS(FakeImprovedAWS):
                         "outcome": "FAILED",
                         "errorType": parent.conflict_error_type,
                     })
+                    invoke_err = json.dumps({
+                        "errorType": "FullBatchFailureError",
+                        "errorMessage": "All records failed processing. See individual errors below.",
+                        "name": "FullBatchFailureError",
+                        "recordErrors": [
+                            {
+                                "errorType": "Error",
+                                "errorMessage": "Order processing failed.",
+                                "stack": ["Error: Order processing failed."],
+                            }
+                        ],
+                        "stack": [
+                            "FullBatchFailureError: All records failed processing. See individual errors below.",
+                            "    at BatchProcessor.clean (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialBatchProcessor.js:79:19)",
+                        ],
+                    })
+                    log_line = (
+                        f"START RequestId: {parent.conflict_request_id} Version: $LATEST\n"
+                        f"{structured}\n"
+                        f"2026-12-21T03:02:58.000Z\t{parent.conflict_request_id}\tERROR\tInvoke Error \t{invoke_err}\n"
+                        f"END RequestId: {parent.conflict_request_id}"
+                    )
                 payload_obj = parent.conflict_payload_override
                 if payload_obj is None:
-                    # Cấu trúc lỗi FullBatchFailureError thực tế của Powertools Batch khi throwOnFullBatchFailure=true.
+                    # Cấu trúc phản hồi Lambda Node.js 22.x thực tế trên AWS (không gắn recordErrors vào Invoke payload).
                     payload_obj = {
                         "errorType": "FullBatchFailureError",
                         "errorMessage": "All records failed processing. See individual errors below.",
-                        "recordErrors": [
-                            {"errorType": "Error", "errorMessage": "Order processing failed."}
+                        "trace": [
+                            "FullBatchFailureError: All records failed processing. See individual errors below.",
+                            "    at BatchProcessor.clean (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialBatchProcessor.js:79:19)",
                         ],
                     }
                 res = {
@@ -207,13 +230,23 @@ class W309IntegrationTests(unittest.TestCase):
         with redirect_stdout(io.StringIO()):
             ctx = mod.build_context(make_args("tc08", "preflight"), session=aws.session())
 
-        # 1) FullBatchFailureError thực tế + nested recordErrors + Tail log đầy đủ -> PASS.
+        # 1) Phản hồi AWS Lambda Node.js 22.x thực tế: generic payload (không có recordErrors) + Tail có Invoke Error chứa recordErrors đã sanitize -> PASS.
         res_tail = mod.invoke_direct_conflict(ctx, order_id, RUN_ID, sleep_fn=lambda _: None)
         self.assertEqual(res_tail["logSource"], "tail")
-        self.assertTrue(res_tail["sanitizedBatchFailure"])
+        self.assertEqual(res_tail["envelopeMode"], "generic_full_batch_failure")
+        self.assertTrue(res_tail["nestedRecordErrorsPresent"])
+        self.assertTrue(res_tail["nestedRecordErrorsVerified"])
+        self.assertEqual(res_tail["nestedRecordErrorsSource"], "runtime_log")
+        self.assertEqual(res_tail["verificationMode"], "nested_record_errors_verified")
         mod.verify_conflict_check(res_tail, order_id, RUN_ID, "TC08")
+        mod.verify_conflict_check(res_tail, order_id, RUN_ID, "TC15")
 
-        # 2) Tail bị cắt/rỗng -> fallback polling CloudWatch Logs hữu hạn -> PASS.
+        # 2) Payload có sẵn nested recordErrors đã sanitize + Tail bị cắt -> fallback polling CloudWatch Logs -> PASS.
+        aws.conflict_payload_override = {
+            "errorType": "FullBatchFailureError",
+            "errorMessage": "All records failed processing. See individual errors below.",
+            "recordErrors": [{"errorType": "Error", "errorMessage": "Order processing failed."}],
+        }
         aws.conflict_tail_override = "START RequestId: truncated..."
         polls = {"n": 0}
 
@@ -239,37 +272,172 @@ class W309IntegrationTests(unittest.TestCase):
             sleep_fn=lambda _: None, monotonic_fn=iter([0, 1, 2, 100]).__next__, time_fn=lambda: 1000.0,
         )
         self.assertEqual(res_cw["logSource"], "cloudwatch")
+        self.assertEqual(res_cw["nestedRecordErrorsSource"], "payload")
+        self.assertTrue(res_cw["nestedRecordErrorsVerified"])
         mod.verify_conflict_check(res_cw, order_id, RUN_ID, "TC08")
 
-        # 3) FullBatchFailureError bất kỳ nhưng nested error không phải sanitized message -> FAIL.
+        # 3) Generic FullBatchFailureError thực tế (payload không có recordErrors; Tail chỉ có structured log,
+        # thiếu Invoke Error) -> tự polling CloudWatch theo requestId và xác minh bằng generic runtime Invoke Error
+        # mà KHÔNG đánh dấu nestedRecordErrorsVerified=True.
+        aws.conflict_payload_override = {
+            "errorType": "FullBatchFailureError",
+            "errorMessage": "All records failed processing. See individual errors below.",
+            "trace": [
+                "FullBatchFailureError: All records failed processing. See individual errors below.",
+                "    at BatchProcessor.clean (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialBatchProcessor.js:79:19)",
+            ],
+        }
+        aws.conflict_request_id = "b5686a11-b515-4029-96a3-160f543d4b25"
+        aws.conflict_tail_override = json.dumps({
+            "orderId": order_id,
+            "runId": RUN_ID,
+            "messageId": f"{RUN_ID}-DIRECT-CONFLICT",
+            "requestId": aws.conflict_request_id,
+            "outcome": "FAILED",
+            "errorType": "IdempotencyValidationError",
+        })
+        generic_invoke_err = json.dumps({
+            "errorType": "FullBatchFailureError",
+            "errorMessage": "All records failed processing. See individual errors below.",
+            "name": "FullBatchFailureError",
+            "recordErrors": [{}],
+            "stack": ["FullBatchFailureError: All records failed processing. See individual errors below."],
+        })
+        aws.log_events_provider = lambda: [{
+            "timestamp": 1000,
+            "message": f"2026-12-21T03:02:58.000Z\t{aws.conflict_request_id}\tERROR\tInvoke Error \t{generic_invoke_err}",
+        }]
+        res_generic = mod.invoke_direct_conflict(
+            ctx, order_id, RUN_ID, timeout_seconds=30,
+            sleep_fn=lambda _: None, monotonic_fn=iter([0, 1, 2, 100]).__next__, time_fn=lambda: 1000.0,
+        )
+        self.assertEqual(res_generic["logSource"], "tail+cloudwatch")
+        self.assertFalse(res_generic["nestedRecordErrorsPresent"])
+        self.assertFalse(res_generic["nestedRecordErrorsVerified"])
+        self.assertEqual(res_generic["nestedRecordErrorsSource"], "none")
+        self.assertTrue(res_generic["runtimeErrorObserved"])
+        self.assertTrue(res_generic["tracePresent"])
+        self.assertTrue(res_generic["runtimeRecordErrorsEmptyObjects"])
+        self.assertEqual(res_generic["verificationMode"], "generic_envelope_with_correlated_invocation_logs")
+        mod.verify_conflict_check(res_generic, order_id, RUN_ID, "TC08")
+        mod.verify_conflict_check(res_generic, order_id, RUN_ID, "TC15")
+
+        # 4) Giữ nguyên kết quả TC08 attempt01 FAILED: manifest cũ thiếu bằng chứng runtime/trace/envelope phải bị từ chối.
+        attempt01_real_response = {
+            "statusCode": 200,
+            "functionError": "Unhandled",
+            "errorType": "FullBatchFailureError",
+            "errorMessage": "All records failed processing. See individual errors below.",
+            "recordErrorMessages": [],
+            "sanitizedBatchFailure": False,
+            "orderId": "W309-20261221030258-FAULT",
+            "runId": "W309-20261221030258",
+            "messageId": "W309-20261221030258-DIRECT-CONFLICT",
+            "requestId": "b5686a11-b515-4029-96a3-160f543d4b25",
+            "logSource": "tail",
+            "errorTypes": ["IdempotencyValidationError"],
+            "leakedSensitiveFields": [],
+        }
+        with self.assertRaisesRegex(RuntimeError, "FullBatchFailureError"):
+            mod.verify_conflict_check(
+                attempt01_real_response, "W309-20261221030258-FAULT", "W309-20261221030258", "TC08"
+            )
+
+        # 5) Negative case — thiếu bằng chứng (generic FullBatchFailureError không có recordErrors, không có trace/Invoke Error) -> INCONCLUSIVE/FAIL.
+        aws.conflict_payload_override = {
+            "errorType": "FullBatchFailureError",
+            "errorMessage": "All records failed processing. See individual errors below.",
+        }
+        aws.log_events_provider = lambda: []
+        res_insufficient = mod.invoke_direct_conflict(
+            ctx, order_id, RUN_ID, timeout_seconds=30,
+            sleep_fn=lambda _: None, monotonic_fn=iter([0, 1, 100]).__next__, time_fn=lambda: 1000.0,
+        )
+        self.assertEqual(res_insufficient["verificationMode"], "inconclusive_insufficient_evidence")
+        with self.assertRaisesRegex(RuntimeError, "INCONCLUSIVE/FAIL"):
+            mod.verify_conflict_check(res_insufficient, order_id, RUN_ID, "TC08")
+
+        # 6) Negative case — lỗi con không sanitize (trong Payload recordErrors VÀ trong runtime Invoke Error).
         aws.log_events_provider = None
         aws.conflict_tail_override = None
         aws.conflict_payload_override = {
             "errorType": "FullBatchFailureError",
-            "errorMessage": "All records failed processing.",
+            "errorMessage": "All records failed processing. See individual errors below.",
             "recordErrors": [{"errorType": "Error", "errorMessage": "Arbitrary unrelated error"}],
         }
         res_bad_nested = mod.invoke_direct_conflict(ctx, order_id, RUN_ID, sleep_fn=lambda _: None)
         with self.assertRaisesRegex(RuntimeError, "FullBatchFailureError"):
             mod.verify_conflict_check(res_bad_nested, order_id, RUN_ID, "TC08")
 
-        # 4) Lỗi nghiệp vụ không phải conflict (ví dụ TimeoutError) -> FAIL.
         aws.conflict_payload_override = None
+        unsanitized_invoke_err = json.dumps({
+            "errorType": "FullBatchFailureError",
+            "errorMessage": "All records failed processing. See individual errors below.",
+            "recordErrors": [{"errorType": "IdempotencyValidationError", "errorMessage": "Payload does not match saved record"}],
+            "stack": ["FullBatchFailureError: All records failed processing. See individual errors below."],
+        })
+        aws.conflict_tail_override = (
+            json.dumps({
+                "orderId": order_id, "runId": RUN_ID, "messageId": f"{RUN_ID}-DIRECT-CONFLICT",
+                "requestId": aws.conflict_request_id, "outcome": "FAILED", "errorType": "IdempotencyValidationError",
+            }) + "\n"
+            f"2026-12-21T03:02:58.000Z\t{aws.conflict_request_id}\tERROR\tInvoke Error \t{unsanitized_invoke_err}"
+        )
+        res_unsanitized_rt = mod.invoke_direct_conflict(ctx, order_id, RUN_ID, sleep_fn=lambda _: None)
+        with self.assertRaisesRegex(RuntimeError, "chưa sanitize"):
+            mod.verify_conflict_check(res_unsanitized_rt, order_id, RUN_ID, "TC08")
+
+        # 7) Negative case — sai requestId giữa structured log và invocation (và Invoke Error thuộc requestId khác).
+        aws.conflict_tail_override = (
+            json.dumps({
+                "orderId": order_id, "runId": RUN_ID, "messageId": f"{RUN_ID}-DIRECT-CONFLICT",
+                "requestId": "wrong-req-id", "outcome": "FAILED", "errorType": "IdempotencyValidationError",
+            }) + "\n"
+            f"2026-12-21T03:02:58.000Z\twrong-req-id\tERROR\tInvoke Error \t{generic_invoke_err}"
+        )
+        res_wrong_req = mod.invoke_direct_conflict(
+            ctx, order_id, RUN_ID, sleep_fn=lambda _: None, monotonic_fn=iter([0, 1, 100]).__next__
+        )
+        with self.assertRaisesRegex(RuntimeError, "tương quan"):
+            mod.verify_conflict_check(res_wrong_req, order_id, RUN_ID, "TC08")
+
+        # 8) Negative case — sai runId.
+        aws.conflict_tail_override = json.dumps({
+            "orderId": order_id, "runId": "W309-19990101000000", "messageId": f"{RUN_ID}-DIRECT-CONFLICT",
+            "requestId": aws.conflict_request_id, "outcome": "FAILED", "errorType": "IdempotencyValidationError",
+        })
+        res_wrong_run = mod.invoke_direct_conflict(
+            ctx, order_id, RUN_ID, sleep_fn=lambda _: None, monotonic_fn=iter([0, 1, 100]).__next__
+        )
+        with self.assertRaisesRegex(RuntimeError, "tương quan"):
+            mod.verify_conflict_check(res_wrong_run, order_id, RUN_ID, "TC08")
+
+        # 9) Negative case — thiếu FunctionError.
+        aws.conflict_tail_override = None
+        aws.conflict_function_error = None
+        res_no_fn_err = mod.invoke_direct_conflict(ctx, order_id, RUN_ID, sleep_fn=lambda _: None)
+        with self.assertRaisesRegex(RuntimeError, "FunctionError"):
+            mod.verify_conflict_check(res_no_fn_err, order_id, RUN_ID, "TC08")
+        aws.conflict_function_error = "Unhandled"
+
+        # 10) Negative case — lỗi nghiệp vụ không phải conflict (ví dụ TimeoutError).
         aws.conflict_error_type = "TimeoutError"
         res_wrong_err = mod.invoke_direct_conflict(
             ctx, order_id, RUN_ID, sleep_fn=lambda _: None, monotonic_fn=iter([0, 1, 100]).__next__
         )
-        with self.assertRaisesRegex(RuntimeError, "IdempotencyValidationError"):
+        with self.assertRaisesRegex(RuntimeError, "tương quan|IdempotencyValidationError"):
             mod.verify_conflict_check(res_wrong_err, order_id, RUN_ID, "TC08")
 
-        # 5) Rò rỉ existingRecord trong Tail -> FAIL.
+        # 11) Negative case — rò rỉ existingRecord trong Tail -> FAIL.
         aws.conflict_error_type = "IdempotencyValidationError"
         aws.conflict_tail_override = json.dumps({
             "orderId": order_id, "runId": RUN_ID, "messageId": f"{RUN_ID}-DIRECT-CONFLICT",
             "requestId": aws.conflict_request_id, "outcome": "FAILED",
             "errorType": "IdempotencyValidationError", "existingRecord": {"secret": 1},
         })
-        res_leak = mod.invoke_direct_conflict(ctx, order_id, RUN_ID, sleep_fn=lambda _: None)
+        res_leak = mod.invoke_direct_conflict(
+            ctx, order_id, RUN_ID, sleep_fn=lambda _: None, monotonic_fn=iter([0, 1, 100]).__next__
+        )
         with self.assertRaisesRegex(RuntimeError, "rò rỉ"):
             mod.verify_conflict_check(res_leak, order_id, RUN_ID, "TC08")
 

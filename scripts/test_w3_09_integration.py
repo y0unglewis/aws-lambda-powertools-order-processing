@@ -61,8 +61,16 @@ TC05_DEFAULT_MAX_RETRIES = 6
 TC05_DEFAULT_BASE_BACKOFF_SECONDS = 0.5
 TC05_DEFAULT_MAX_BACKOFF_SECONDS = 8.0
 TC05_DEFAULT_MAX_ELAPSED_SECONDS = 60.0
+GENERIC_FULL_BATCH_FAILURE_MESSAGE = "All records failed processing. See individual errors below."
 SANITIZED_CONSUMER_ERROR = "Order processing failed."
 CONFLICT_ERROR_TYPES = ("IdempotencyValidationError", "OrderPayloadConflictError")
+UNSANITIZED_ERROR_MARKERS = (
+    "Idempotency already",
+    "Payload does not match",
+    "ConditionalCheckFailed",
+    "IdempotencyValidationError",
+    "OrderPayloadConflictError",
+)
 SENSITIVE_LEAK_MARKERS = (
     "existingRecord",
     "responseData",
@@ -342,39 +350,200 @@ def set_mapping_enabled(ctx, enabled, sleep_fn=time.sleep):
         )
 
 
-def inspect_conflict_lambda_payload(payload):
-    """Xác minh lỗi AWS Lambda FullBatchFailureError thực tế chứa lỗi record đã sanitize.
+def _find_markers(texts, markers):
+    joined = "\n".join(t for t in texts if t)
+    return [marker for marker in markers if marker in joined]
 
-    Powertools Batch với throwOnFullBatchFailure=true ném FullBatchFailureError kèm recordErrors
-    (và/hoặc errorMessage chứa thông điệp sanitized "Order processing failed."). Không chấp nhận
-    mọi FullBatchFailureError bất kỳ nếu recordErrors rỗng hoặc chứa thông điệp chưa sanitize.
+
+def _inspect_record_errors(record_errors):
+    """Kiểm tra danh sách recordErrors nếu runtime/payload có serialize.
+
+    Trả về tuple (present, verified, messages, serialized_as_empty_objects):
+    - None -> (False, False, [], False)
+    - [] -> (True, False, [], False)
+    - [{}] (JS Error.message không enumerable) -> (False, False, [], True); KHÔNG đánh dấu verified.
+    - Có phần tử -> verified=True chỉ khi TẤT CẢ message/errorMessage == SANITIZED_CONSUMER_ERROR.
     """
+    if record_errors is None:
+        return False, False, [], False
+    if not isinstance(record_errors, list) or not record_errors:
+        return True, False, [], False
+    if all(isinstance(item, dict) and not item for item in record_errors):
+        return False, False, [], True
+    messages = []
+    for item in record_errors:
+        if isinstance(item, dict):
+            msg = item.get("errorMessage") if "errorMessage" in item else item.get("message")
+        elif isinstance(item, str):
+            msg = item
+        else:
+            msg = None
+        messages.append(msg)
+    verified = bool(messages) and all(msg == SANITIZED_CONSUMER_ERROR for msg in messages)
+    return True, verified, messages, False
+
+
+def inspect_conflict_lambda_payload(payload):
+    """Phân tích phản hồi lỗi Lambda của direct conflict invoke.
+
+    Phân biệt hai trường hợp thực tế của @aws-lambda-powertools/batch 2.37.0 + Lambda Node.js 22.x:
+    1) Payload có nested recordErrors: bắt buộc tất cả thông báo lỗi con == "Order processing failed.".
+    2) Lambda Node.js runtime chỉ serialize envelope generic FullBatchFailureError
+       ("All records failed processing. See individual errors below." + trace, không kèm recordErrors):
+       chỉ xác nhận envelope hợp lệ, KHÔNG đánh dấu nestedRecordErrorsVerified=True.
+    """
+    result = {
+        "validEnvelope": False,
+        "errorType": None,
+        "errorMessage": None,
+        "envelopeMode": "invalid",
+        "nestedRecordErrorsPresent": False,
+        "nestedRecordErrorsVerified": False,
+        "recordErrorMessages": [],
+        "serializedAsEmptyObjects": False,
+        "tracePresent": False,
+        "traceLineCount": 0,
+        "unsanitizedPayloadMarkers": [],
+    }
     if not isinstance(payload, dict):
-        return False, None, []
+        return result
+
     err_type = payload.get("errorType")
     err_msg = payload.get("errorMessage")
+    trace = payload.get("trace")
+    trace_lines = trace if isinstance(trace, list) and trace and all(isinstance(x, str) for x in trace) else []
+    result["errorType"] = err_type
+    result["errorMessage"] = err_msg
+    result["tracePresent"] = bool(trace_lines)
+    result["traceLineCount"] = len(trace_lines)
+    result["unsanitizedPayloadMarkers"] = _find_markers(
+        [json.dumps(payload, ensure_ascii=False)],
+        UNSANITIZED_ERROR_MARKERS,
+    )
+
     if err_type != "FullBatchFailureError":
-        return False, err_type, []
+        result["envelopeMode"] = "unexpected_error_type"
+        return result
+
     record_errors = payload.get("recordErrors")
-    nested_messages = []
-    if record_errors is not None:
-        if not isinstance(record_errors, list) or not record_errors:
-            return False, err_type, []
-        for item in record_errors:
-            if isinstance(item, dict):
-                msg = item.get("errorMessage") or item.get("message")
-            elif isinstance(item, str):
-                msg = item
-            else:
-                msg = None
-            nested_messages.append(msg)
-        sanitized = all(msg == SANITIZED_CONSUMER_ERROR for msg in nested_messages)
-        return sanitized, err_type, nested_messages
-    # Một số runtime chỉ serialize errorMessage/trace của FullBatchFailureError mà không gắn mảng recordErrors.
-    if isinstance(err_msg, str) and SANITIZED_CONSUMER_ERROR in err_msg:
-        nested_messages.append(SANITIZED_CONSUMER_ERROR)
-        return True, err_type, nested_messages
-    return False, err_type, []
+    if "recordErrors" in payload and record_errors is not None:
+        present, verified, messages, empty_objs = _inspect_record_errors(record_errors)
+        result["nestedRecordErrorsPresent"] = present
+        result["nestedRecordErrorsVerified"] = verified
+        result["recordErrorMessages"] = messages
+        result["serializedAsEmptyObjects"] = empty_objs
+        generic_msg_ok = isinstance(err_msg, str) and (
+            err_msg == GENERIC_FULL_BATCH_FAILURE_MESSAGE
+            or err_msg.startswith(GENERIC_FULL_BATCH_FAILURE_MESSAGE)
+        )
+        if present and verified and generic_msg_ok and not result["unsanitizedPayloadMarkers"]:
+            result["envelopeMode"] = "nested_record_errors"
+            result["validEnvelope"] = True
+        elif empty_objs and err_msg == GENERIC_FULL_BATCH_FAILURE_MESSAGE and not result["unsanitizedPayloadMarkers"]:
+            result["envelopeMode"] = "generic_full_batch_failure"
+            result["validEnvelope"] = True
+        else:
+            result["envelopeMode"] = "nested_record_errors_invalid"
+        return result
+
+    if err_msg == GENERIC_FULL_BATCH_FAILURE_MESSAGE:
+        result["envelopeMode"] = "generic_full_batch_failure"
+        result["validEnvelope"] = not result["unsanitizedPayloadMarkers"]
+        return result
+
+    if isinstance(err_msg, str) and err_msg.startswith(GENERIC_FULL_BATCH_FAILURE_MESSAGE):
+        tail_msg = err_msg[len(GENERIC_FULL_BATCH_FAILURE_MESSAGE):].strip()
+        if tail_msg == SANITIZED_CONSUMER_ERROR and not result["unsanitizedPayloadMarkers"]:
+            result["envelopeMode"] = "generic_with_sanitized_message"
+            result["nestedRecordErrorsPresent"] = True
+            result["nestedRecordErrorsVerified"] = True
+            result["recordErrorMessages"] = [SANITIZED_CONSUMER_ERROR]
+            result["validEnvelope"] = True
+            return result
+
+    result["envelopeMode"] = "unexpected_error_message"
+    return result
+
+
+def _parse_runtime_invoke_error_line(line, expected_request_id=None, from_tail=False):
+    """Trích xuất JSON đối tượng Invoke Error từ dòng log runtime Lambda cho đúng requestId."""
+    stripped = line.strip()
+    if not stripped:
+        return None
+    parts = stripped.split("\t")
+    if len(parts) >= 4 and any(seg.strip() == "Invoke Error" for seg in parts[1:4]):
+        line_req_id = parts[1].strip() if len(parts) >= 2 else ""
+        if expected_request_id and line_req_id and line_req_id != expected_request_id:
+            return None
+        if expected_request_id and not from_tail and line_req_id != expected_request_id:
+            return None
+        brace = stripped.find("{")
+        if brace == -1:
+            return None
+        try:
+            obj = json.loads(stripped[brace:])
+        except json.JSONDecodeError:
+            return None
+        if isinstance(obj, dict) and "errorType" in obj:
+            return obj, stripped[brace:]
+        return None
+
+    # Trường hợp log JSON format của runtime (không phải structured Consumer log hoặc EMF).
+    if stripped.startswith("{"):
+        try:
+            obj = json.loads(stripped)
+        except json.JSONDecodeError:
+            return None
+        if not isinstance(obj, dict) or "outcome" in obj or "_aws" in obj:
+            return None
+        if "errorType" in obj and "errorMessage" in obj:
+            line_req_id = obj.get("requestId")
+            if expected_request_id and line_req_id and line_req_id != expected_request_id:
+                return None
+            if expected_request_id and not from_tail and expected_request_id not in stripped:
+                return None
+            return obj, stripped
+    return None
+
+
+def _inspect_invocation_raw_logs(raw_lines, expected_request_id=None, from_tail=False):
+    """Kiểm tra runtime Invoke Error, stack/trace và recordErrors (nếu có) từ raw logs của invocation."""
+    evidence = {
+        "runtimeErrorObserved": False,
+        "runtimeErrorType": None,
+        "runtimeErrorMessage": None,
+        "runtimeTracePresent": False,
+        "runtimeNestedRecordErrorsPresent": False,
+        "runtimeNestedRecordErrorsVerified": False,
+        "runtimeRecordErrorMessages": [],
+        "runtimeRecordErrorsEmptyObjects": False,
+        "unsanitizedRuntimeMarkers": [],
+    }
+    for line in raw_lines:
+        parsed = _parse_runtime_invoke_error_line(line, expected_request_id=expected_request_id, from_tail=from_tail)
+        if not parsed:
+            continue
+        obj, raw_json = parsed
+        err_type = obj.get("errorType")
+        err_msg = obj.get("errorMessage")
+        evidence["runtimeErrorType"] = err_type
+        evidence["runtimeErrorMessage"] = err_msg
+        stack = obj.get("stack") or obj.get("trace")
+        if isinstance(stack, list) and stack and all(isinstance(x, str) for x in stack):
+            evidence["runtimeTracePresent"] = True
+        markers = _find_markers([raw_json], UNSANITIZED_ERROR_MARKERS)
+        if markers:
+            evidence["unsanitizedRuntimeMarkers"] = sorted(set(evidence["unsanitizedRuntimeMarkers"]) | set(markers))
+        present, verified, messages, empty_objs = _inspect_record_errors(obj.get("recordErrors"))
+        if present:
+            evidence["runtimeNestedRecordErrorsPresent"] = True
+            evidence["runtimeNestedRecordErrorsVerified"] = verified
+            evidence["runtimeRecordErrorMessages"] = messages
+        elif empty_objs:
+            evidence["runtimeRecordErrorsEmptyObjects"] = True
+        if err_type == "FullBatchFailureError" and err_msg == GENERIC_FULL_BATCH_FAILURE_MESSAGE:
+            evidence["runtimeErrorObserved"] = True
+    return evidence
 
 
 def _extract_conflict_log_rows(rows, order_id, run_id, message_id, expected_request_id=None):
@@ -398,8 +567,7 @@ def _extract_conflict_log_rows(rows, order_id, run_id, message_id, expected_requ
 
 
 def _find_sensitive_leaks(texts):
-    joined = "\n".join(t for t in texts if t)
-    return [marker for marker in SENSITIVE_LEAK_MARKERS if marker in joined]
+    return _find_markers(texts, SENSITIVE_LEAK_MARKERS)
 
 
 def fetch_run_logs(ctx, start_ms, order_id=None):
@@ -432,6 +600,60 @@ def fetch_run_logs(ctx, start_ms, order_id=None):
     return rows, emf_rows, raw_messages
 
 
+def fetch_invocation_logs_by_request_id(ctx, start_ms, order_id, request_id):
+    """Truy vấn CloudWatch Logs theo requestId để thu thập cả structured logs lẫn raw runtime Invoke Error."""
+    kwargs = {
+        "logGroupName": ctx["names"]["consumer_log_group"],
+        "startTime": start_ms,
+    }
+    if request_id:
+        kwargs["filterPattern"] = f'"{request_id}"'
+    rows = []
+    raw_lines = []
+    for entry in infra.list_pages(
+        "logs:FilterLogEvents",
+        ctx["logs"],
+        "filter_log_events",
+        "events",
+        **kwargs,
+    ):
+        raw_msg = entry.get("message", "")
+        if request_id and request_id not in raw_msg:
+            continue
+        raw_lines.append(raw_msg)
+        parsed = parse_log_entry(raw_msg)
+        if parsed and "_aws" not in parsed:
+            if order_id is None or parsed.get("orderId") == order_id:
+                meta = {}
+                if entry.get("timestamp") is not None:
+                    meta["_eventTimestamp"] = entry["timestamp"]
+                if entry.get("logStreamName"):
+                    meta["_logStreamName"] = entry["logStreamName"]
+                rows.append({**parsed, **meta})
+    return rows, raw_lines
+
+
+def _merge_runtime_evidence(primary, secondary):
+    merged = dict(primary)
+    merged["runtimeErrorObserved"] = bool(primary["runtimeErrorObserved"] or secondary["runtimeErrorObserved"])
+    merged["runtimeErrorType"] = primary["runtimeErrorType"] or secondary["runtimeErrorType"]
+    merged["runtimeErrorMessage"] = primary["runtimeErrorMessage"] or secondary["runtimeErrorMessage"]
+    merged["runtimeTracePresent"] = bool(primary["runtimeTracePresent"] or secondary["runtimeTracePresent"])
+    merged["unsanitizedRuntimeMarkers"] = sorted(
+        set(primary["unsanitizedRuntimeMarkers"]) | set(secondary["unsanitizedRuntimeMarkers"])
+    )
+    if primary["runtimeNestedRecordErrorsPresent"]:
+        pass
+    elif secondary["runtimeNestedRecordErrorsPresent"]:
+        merged["runtimeNestedRecordErrorsPresent"] = True
+        merged["runtimeNestedRecordErrorsVerified"] = secondary["runtimeNestedRecordErrorsVerified"]
+        merged["runtimeRecordErrorMessages"] = secondary["runtimeRecordErrorMessages"]
+    merged["runtimeRecordErrorsEmptyObjects"] = bool(
+        primary["runtimeRecordErrorsEmptyObjects"] or secondary["runtimeRecordErrorsEmptyObjects"]
+    )
+    return merged
+
+
 def invoke_direct_conflict(ctx, order_id, run_id, timeout_seconds=30,
                            sleep_fn=time.sleep, monotonic_fn=time.monotonic, time_fn=time.time):
     conflict = {
@@ -461,36 +683,115 @@ def invoke_direct_conflict(ctx, order_id, run_id, timeout_seconds=30,
         payload = json.loads(payload_raw) if payload_raw else {}
     except json.JSONDecodeError:
         payload = {"raw": payload_raw}
-    sanitized_ok, err_type, nested_messages = inspect_conflict_lambda_payload(payload)
+    payload_info = inspect_conflict_lambda_payload(payload)
 
     invoke_request_id = (res.get("ResponseMetadata") or {}).get("RequestId")
     tail = base64.b64decode(res.get("LogResult", "")).decode("utf-8", errors="replace")
-    tail_rows = [row for row in (parse_log_entry(line) for line in tail.splitlines()) if row]
+    tail_lines = tail.splitlines()
+    tail_rows = [row for row in (parse_log_entry(line) for line in tail_lines) if row]
     matched_rows = _extract_conflict_log_rows(tail_rows, order_id, run_id, message_id, invoke_request_id)
-    log_source = "tail" if matched_rows else "none"
+    effective_request_id = invoke_request_id or (matched_rows[0].get("requestId") if matched_rows else None)
+    runtime_info = _inspect_invocation_raw_logs(tail_lines, expected_request_id=effective_request_id, from_tail=True)
+
+    tail_had_structured = bool(matched_rows)
+    cw_used = False
     extra_raw_logs = []
 
-    if not matched_rows:
-        # Tail có thể bị thiếu hoặc cắt ngắn 4KB: polling hữu hạn CloudWatch Logs.
+    def _has_complete_evidence(rows_found, rt_info):
+        if not rows_found:
+            return False
+        if payload_info["nestedRecordErrorsPresent"]:
+            return True
+        if rt_info["runtimeNestedRecordErrorsPresent"]:
+            return True
+        if rt_info["runtimeErrorObserved"] and (payload_info["tracePresent"] or rt_info["runtimeTracePresent"]):
+            return True
+        return False
+
+    # Polling CloudWatch Logs hữu hạn theo requestId kể cả khi Tail đã có structured log
+    # nhưng chưa đủ bằng chứng runtime Invoke Error / nested recordErrors / trace.
+    if not _has_complete_evidence(matched_rows, runtime_info):
         deadline = monotonic_fn() + min(timeout_seconds, 60)
         while monotonic_fn() < deadline:
-            cw_rows, _, cw_raw = fetch_run_logs(ctx, invoke_start_ms, order_id)
-            matched_rows = _extract_conflict_log_rows(cw_rows, order_id, run_id, message_id, invoke_request_id)
-            if matched_rows:
-                log_source = "cloudwatch"
+            cw_rows, cw_raw = fetch_invocation_logs_by_request_id(
+                ctx, invoke_start_ms, order_id, effective_request_id
+            )
+            cw_matched = _extract_conflict_log_rows(cw_rows, order_id, run_id, message_id, effective_request_id)
+            cw_runtime = _inspect_invocation_raw_logs(
+                cw_raw, expected_request_id=effective_request_id, from_tail=False
+            )
+            if cw_matched or cw_runtime["runtimeErrorObserved"] or cw_runtime["runtimeNestedRecordErrorsPresent"]:
+                cw_used = True
                 extra_raw_logs = cw_raw
-                break
+                if not matched_rows and cw_matched:
+                    matched_rows = cw_matched
+                    if not effective_request_id:
+                        effective_request_id = matched_rows[0].get("requestId")
+                runtime_info = _merge_runtime_evidence(runtime_info, cw_runtime)
+                if _has_complete_evidence(matched_rows, runtime_info):
+                    break
             sleep_fn(3)
 
+    if tail_had_structured and cw_used:
+        log_source = "tail+cloudwatch"
+    elif tail_had_structured:
+        log_source = "tail"
+    elif matched_rows:
+        log_source = "cloudwatch"
+    else:
+        log_source = "none"
+
+    # Tổng hợp trạng thái nested recordErrors một cách trung thực (không báo verified khi không xuất hiện).
+    if payload_info["nestedRecordErrorsPresent"]:
+        nested_present = True
+        nested_verified = payload_info["nestedRecordErrorsVerified"]
+        nested_source = "payload"
+        record_error_messages = payload_info["recordErrorMessages"]
+    elif runtime_info["runtimeNestedRecordErrorsPresent"]:
+        nested_present = True
+        nested_verified = runtime_info["runtimeNestedRecordErrorsVerified"]
+        nested_source = "runtime_log"
+        record_error_messages = runtime_info["runtimeRecordErrorMessages"]
+    else:
+        nested_present = False
+        nested_verified = False
+        nested_source = "none"
+        record_error_messages = []
+
+    trace_present = bool(payload_info["tracePresent"] or runtime_info["runtimeTracePresent"])
+    unsanitized_markers = sorted(
+        set(payload_info["unsanitizedPayloadMarkers"]) | set(runtime_info["unsanitizedRuntimeMarkers"])
+    )
     matched_req_id = matched_rows[0].get("requestId") if matched_rows else invoke_request_id
     leaked = _find_sensitive_leaks([payload_raw, tail, *extra_raw_logs])
+
+    if nested_present:
+        verification_mode = "nested_record_errors_verified" if nested_verified else "nested_record_errors_failed"
+    elif payload_info["validEnvelope"] and runtime_info["runtimeErrorObserved"] and trace_present:
+        verification_mode = "generic_envelope_with_correlated_invocation_logs"
+    else:
+        verification_mode = "inconclusive_insufficient_evidence"
+
     return {
         "statusCode": res.get("StatusCode"),
         "functionError": res.get("FunctionError") or False,
-        "errorType": err_type,
-        "errorMessage": payload.get("errorMessage") if isinstance(payload, dict) else None,
-        "recordErrorMessages": nested_messages,
-        "sanitizedBatchFailure": sanitized_ok,
+        "errorType": payload_info["errorType"],
+        "errorMessage": payload_info["errorMessage"],
+        "envelopeMode": payload_info["envelopeMode"],
+        "validEnvelope": payload_info["validEnvelope"],
+        "nestedRecordErrorsPresent": nested_present,
+        "nestedRecordErrorsVerified": nested_verified,
+        "nestedRecordErrorsSource": nested_source,
+        "recordErrorMessages": record_error_messages,
+        "runtimeErrorObserved": runtime_info["runtimeErrorObserved"],
+        "runtimeErrorType": runtime_info["runtimeErrorType"],
+        "runtimeRecordErrorsEmptyObjects": bool(
+            payload_info["serializedAsEmptyObjects"] or runtime_info["runtimeRecordErrorsEmptyObjects"]
+        ),
+        "tracePresent": trace_present,
+        "unsanitizedErrorMarkers": unsanitized_markers,
+        "verificationMode": verification_mode,
+        "sanitizedBatchFailure": nested_verified,
         "orderId": order_id,
         "runId": run_id,
         "messageId": message_id,
@@ -502,19 +803,30 @@ def invoke_direct_conflict(ctx, order_id, run_id, timeout_seconds=30,
 
 
 def verify_conflict_check(conflict, order_id, run_id, label):
+    """Verifier dùng chung cho cả TC08 và TC15, phân biệt nested recordErrors và generic FullBatchFailureError."""
     infra.require(isinstance(conflict, dict), f"{label} thiếu conflictCheck bắt buộc")
-    infra.require(bool(conflict.get("functionError")), f"{label} conflictCheck thiếu Lambda FunctionError thật")
+    infra.require(
+        conflict.get("statusCode") == 200,
+        f"{label} conflictCheck sai HTTP statusCode Lambda Invoke: {conflict.get('statusCode')}",
+    )
+    func_err = conflict.get("functionError")
+    infra.require(
+        isinstance(func_err, str) and bool(func_err.strip()),
+        f"{label} conflictCheck thiếu Lambda FunctionError thật: {conflict}",
+    )
     infra.require(
         conflict.get("errorType") == "FullBatchFailureError"
-        and conflict.get("sanitizedBatchFailure") is True,
-        f"{label} conflictCheck phải là FullBatchFailureError với recordErrors đã sanitize: {conflict}",
+        and conflict.get("validEnvelope") is True,
+        f"{label} conflictCheck không có envelope FullBatchFailureError hợp lệ: {conflict}",
     )
     infra.require(
         conflict.get("orderId") == order_id
         and conflict.get("runId") == run_id
         and conflict.get("messageId") == f"{run_id}-DIRECT-CONFLICT"
-        and bool(conflict.get("requestId")),
-        f"{label} conflictCheck thiếu tương quan runId/orderId/messageId/requestId: {conflict}",
+        and isinstance(conflict.get("requestId"), str)
+        and bool(conflict["requestId"].strip())
+        and conflict.get("logSource") in ("tail", "cloudwatch", "tail+cloudwatch"),
+        f"{label} conflictCheck thiếu tương quan runId/orderId/messageId/requestId/logSource: {conflict}",
     )
     infra.require(
         any(t in CONFLICT_ERROR_TYPES for t in conflict.get("errorTypes", [])),
@@ -523,6 +835,38 @@ def verify_conflict_check(conflict, order_id, run_id, label):
     infra.require(
         not conflict.get("leakedSensitiveFields"),
         f"{label} conflictCheck phát hiện rò rỉ dữ liệu nhạy cảm: {conflict.get('leakedSensitiveFields')}",
+    )
+    infra.require(
+        not conflict.get("unsanitizedErrorMarkers"),
+        f"{label} conflictCheck phát hiện thông báo lỗi gốc chưa sanitize trong phản hồi/trace/runtime log: "
+        f"{conflict.get('unsanitizedErrorMarkers')}",
+    )
+
+    nested_present = conflict.get("nestedRecordErrorsPresent")
+    nested_verified = conflict.get("nestedRecordErrorsVerified")
+    if nested_present is True:
+        msgs = conflict.get("recordErrorMessages") or []
+        infra.require(
+            nested_verified is True
+            and bool(msgs)
+            and all(m == SANITIZED_CONSUMER_ERROR for m in msgs),
+            f"{label} conflictCheck có nested recordErrors nhưng chứa lỗi chưa sanitize hoặc không hợp lệ: {conflict}",
+        )
+        return
+
+    infra.require(
+        nested_present is False and nested_verified is False,
+        f"{label} conflictCheck INCONCLUSIVE/FAIL — thiếu trạng thái xác minh nestedRecordErrors nhất quán: {conflict}",
+    )
+    infra.require(
+        conflict.get("envelopeMode") == "generic_full_batch_failure"
+        and conflict.get("errorMessage") == GENERIC_FULL_BATCH_FAILURE_MESSAGE,
+        f"{label} conflictCheck FAIL — generic FullBatchFailureError sai thông điệp envelope chuẩn: {conflict}",
+    )
+    infra.require(
+        conflict.get("runtimeErrorObserved") is True and conflict.get("tracePresent") is True,
+        f"{label} conflictCheck INCONCLUSIVE/FAIL — runtime chỉ trả generic FullBatchFailureError không có "
+        f"recordErrors nhưng thiếu bằng chứng runtime Invoke Error hoặc trace tương quan cùng requestId: {conflict}",
     )
 
 
@@ -1059,12 +1403,17 @@ def run_verify(args, ctx, sleep_fn=time.sleep, monotonic_fn=time.monotonic):
                     break
 
             if matched_msg_id is not None:
+                conflict_info = results["conflictCheck"]
                 print("TC08 summary:", json.dumps({
                     "orderId": order_id,
                     "messageId": matched_msg_id,
                     **matched_chain,
-                    "conflictRequestId": results["conflictCheck"]["requestId"],
-                    "conflictLogSource": results["conflictCheck"].get("logSource"),
+                    "conflictRequestId": conflict_info["requestId"],
+                    "conflictLogSource": conflict_info.get("logSource"),
+                    "conflictVerificationMode": conflict_info.get("verificationMode"),
+                    "conflictNestedRecordErrorsPresent": conflict_info.get("nestedRecordErrorsPresent"),
+                    "conflictNestedRecordErrorsVerified": conflict_info.get("nestedRecordErrorsVerified"),
+                    "conflictNestedRecordErrorsSource": conflict_info.get("nestedRecordErrorsSource"),
                     "faultNature": "controlled post-write exception (KHÔNG phải hard runtime crash)",
                     "processingCount": 1,
                     "queues": {"source": src, "dlq": dlq},
@@ -1182,12 +1531,19 @@ def run_verify(args, ctx, sleep_fn=time.sleep, monotonic_fn=time.monotonic):
             monitoring_manifest=None,
         )
         audit_report = infra.run_security_audit(audit_args, ctx)
+        conflict_info = results["conflictCheck"]
         print("TC15 correlation:", json.dumps({
             "orderId": valid_id,
             "initialMessageId": matched_initial["messageId"],
             "initialRequestId": matched_initial["requestId"],
             "duplicateMessageId": matched_dup["messageId"],
             "duplicateRequestId": matched_dup["requestId"],
+            "conflictRequestId": conflict_info["requestId"],
+            "conflictLogSource": conflict_info.get("logSource"),
+            "conflictVerificationMode": conflict_info.get("verificationMode"),
+            "conflictNestedRecordErrorsPresent": conflict_info.get("nestedRecordErrorsPresent"),
+            "conflictNestedRecordErrorsVerified": conflict_info.get("nestedRecordErrorsVerified"),
+            "conflictNestedRecordErrorsSource": conflict_info.get("nestedRecordErrorsSource"),
             "emfMetricsObserved": seen_metrics,
             "emfLogStreams": matched_streams,
             "queues": {"source": src, "dlq": dlq},
