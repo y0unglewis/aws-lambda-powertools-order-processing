@@ -1,6 +1,18 @@
 const { beforeEach, jest: jestMock } = require("@jest/globals");
+const { setTimeout: sleep } = require("node:timers/promises");
 const { FullBatchFailureError } = require("@aws-lambda-powertools/batch");
-const { createConsumerHandler } = require("../../dist/handlers/consumer.handler.js");
+const {
+    IdempotencyItemAlreadyExistsError,
+    IdempotencyItemNotFoundError
+} = require("@aws-lambda-powertools/idempotency");
+const { BasePersistenceLayer } = require("@aws-lambda-powertools/idempotency/persistence");
+const { PutCommand, GetCommand } = require("@aws-sdk/lib-dynamodb");
+const { createIdempotencyConfig } = require("../../dist/config/powertools.js");
+const { OrderRepository } = require("../../dist/repositories/order.repository.js");
+const {
+    createConsumerHandler,
+    createIdempotentOrderProcessor
+} = require("../../dist/handlers/consumer.handler.js");
 
 const order = {
     orderId: "W305-20261220010000-OK1",
@@ -296,5 +308,136 @@ describe("Kiểm tra Lambda Consumer Handler với Partial Batch Failure", () =>
                 errorType: "TimeoutError",
                 outcome: "FAILED"
             }));
+    });
+
+    test("TC05: 10 yêu cầu trùng đồng thời xử lý IdempotencyAlreadyInProgressError và chỉ ghi Orders đúng 1 lần", async () => {
+        const ordersTable = new Map();
+        let putCalls = 0;
+        const mockDdb = {
+            send: jestMock.fn(async command => {
+                if (command instanceof PutCommand) {
+                    await sleep(15);
+                    const item = command.input.Item;
+                    if (ordersTable.has(item.orderId)) {
+                        const err = new Error("Conditional check failed");
+                        err.name = "ConditionalCheckFailedException";
+                        throw err;
+                    }
+                    putCalls += 1;
+                    ordersTable.set(item.orderId, { ...item });
+                    return {};
+                }
+                if (command instanceof GetCommand) {
+                    const item = ordersTable.get(command.input.Key.orderId);
+                    return item ? { Item: { ...item } } : {};
+                }
+                throw new Error("Unexpected DynamoDB command");
+            })
+        };
+
+        class ConcurrentPersistence extends BasePersistenceLayer {
+            constructor() {
+                super();
+                this.records = new Map();
+            }
+            async _getRecord(key) {
+                if (!this.records.has(key)) {
+                    throw new IdempotencyItemNotFoundError("Not found");
+                }
+                return this.records.get(key);
+            }
+            async _putRecord(record) {
+                if (this.records.has(record.idempotencyKey)) {
+                    throw new IdempotencyItemAlreadyExistsError(
+                        "Exists",
+                        this.records.get(record.idempotencyKey)
+                    );
+                }
+                this.records.set(record.idempotencyKey, record);
+            }
+            async _updateRecord(record) {
+                this.records.set(record.idempotencyKey, record);
+            }
+            async _deleteRecord(record) {
+                this.records.delete(record.idempotencyKey);
+            }
+        }
+
+        const concurrentOrder = { ...order, orderId: "W309-20261221000000-DUP10" };
+        const repo = new OrderRepository(mockDdb, "orders-test");
+        const persistence = new ConcurrentPersistence();
+        const sharedLogger = { info: jestMock.fn(), error: jestMock.fn() };
+        const idempotencyConfig = createIdempotencyConfig();
+        idempotencyConfig.registerLambdaContext(createContext("req-c-init"));
+        const processor = createIdempotentOrderProcessor(
+            repo,
+            persistence,
+            idempotencyConfig,
+            sharedLogger
+        );
+        // Mỗi Lambda invocation đồng thời chạy trong môi trường thực thi riêng nên dùng BatchProcessor riêng,
+        // nhưng dùng chung kho dữ liệu Orders và Idempotency để mô phỏng tranh chấp thật.
+        const attempts = await Promise.all(
+            Array.from({ length: 10 }, (_, idx) => {
+                const invocationHandler = createConsumerHandler(processor, sharedLogger);
+                return invocationHandler(
+                    { Records: [createRecord(concurrentOrder, `MSG-C-${idx + 1}`, "1")] },
+                    createContext(`req-c-${idx + 1}`)
+                ).then(
+                    () => ({ ok: true, idx }),
+                    () => ({ ok: false, idx })
+                );
+            })
+        );
+
+        const succeeded = attempts.filter(entry => entry.ok);
+        const failed = attempts.filter(entry => !entry.ok);
+        expect(succeeded).toHaveLength(1);
+        expect(failed).toHaveLength(9);
+        expect(sharedLogger.error).toHaveBeenCalledWith(
+            "Order processing failed",
+            expect.objectContaining({
+                orderId: concurrentOrder.orderId,
+                errorType: "IdempotencyAlreadyInProgressError",
+                outcome: "FAILED"
+            })
+        );
+
+        // Retry 9 yêu cầu từng gặp IdempotencyAlreadyInProgressError.
+        const retryHandler = createConsumerHandler(processor, sharedLogger);
+        for (const item of failed) {
+            const retryResult = await retryHandler(
+                { Records: [createRecord(concurrentOrder, `MSG-C-${item.idx + 1}`, "2")] },
+                createContext(`req-c-retry-${item.idx + 1}`)
+            );
+            expect(retryResult).toEqual({ batchItemFailures: [] });
+        }
+
+        expect(putCalls).toBe(1);
+        expect(ordersTable.size).toBe(1);
+        expect(ordersTable.get(concurrentOrder.orderId).processingCount).toBe(1);
+        const createdLogs = sharedLogger.info.mock.calls.filter(
+            ([msg, fields]) => msg === "Idempotent operation executed" && fields.created === true
+        );
+        expect(createdLogs).toHaveLength(1);
+    });
+
+    test.each([
+        ["thiếu schemaVersion", { orderId: order.orderId, productId: "PROD-001", quantity: 2, unitPrice: 150000, submittedAt: order.submittedAt }],
+        ["thiếu submittedAt", { orderId: order.orderId, productId: "PROD-001", quantity: 2, unitPrice: 150000, schemaVersion: 1 }],
+        ["thiếu productId", { orderId: order.orderId, quantity: 2, unitPrice: 150000, schemaVersion: 1, submittedAt: order.submittedAt }],
+        ["thiếu quantity", { orderId: order.orderId, productId: "PROD-001", unitPrice: 150000, schemaVersion: 1, submittedAt: order.submittedAt }]
+    ])("TC05: từ chối dữ liệu %s và không ghi Orders", async (_, payload) => {
+        await expect(handler({ Records: [createRecord(payload, "MSG-MISSING")] }, createContext("req-missing")))
+            .rejects.toThrow(FullBatchFailureError);
+        expect(repository.save).not.toHaveBeenCalled();
+        expect(logger.error).toHaveBeenCalledWith(
+            "Order processing failed",
+            expect.objectContaining({
+                messageId: "MSG-MISSING",
+                errorType: "ProcessingError",
+                outcome: "FAILED"
+            })
+        );
     });
 });

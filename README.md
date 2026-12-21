@@ -36,11 +36,19 @@ Hai phiên bản Baseline và Improved được so sánh bằng cùng dữ liệ
 ## Thiết lập, triển khai và dọn dẹp
 
 - [Môi trường phát triển và kiểm thử local](docs/setup/ENVIRONMENT.md).
-- [Script đóng gói](scripts/package_baseline.py), [deploy/verify/cleanup Baseline](scripts/baseline_aws.py), [script E2E](scripts/test_baseline_e2e.py).
-- Khi đóng gói Baseline, dùng mã nguồn từ tag v0.1.0-baseline; tham số --variant chỉ thay đổi tên gói, không tự chuyển mã nguồn.
+- **Baseline (`v0.1.0-baseline`):** [Script đóng gói](scripts/package_baseline.py), [deploy/verify/cleanup Baseline](scripts/baseline_aws.py), [script E2E](scripts/test_baseline_e2e.py). Khi đóng gói Baseline, dùng mã nguồn từ tag `v0.1.0-baseline`; tham số `--variant` chỉ thay đổi tên gói, không tự chuyển mã nguồn.
+- **Improved (W3-09):** [Script tự động hóa và security audit](scripts/improved_aws.py), [script kiểm thử TC05/TC08/TC15](scripts/test_w3_09_integration.py), [quản lý Dashboard/Alarms](scripts/manage_cloudwatch_monitoring.py) và [tài liệu W3-09](docs/knowledge/W3-09-Security-Integration.md).
+  - Đóng gói artifacts từ source/tag sạch: `python3 scripts/package_baseline.py --variant improved` (sinh `artifacts/improved/improved-api.zip` và `artifacts/improved/improved-consumer.zip`).
+  - Quét secret offline (source + evidence + nội dung ZIP): `python3 scripts/improved_aws.py --phase secret-scan --repo-root . --artifacts artifacts/improved`.
+  - Kiểm tra chỉ đọc trước khi chạy: `python3 scripts/improved_aws.py --account <ACCOUNT_ID> --region us-east-1 --phase preflight` và `--phase security-audit --api-zip-sha256-base64 <API_SHA_B64> --consumer-zip-sha256-base64 <CONSUMER_SHA_B64>`.
+  - Adoption ownership tags cho 2 CloudWatch Log Groups W2 (mặc định chỉ đọc, không đổi retention, không xóa): `python3 scripts/improved_aws.py --account <ACCOUNT_ID> --region us-east-1 --phase migrate-logs --migration-snapshot .w3-09-logs-snapshot.json [--apply --confirm-adopt-log-groups --evidence-saved-ref <EVIDENCE_PATH>]`.
+  - Triển khai (mặc định dry-run, chỉ thay đổi AWS khi thêm `--apply`, cập nhật tại chỗ cần thêm `--allow-existing-update` và `--monitoring-manifest` nếu đã có monitoring W3-08): `python3 scripts/improved_aws.py --account <ACCOUNT_ID> --region us-east-1 --phase deploy --git-sha <40_HEX_SHA> --artifacts artifacts/improved --api-zip-sha256-base64 <API_SHA_B64> --consumer-zip-sha256-base64 <CONSUMER_SHA_B64> [--apply --allow-existing-update]`.
+  - Xác minh toàn bộ cấu hình: `python3 scripts/improved_aws.py --account <ACCOUNT_ID> --region us-east-1 --phase verify --api-zip-sha256-base64 <API_SHA_B64> --consumer-zip-sha256-base64 <CONSUMER_SHA_B64>`.
+  - Kiểm thử tích hợp TC05/TC08/TC15 (đang `NOT_RUN` trên AWS): `python3 scripts/test_w3_09_integration.py --account <ACCOUNT_ID> --region us-east-1 --run-id W309-<yyyyMMddHHmmss> --git-sha <40_HEX_SHA> --api-zip-sha256-base64 <API_SHA_B64> --zip-sha256-base64 <CONSUMER_SHA_B64> --case tc05|tc08|tc15 --phase preflight|run|verify|cleanup [--apply]`.
+  - Dọn dẹp (mặc định dry-run, không bao giờ gọi `purge_queue`, chỉ xóa queue khi rỗng ổn định): `python3 scripts/improved_aws.py --account <ACCOUNT_ID> --region us-east-1 --phase cleanup --manifest <MANIFEST_PATH> [--apply --confirm-data-destruction --evidence-saved-ref <EVIDENCE_PATH>]`. Bắt buộc lưu evidence và truyền cả `--confirm-data-destruction` lẫn `--evidence-saved-ref` nếu phạm vi xóa có bảng DynamoDB `Orders`/`Idempotency`.
 - [Cấu hình và minh chứng triển khai Improved](evidence/week-02/W2-11/) · [Quy định Learner Lab](docs/AWS_LAB_RULES.md).
 
-Cuối tuần 2, Event Source Mapping đã được vô hiệu hóa; tài nguyên được giữ lại cho tuần 3. Cleanup dry-run PASS, chưa full cleanup. Script tự động hóa hiện tại chưa quản lý toàn bộ tài nguyên Improved; sẽ hoàn thiện ở W3-09. Không chạy cleanup --apply khi chưa xác minh phạm vi, lưu minh chứng và được phép.
+Không chạy `cleanup --apply` khi chưa xác minh phạm vi, lưu minh chứng và được phép. Kết quả thực nghiệm AWS cho W3-09 (TC05, TC08, TC15, security audit và tái triển khai) hiện ở trạng thái **`NOT_RUN`**.
 
 ## Cấu trúc repository
 

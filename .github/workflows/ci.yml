@@ -31,10 +31,12 @@ jobs:
         run: npm test
       - name: Check worklog and Python regression tests
         run: |
-          python3 -m py_compile scripts/summarize_worklogs.py scripts/test_dlq_tc10_tc11.py scripts/test_partial_batch_tc12.py scripts/test_metrics_tc14.py scripts/manage_cloudwatch_monitoring.py tests/test_summarize_worklogs.py tests/test_dlq_tc10_tc11.py tests/test_partial_batch_tc12.py tests/test_metrics_tc14.py tests/test_cloudwatch_monitoring.py
+          python3 -m py_compile scripts/summarize_worklogs.py scripts/test_dlq_tc10_tc11.py scripts/test_partial_batch_tc12.py scripts/test_metrics_tc14.py scripts/manage_cloudwatch_monitoring.py scripts/improved_aws.py scripts/test_w3_09_integration.py tests/test_summarize_worklogs.py tests/test_dlq_tc10_tc11.py tests/test_partial_batch_tc12.py tests/test_metrics_tc14.py tests/test_cloudwatch_monitoring.py tests/test_improved_aws.py tests/test_w3_09_integration.py
           python3 -m unittest discover -s tests -p 'test_summarize_worklogs.py' -v
           python3 -m unittest discover -s tests -p 'test_dlq_tc10_tc11.py' -v
           python3 -m unittest discover -s tests -p 'test_partial_batch_tc12.py' -v
           python3 -m unittest discover -s tests -p 'test_metrics_tc14.py' -v
           python3 -m unittest discover -s tests -p 'test_cloudwatch_monitoring.py' -v
+          python3 -m unittest discover -s tests -p 'test_improved_aws.py' -v
+          python3 -m unittest discover -s tests -p 'test_w3_09_integration.py' -v
           python3 scripts/summarize_worklogs.py --check
