@@ -22,6 +22,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import hashlib
 import json
+import random
 import re
 import sys
 import threading
@@ -55,6 +56,11 @@ DEFAULT_QUANTITY = 2
 DEFAULT_UNIT_PRICE = 150000
 CONFLICT_QUANTITY = 3
 TC05_CONCURRENT_COUNT = 10
+TC05_RETRYABLE_STATUSES = frozenset({429, 500, 502, 503, 504})
+TC05_DEFAULT_MAX_RETRIES = 6
+TC05_DEFAULT_BASE_BACKOFF_SECONDS = 0.5
+TC05_DEFAULT_MAX_BACKOFF_SECONDS = 8.0
+TC05_DEFAULT_MAX_ELAPSED_SECONDS = 60.0
 SANITIZED_CONSUMER_ERROR = "Order processing failed."
 CONFLICT_ERROR_TYPES = ("IdempotencyValidationError", "OrderPayloadConflictError")
 SENSITIVE_LEAK_MARKERS = (
@@ -136,6 +142,16 @@ def validate_args(args):
         "API ZIP SHA256 Base64 bắt buộc và phải hợp lệ (--api-zip-sha256-base64)",
     )
     infra.require(30 <= args.timeout_seconds <= 600, "--timeout-seconds phải trong khoảng 30..600")
+    tc05_mode = getattr(args, "tc05_mode", "strict")
+    infra.require(tc05_mode in ("strict", "client-retry"), f"--tc05-mode không hợp lệ: {tc05_mode}")
+    max_retries = getattr(args, "tc05_max_retries", TC05_DEFAULT_MAX_RETRIES)
+    base_backoff = getattr(args, "tc05_base_backoff_seconds", TC05_DEFAULT_BASE_BACKOFF_SECONDS)
+    max_backoff = getattr(args, "tc05_max_backoff_seconds", TC05_DEFAULT_MAX_BACKOFF_SECONDS)
+    max_elapsed = getattr(args, "tc05_max_elapsed_seconds", TC05_DEFAULT_MAX_ELAPSED_SECONDS)
+    infra.require(1 <= max_retries <= 10, "--tc05-max-retries phải trong khoảng 1..10")
+    infra.require(0.05 <= base_backoff <= 5.0, "--tc05-base-backoff-seconds phải trong khoảng 0.05..5.0")
+    infra.require(base_backoff <= max_backoff <= 30.0, "--tc05-max-backoff-seconds phải >= base và <= 30.0")
+    infra.require(5.0 <= max_elapsed <= 180.0, "--tc05-max-elapsed-seconds phải trong khoảng 5.0..180.0")
     if args.phase in ("preflight", "verify"):
         infra.require(not args.apply, f"Phase {args.phase} chỉ đọc, không dùng cờ --apply")
 
@@ -546,7 +562,18 @@ def run_preflight(args, ctx):
     print(f"W3-09 {args.case.upper()} PREFLIGHT PASS — chỉ đọc, chưa gửi message")
 
 
-def run_workload(args, ctx, sleep_fn=time.sleep, monotonic_fn=time.monotonic, time_fn=time.time):
+def _is_accepted_202(resp, order_id):
+    return (
+        isinstance(resp, dict)
+        and resp.get("status") == 202
+        and isinstance(resp.get("body"), dict)
+        and resp["body"].get("orderId") == order_id
+        and resp["body"].get("status") == "ACCEPTED"
+    )
+
+
+def run_workload(args, ctx, sleep_fn=time.sleep, monotonic_fn=time.monotonic, time_fn=time.time,
+                 random_fn=random.uniform):
     empty, src, dlq = queues_are_empty(ctx)
     infra.require(empty, f"Source queue hoặc DLQ chưa rỗng: src={src}, dlq={dlq}")
     targets = target_order_ids(args.case, args.run_id)
@@ -555,6 +582,7 @@ def run_workload(args, ctx, sleep_fn=time.sleep, monotonic_fn=time.monotonic, ti
                       f"orderId mục tiêu đã tồn tại: {order_id}")
 
     start_ms = int(time_fn() * 1000)
+    tc05_mode = getattr(args, "tc05_mode", "strict")
     manifest = {
         "task": "W3-09",
         "case": args.case,
@@ -570,34 +598,123 @@ def run_workload(args, ctx, sleep_fn=time.sleep, monotonic_fn=time.monotonic, ti
         "targets": targets,
         "results": {},
     }
+    if args.case == "tc05":
+        manifest["tc05Mode"] = tc05_mode
     # Ghi manifest atomic trước khi bắt đầu mutation workload.
     infra.save_manifest(ctx["manifest_path"], manifest)
 
     if args.case == "tc05":
         set_consumer_fault(ctx, "off", sleep_fn=sleep_fn)
         set_mapping_enabled(ctx, True, sleep_fn=sleep_fn)
-        order_payload = make_order_payload(targets["dup"])
+        order_id = targets["dup"]
+        order_payload = make_order_payload(order_id)
         barrier = threading.Barrier(TC05_CONCURRENT_COUNT, timeout=15)
 
-        def send_one(_):
-            barrier.wait()
-            req_start = int(time_fn() * 1000)
-            # Không tự retry để tránh che giấu lỗi HTTP hoặc 429 thật.
-            resp = ctx["http"]("POST", ctx["api_endpoint"], "/orders", order_payload, signed=True)
-            req_end = int(time_fn() * 1000)
-            return {
-                **resp,
-                "signed": resp.get("signed", True),
-                "startedAtMs": req_start,
-                "finishedAtMs": req_end,
-            }
+        if tc05_mode == "strict":
+            def send_one(_):
+                barrier.wait()
+                req_start = int(time_fn() * 1000)
+                # Chế độ strict: không tự retry để không che giấu lỗi HTTP hoặc 429/503 thật.
+                resp = ctx["http"]("POST", ctx["api_endpoint"], "/orders", order_payload, signed=True)
+                req_end = int(time_fn() * 1000)
+                return {
+                    **resp,
+                    "signed": resp.get("signed", True),
+                    "startedAtMs": req_start,
+                    "finishedAtMs": req_end,
+                }
 
-        with ThreadPoolExecutor(max_workers=TC05_CONCURRENT_COUNT) as pool:
-            responses = list(pool.map(send_one, range(TC05_CONCURRENT_COUNT)))
-        manifest["results"]["responses"] = responses
-        infra.save_manifest(ctx["manifest_path"], manifest)
-        print(f"TC05 sent {TC05_CONCURRENT_COUNT} concurrent POST /orders; statuses:",
-              [r["status"] for r in responses])
+            with ThreadPoolExecutor(max_workers=TC05_CONCURRENT_COUNT) as pool:
+                responses = list(pool.map(send_one, range(TC05_CONCURRENT_COUNT)))
+            manifest["results"]["responses"] = responses
+            infra.save_manifest(ctx["manifest_path"], manifest)
+            print(f"TC05 (strict) sent {TC05_CONCURRENT_COUNT} concurrent POST /orders; statuses:",
+                  [r["status"] for r in responses])
+        else:
+            max_retries = getattr(args, "tc05_max_retries", TC05_DEFAULT_MAX_RETRIES)
+            base_backoff = getattr(args, "tc05_base_backoff_seconds", TC05_DEFAULT_BASE_BACKOFF_SECONDS)
+            max_backoff = getattr(args, "tc05_max_backoff_seconds", TC05_DEFAULT_MAX_BACKOFF_SECONDS)
+            max_elapsed = getattr(args, "tc05_max_elapsed_seconds", TC05_DEFAULT_MAX_ELAPSED_SECONDS)
+            retry_deadline = monotonic_fn() + max_elapsed
+
+            def send_with_bounded_retry(idx):
+                barrier.wait()
+                attempts = []
+                stop_reason = "max_retries_exhausted"
+                for attempt_no in range(1, max_retries + 2):
+                    req_start = int(time_fn() * 1000)
+                    resp = ctx["http"]("POST", ctx["api_endpoint"], "/orders", order_payload, signed=True)
+                    req_end = int(time_fn() * 1000)
+                    status = resp.get("status")
+                    retryable = status in TC05_RETRYABLE_STATUSES
+                    entry = {
+                        "attempt": attempt_no,
+                        "status": status,
+                        "body": resp.get("body"),
+                        "signed": resp.get("signed", True),
+                        "startedAtMs": req_start,
+                        "finishedAtMs": req_end,
+                        "retryable": retryable,
+                    }
+                    if resp.get("errorTypeHeader"):
+                        entry["errorTypeHeader"] = resp["errorTypeHeader"]
+                    attempts.append(entry)
+                    if _is_accepted_202(resp, order_id):
+                        stop_reason = "accepted"
+                        break
+                    if not retryable:
+                        stop_reason = "non_retryable_status"
+                        break
+                    if attempt_no > max_retries:
+                        stop_reason = "max_retries_exhausted"
+                        break
+                    cap = min(max_backoff, base_backoff * (2 ** (attempt_no - 1)))
+                    delay = float(random_fn(cap * 0.5, cap))
+                    if monotonic_fn() + delay > retry_deadline:
+                        stop_reason = "max_elapsed_exceeded"
+                        break
+                    entry["backoffSeconds"] = round(delay, 4)
+                    sleep_fn(delay)
+
+                last = attempts[-1]
+                return {
+                    "logicalRequestId": idx + 1,
+                    "initialStatus": attempts[0]["status"],
+                    "finalStatus": last["status"],
+                    "status": last["status"],
+                    "body": last.get("body"),
+                    "signed": all(a.get("signed") is True for a in attempts),
+                    "attemptCount": len(attempts),
+                    "retryCount": len(attempts) - 1,
+                    "startedAtMs": attempts[0]["startedAtMs"],
+                    "finishedAtMs": last["finishedAtMs"],
+                    "stopReason": stop_reason,
+                    "attempts": attempts,
+                }
+
+            with ThreadPoolExecutor(max_workers=TC05_CONCURRENT_COUNT) as pool:
+                responses = list(pool.map(send_with_bounded_retry, range(TC05_CONCURRENT_COUNT)))
+            initial_accepted = sum(1 for r in responses if _is_accepted_202(r["attempts"][0], order_id))
+            final_accepted = sum(1 for r in responses if _is_accepted_202(r, order_id))
+            total_retries = sum(r["retryCount"] for r in responses)
+            stats = {
+                "mode": "client-retry",
+                "logicalRequests": TC05_CONCURRENT_COUNT,
+                "maxRetriesPerRequest": max_retries,
+                "maxElapsedSeconds": max_elapsed,
+                "initialAccepted": initial_accepted,
+                "initialAcceptanceRate": initial_accepted / TC05_CONCURRENT_COUNT,
+                "finalAccepted": final_accepted,
+                "finalAcceptanceRate": final_accepted / TC05_CONCURRENT_COUNT,
+                "totalAttempts": sum(r["attemptCount"] for r in responses),
+                "totalRetries": total_retries,
+                "initialStatuses": [r["initialStatus"] for r in responses],
+                "finalStatuses": [r["finalStatus"] for r in responses],
+            }
+            manifest["results"]["responses"] = responses
+            manifest["results"]["tc05Stats"] = stats
+            infra.save_manifest(ctx["manifest_path"], manifest)
+            print("TC05 (client-retry) stats:", json.dumps(stats))
 
     elif args.case == "tc08":
         fault_id = targets["fault"]
@@ -689,6 +806,13 @@ def _validate_run_manifest(manifest, args):
         and manifest.get("targets") == expected_targets,
         "Manifest kiểm thử W3-09 không khớp case/account/region/prefix/runId/gitSha/artifact hashes/targets",
     )
+    if args.case == "tc05":
+        expected_mode = getattr(args, "tc05_mode", "strict")
+        actual_mode = manifest.get("tc05Mode", "strict")
+        infra.require(
+            actual_mode == expected_mode,
+            f"Manifest TC05 có tc05Mode={actual_mode!r} != --tc05-mode={expected_mode!r}",
+        )
 
 
 def _match_tc08_chain(msg_rows):
@@ -793,19 +917,50 @@ def run_verify(args, ctx, sleep_fn=time.sleep, monotonic_fn=time.monotonic):
 
     if args.case == "tc05":
         order_id = targets["dup"]
+        tc05_mode = manifest.get("tc05Mode", "strict")
         responses = results.get("responses", [])
         infra.require(len(responses) == TC05_CONCURRENT_COUNT, "TC05 thiếu đủ 10 HTTP responses trong manifest")
         infra.require(all(r.get("signed") is True for r in responses), "TC05 có request không xác thực SigV4")
-        infra.require(
-            all(
-                r.get("status") == 202
-                and isinstance(r.get("body"), dict)
-                and r["body"].get("orderId") == order_id
-                and r["body"].get("status") == "ACCEPTED"
-                for r in responses
-            ),
-            f"TC05 có HTTP response không hợp lệ (không che giấu 429/lỗi HTTP): {responses}",
-        )
+
+        if tc05_mode == "strict":
+            infra.require(
+                all(_is_accepted_202(r, order_id) for r in responses),
+                f"TC05 (strict) có HTTP response không hợp lệ (không che giấu 429/503/lỗi HTTP): {responses}",
+            )
+            initial_accepted = len(responses)
+            final_accepted = len(responses)
+            total_retries = 0
+            initial_statuses = [r.get("status") for r in responses]
+            final_statuses = list(initial_statuses)
+        else:
+            max_retries = getattr(args, "tc05_max_retries", TC05_DEFAULT_MAX_RETRIES)
+            for idx, req in enumerate(responses, start=1):
+                attempts = req.get("attempts")
+                infra.require(isinstance(attempts, list) and len(attempts) >= 1,
+                              f"TC05 (client-retry) logical request #{idx} thiếu lịch sử attempts")
+                infra.require(all(a.get("signed") is True for a in attempts),
+                              f"TC05 (client-retry) logical request #{idx} có attempt không ký SigV4")
+                infra.require(len(attempts) - 1 <= max_retries,
+                              f"TC05 (client-retry) logical request #{idx} vượt giới hạn retry ({len(attempts) - 1} > {max_retries})")
+                for prior in attempts[:-1]:
+                    infra.require(
+                        prior.get("status") in TC05_RETRYABLE_STATUSES,
+                        f"TC05 (client-retry) logical request #{idx} đã retry lỗi không được phép retry: {prior.get('status')}",
+                    )
+            initial_statuses = [r["attempts"][0].get("status") for r in responses]
+            final_statuses = [r["attempts"][-1].get("status") for r in responses]
+            initial_accepted = sum(1 for r in responses if _is_accepted_202(r["attempts"][0], order_id))
+            final_accepted = sum(1 for r in responses if _is_accepted_202(r["attempts"][-1], order_id))
+            total_retries = sum(len(r["attempts"]) - 1 for r in responses)
+            infra.require(
+                final_accepted == TC05_CONCURRENT_COUNT,
+                f"TC05 (client-retry) chưa đạt 10/10 HTTP 202 cuối cùng: "
+                f"initialAccepted={initial_accepted}/{TC05_CONCURRENT_COUNT}, "
+                f"finalAccepted={final_accepted}/{TC05_CONCURRENT_COUNT}, "
+                f"totalRetries={total_retries}, initialStatuses={initial_statuses}, finalStatuses={final_statuses}, "
+                f"stopReasons={[r.get('stopReason') for r in responses]}",
+            )
+
         item, src, dlq = wait_for_order_and_empty_queues(ctx, order_id, args.timeout_seconds, sleep_fn, monotonic_fn)
         expected_fp = compute_payload_fingerprint(order_id, DEFAULT_PRODUCT_ID, DEFAULT_QUANTITY, DEFAULT_UNIT_PRICE)
         infra.require(_ddb_int(item, "processingCount") == 1, f"TC05 processingCount != 1: {item}")
@@ -835,14 +990,29 @@ def run_verify(args, ctx, sleep_fn=time.sleep, monotonic_fn=time.monotonic):
             if len(success_msg_ids) >= TC05_CONCURRENT_COUNT and len(executed_created) == 1:
                 print("TC05 summary:", json.dumps({
                     "orderId": order_id,
-                    "httpAccepted": len(responses),
+                    "mode": tc05_mode,
+                    "httpAccepted": final_accepted,
+                    "initialAccepted": initial_accepted,
+                    "initialAcceptanceRate": initial_accepted / TC05_CONCURRENT_COUNT,
+                    "finalAccepted": final_accepted,
+                    "finalAcceptanceRate": final_accepted / TC05_CONCURRENT_COUNT,
+                    "totalRetries": total_retries,
+                    "initialStatuses": initial_statuses,
+                    "finalStatuses": final_statuses,
                     "distinctSuccessMessageIds": len(success_msg_ids),
                     "processingCount": 1,
                     "executedCreated": len(executed_created),
                     "inProgressRetriesObserved": len(in_progress_retries),
                     "queues": {"source": src, "dlq": dlq},
                 }))
-                print("W3-09 TC05 VERIFY PASS — 10 yêu cầu trùng đồng thời chỉ tạo 1 side effect")
+                if tc05_mode == "strict":
+                    print("W3-09 TC05 VERIFY PASS — 10 yêu cầu trùng đồng thời chỉ tạo 1 side effect")
+                else:
+                    print(
+                        f"W3-09 TC05 (CLIENT-RETRY) VERIFY PASS — initialAccepted={initial_accepted}/{TC05_CONCURRENT_COUNT}, "
+                        f"finalAccepted={final_accepted}/{TC05_CONCURRENT_COUNT}, totalRetries={total_retries} "
+                        "(không đánh đồng với 10/10 chấp nhận ngay lần đầu; chỉ tạo 1 side effect)"
+                    )
                 return
             infra.require(len(executed_created) <= 1, f"TC05 có nhiều hơn 1 lần EXECUTED(created=True): {len(executed_created)}")
             sleep_fn(3)
@@ -1091,6 +1261,11 @@ def build_parser():
     parser.add_argument("--repo-root", default=".")
     parser.add_argument("--artifacts", default="artifacts/improved")
     parser.add_argument("--timeout-seconds", type=int, default=240)
+    parser.add_argument("--tc05-mode", choices=["strict", "client-retry"], default="strict")
+    parser.add_argument("--tc05-max-retries", type=int, default=TC05_DEFAULT_MAX_RETRIES)
+    parser.add_argument("--tc05-base-backoff-seconds", type=float, default=TC05_DEFAULT_BASE_BACKOFF_SECONDS)
+    parser.add_argument("--tc05-max-backoff-seconds", type=float, default=TC05_DEFAULT_MAX_BACKOFF_SECONDS)
+    parser.add_argument("--tc05-max-elapsed-seconds", type=float, default=TC05_DEFAULT_MAX_ELAPSED_SECONDS)
     parser.add_argument("--apply", action="store_true")
     return parser
 

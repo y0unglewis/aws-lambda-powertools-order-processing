@@ -26,7 +26,10 @@ API_ZIP_SHA = DEFAULT_CODE_SHA
 
 def make_args(case="tc05", phase="preflight", apply=False, manifest=None,
               repo_root=".", artifacts="artifacts/improved",
-              zip_sha=ZIP_SHA, api_zip_sha=API_ZIP_SHA):
+              zip_sha=ZIP_SHA, api_zip_sha=API_ZIP_SHA,
+              tc05_mode="strict", tc05_max_retries=6,
+              tc05_base_backoff_seconds=0.5, tc05_max_backoff_seconds=8.0,
+              tc05_max_elapsed_seconds=60.0):
     return argparse.Namespace(
         account=ACCOUNT,
         region=REGION,
@@ -41,6 +44,11 @@ def make_args(case="tc05", phase="preflight", apply=False, manifest=None,
         repo_root=repo_root,
         artifacts=artifacts,
         timeout_seconds=120,
+        tc05_mode=tc05_mode,
+        tc05_max_retries=tc05_max_retries,
+        tc05_base_backoff_seconds=tc05_base_backoff_seconds,
+        tc05_max_backoff_seconds=tc05_max_backoff_seconds,
+        tc05_max_elapsed_seconds=tc05_max_elapsed_seconds,
         apply=apply,
     )
 
@@ -521,6 +529,133 @@ class W309IntegrationTests(unittest.TestCase):
         self.assertEqual(env["ORDER_TEST_FAULT_MODE"], "off")
         self.assertNotIn("ORDER_TEST_FAULT_ORDER_ID", env)
         self.assertEqual(aws.mappings["uuid-1"]["State"], "Disabled")
+
+    def test_tc05_client_retry_success_preserves_initial_503_and_reports_rates(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            manifest = str(Path(tmp) / "tc05-retry.json")
+            aws = FakeIntegrationAWS()
+            aws.seed_full_stack()
+            order_id = f"{RUN_ID}-DUP10"
+            sleeps = []
+            threading_mod = __import__("threading")
+            lock = threading_mod.Lock()
+            thread_rank = {}
+            thread_attempts = {}
+
+            def fake_http(method, base_url, path, payload=None, signed=True):
+                tid = threading_mod.get_ident()
+                with lock:
+                    if tid not in thread_rank:
+                        thread_rank[tid] = len(thread_rank) + 1
+                    thread_attempts[tid] = thread_attempts.get(tid, 0) + 1
+                    rank = thread_rank[tid]
+                    att = thread_attempts[tid]
+                # Mô phỏng đúng attempt01 AWS thật: 2 logical request đầu 202 ngay lần 1,
+                # 8 logical request còn lại trả 503 lần 1 (Lambda concurrency=2) rồi 202 khi retry.
+                if rank > 2 and att == 1:
+                    return {"status": 503, "body": {"message": "Service Unavailable"}, "signed": signed}
+                return {"status": 202, "body": {"orderId": payload["orderId"], "status": "ACCEPTED"}, "signed": signed}
+
+            r_args = make_args("tc05", "run", apply=True, manifest=manifest, tc05_mode="client-retry", tc05_max_retries=4)
+            with redirect_stdout(io.StringIO()):
+                r_ctx = mod.build_context(r_args, session=aws.session(), http_requester=fake_http)
+                saved = mod.run_workload(
+                    r_args, r_ctx,
+                    sleep_fn=lambda d: sleeps.append(d),
+                    monotonic_fn=lambda: 0.0,
+                    time_fn=lambda: 1000.0,
+                    random_fn=lambda lo, hi: hi,
+                )
+
+            stats = saved["results"]["tc05Stats"]
+            self.assertEqual(saved["tc05Mode"], "client-retry")
+            self.assertEqual(stats["initialAccepted"], 2)
+            self.assertAlmostEqual(stats["initialAcceptanceRate"], 0.2)
+            self.assertEqual(stats["finalAccepted"], 10)
+            self.assertAlmostEqual(stats["finalAcceptanceRate"], 1.0)
+            self.assertEqual(stats["totalRetries"], 8)
+            self.assertEqual(stats["initialStatuses"].count(503), 8)
+            self.assertEqual(stats["finalStatuses"].count(202), 10)
+            self.assertEqual(len(sleeps), 8)
+
+            put_order_item(aws, order_id, count=1)
+            aws.log_events = [
+                {"message": json.dumps({"orderId": order_id, "runId": RUN_ID, "messageId": "MSG-1", "outcome": "EXECUTED", "created": True, "processingCount": 1})},
+            ] + [
+                {"message": json.dumps({"orderId": order_id, "runId": RUN_ID, "messageId": f"MSG-{idx}", "outcome": "SUCCESS", "created": (idx == 1), "processingCount": 1})}
+                for idx in range(1, 11)
+            ]
+
+            v_args = make_args("tc05", "verify", apply=False, manifest=manifest, tc05_mode="client-retry", tc05_max_retries=4)
+            v_buf = io.StringIO()
+            with redirect_stdout(v_buf):
+                v_ctx = mod.build_context(v_args, session=aws.session(), http_requester=fake_http)
+                mod.run_verify(v_args, v_ctx, sleep_fn=lambda _: None, monotonic_fn=iter([0, 1, 2, 3, 4, 200]).__next__)
+            out = v_buf.getvalue()
+            self.assertIn("CLIENT-RETRY) VERIFY PASS", out)
+            self.assertIn('"initialAcceptanceRate": 0.2', out)
+            self.assertIn('"finalAcceptanceRate": 1.0', out)
+            self.assertIn('"totalRetries": 8', out)
+
+            # Duplicate side effect: 2 lần EXECUTED(created=True) -> phải FAIL dù HTTP 10/10 202.
+            aws.log_events.append(
+                {"message": json.dumps({"orderId": order_id, "runId": RUN_ID, "messageId": "MSG-2", "outcome": "EXECUTED", "created": True, "processingCount": 1})}
+            )
+            with redirect_stdout(io.StringIO()):
+                with self.assertRaisesRegex(RuntimeError, "nhiều hơn 1 lần EXECUTED"):
+                    mod.run_verify(v_args, v_ctx, sleep_fn=lambda _: None, monotonic_fn=iter([0, 1, 2, 3, 4, 200]).__next__)
+
+            # Duplicate side effect trên DynamoDB (processingCount=2) -> phải FAIL.
+            put_order_item(aws, order_id, count=2)
+            with redirect_stdout(io.StringIO()):
+                with self.assertRaisesRegex(RuntimeError, "processingCount != 1"):
+                    mod.run_verify(v_args, v_ctx, sleep_fn=lambda _: None, monotonic_fn=iter([0, 1, 2, 3, 4, 200]).__next__)
+
+    def test_tc05_client_retry_exhausted_and_non_retryable_errors_stop_cleanly(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            aws = FakeIntegrationAWS()
+            aws.seed_full_stack()
+
+            # 1) Hết giới hạn retry (tất cả đều trả 503 liên tục với max_retries=2 -> mỗi request đúng 3 attempts rồi dừng).
+            m_exhaust = str(Path(tmp) / "tc05-exhaust.json")
+            r_args = make_args("tc05", "run", apply=True, manifest=m_exhaust, tc05_mode="client-retry", tc05_max_retries=2)
+            with redirect_stdout(io.StringIO()):
+                r_ctx = mod.build_context(
+                    r_args, session=aws.session(),
+                    http_requester=lambda *a, **kw: {"status": 503, "body": {"message": "Service Unavailable"}, "signed": True},
+                )
+                saved = mod.run_workload(
+                    r_args, r_ctx, sleep_fn=lambda _: None, monotonic_fn=lambda: 0.0,
+                    time_fn=lambda: 1000.0, random_fn=lambda lo, hi: hi,
+                )
+            self.assertTrue(all(r["attemptCount"] == 3 and r["stopReason"] == "max_retries_exhausted"
+                                for r in saved["results"]["responses"]))
+            self.assertEqual(saved["results"]["tc05Stats"]["finalAccepted"], 0)
+            v_args = make_args("tc05", "verify", apply=False, manifest=m_exhaust, tc05_mode="client-retry", tc05_max_retries=2)
+            with redirect_stdout(io.StringIO()):
+                v_ctx = mod.build_context(v_args, session=aws.session())
+                with self.assertRaisesRegex(RuntimeError, "chưa đạt 10/10 HTTP 202 cuối cùng"):
+                    mod.run_verify(v_args, v_ctx, sleep_fn=lambda _: None, monotonic_fn=iter([0, 1, 200]).__next__)
+
+            # 2) Lỗi không được retry (403 Forbidden) -> dừng ngay ở attempt 1 (0 retry), verify FAIL.
+            m_nonretry = str(Path(tmp) / "tc05-nonretry.json")
+            r_args2 = make_args("tc05", "run", apply=True, manifest=m_nonretry, tc05_mode="client-retry", tc05_max_retries=4)
+            with redirect_stdout(io.StringIO()):
+                r_ctx2 = mod.build_context(
+                    r_args2, session=aws.session(),
+                    http_requester=lambda *a, **kw: {"status": 403, "body": {"message": "Forbidden"}, "signed": True},
+                )
+                saved2 = mod.run_workload(
+                    r_args2, r_ctx2, sleep_fn=lambda _: None, monotonic_fn=lambda: 0.0,
+                    time_fn=lambda: 1000.0, random_fn=lambda lo, hi: hi,
+                )
+            self.assertTrue(all(r["attemptCount"] == 1 and r["retryCount"] == 0 and r["stopReason"] == "non_retryable_status"
+                                for r in saved2["results"]["responses"]))
+            v_args2 = make_args("tc05", "verify", apply=False, manifest=m_nonretry, tc05_mode="client-retry", tc05_max_retries=4)
+            with redirect_stdout(io.StringIO()):
+                v_ctx2 = mod.build_context(v_args2, session=aws.session())
+                with self.assertRaisesRegex(RuntimeError, "chưa đạt 10/10 HTTP 202 cuối cùng"):
+                    mod.run_verify(v_args2, v_ctx2, sleep_fn=lambda _: None, monotonic_fn=iter([0, 1, 200]).__next__)
 
 
 if __name__ == "__main__":
