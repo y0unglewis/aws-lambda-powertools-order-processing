@@ -1,0 +1,11 @@
+Mon Dec 21 02:21:55 AM UTC 2026
+Account: 507796976785
+Region: us-east-1
+Git SHA: dd81db9908d4d5b6141e0d35cbbb1ec18abd5947
+API ZIP SHA256: FLxO0GVHl8p6FQ/zzYTvP6ljaFrfZpygrrSyq5fEfQQ=
+Consumer ZIP SHA256: L+udhldxvs8zi7dG+y4MMa0D5IVnEdDAIxKT/RwTxmA=
+Source ZIP SHA256: b380cbbb1db42f56a777a416956fa7e81e86de84b1208234cdf3bcc7bac48232
+total 7.3M
+-rw-r--r--. 1 cloudshell-user cloudshell-user 3.7M Dec 21 02:21 improved-api.zip
+-rw-r--r--. 1 cloudshell-user cloudshell-user 3.7M Dec 21 02:21 improved-consumer.zip
+-rw-------. 1 cloudshell-user cloudshell-user 929 Dec 20 15:14 /home/cloudshell-user/.w3-08-monitoring-manifest.json

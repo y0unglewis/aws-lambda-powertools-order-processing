@@ -1,0 +1,45 @@
+
+UTC: Mon Dec 21 03:08:58 AM UTC 2026
+Account: 507796976785
+Region: us-east-1
+{
+    "events": [
+        {
+            "logStreamName": "2026/12/21/[$LATEST]d0b54c42c2e743f4bfadba10fe6f32c7",
+            "timestamp": 1797822206995,
+            "message": "{\"level\":\"INFO\",\"message\":\"Idempotent operation executed\",\"timestamp\":\"2026-12-21T03:03:26.993Z\",\"service\":\"order-processing\",\"sampling_rate\":0,\"xray_trace_id\":\"1-6b2896fd-f3126378948905b3ad32a7f2\",\"orderId\":\"W309-20261221030258-FAULT\",\"messageId\":\"419eb604-6a64-4a30-b623-8d5369bc91a4\",\"runId\":\"W309-20261221030258\",\"attempt\":1,\"requestId\":\"507e2c59-2233-5ed4-8217-4ffbbb055b17\",\"batchSize\":1,\"processingCount\":1,\"created\":true,\"outcome\":\"EXECUTED\"}\n",
+            "ingestionTime": 1797822211426,
+            "eventId": "40092774950455474329581798969025265649334345787672166402"
+        },
+        {
+            "logStreamName": "2026/12/21/[$LATEST]d0b54c42c2e743f4bfadba10fe6f32c7",
+            "timestamp": 1797822207031,
+            "message": "{\"level\":\"ERROR\",\"message\":\"Order processing failed\",\"timestamp\":\"2026-12-21T03:03:27.029Z\",\"service\":\"order-processing\",\"sampling_rate\":0,\"xray_trace_id\":\"1-6b2896fd-f3126378948905b3ad32a7f2\",\"orderId\":\"W309-20261221030258-FAULT\",\"messageId\":\"419eb604-6a64-4a30-b623-8d5369bc91a4\",\"runId\":\"W309-20261221030258\",\"attempt\":1,\"requestId\":\"507e2c59-2233-5ed4-8217-4ffbbb055b17\",\"batchSize\":1,\"errorType\":\"SimulatedPostWriteCrashError\",\"outcome\":\"FAILED\"}\n",
+            "ingestionTime": 1797822211426,
+            "eventId": "40092774951258301156728901402120551507149686801887461379"
+        },
+        {
+            "logStreamName": "2026/12/21/[$LATEST]d0b54c42c2e743f4bfadba10fe6f32c7",
+            "timestamp": 1797822265850,
+            "message": "{\"level\":\"INFO\",\"message\":\"Idempotent operation executed\",\"timestamp\":\"2026-12-21T03:04:25.849Z\",\"service\":\"order-processing\",\"sampling_rate\":0,\"xray_trace_id\":\"1-6b289739-d5ef2b456fad5fefa7188f0e\",\"orderId\":\"W309-20261221030258-FAULT\",\"messageId\":\"419eb604-6a64-4a30-b623-8d5369bc91a4\",\"runId\":\"W309-20261221030258\",\"attempt\":2,\"requestId\":\"0b8c290a-4318-5c36-ac02-4aa8da6af1cd\",\"batchSize\":1,\"processingCount\":1,\"created\":false,\"outcome\":\"EXECUTED\"}\n",
+            "ingestionTime": 1797822274562,
+            "eventId": "40092776262965832989101624040436787861614430939145240577"
+        },
+        {
+            "logStreamName": "2026/12/21/[$LATEST]d0b54c42c2e743f4bfadba10fe6f32c7",
+            "timestamp": 1797822265889,
+            "message": "{\"level\":\"INFO\",\"message\":\"Order processing completed\",\"timestamp\":\"2026-12-21T03:04:25.889Z\",\"service\":\"order-processing\",\"sampling_rate\":0,\"xray_trace_id\":\"1-6b289739-d5ef2b456fad5fefa7188f0e\",\"orderId\":\"W309-20261221030258-FAULT\",\"messageId\":\"419eb604-6a64-4a30-b623-8d5369bc91a4\",\"runId\":\"W309-20261221030258\",\"attempt\":2,\"requestId\":\"0b8c290a-4318-5c36-ac02-4aa8da6af1cd\",\"batchSize\":1,\"processingCount\":1,\"created\":false,\"outcome\":\"SUCCESS\"}\n",
+            "ingestionTime": 1797822274562,
+            "eventId": "40092776263835562051844318342956680874247717037878476802"
+        },
+        {
+            "logStreamName": "2026/12/21/[$LATEST]d0b54c42c2e743f4bfadba10fe6f32c7",
+            "timestamp": 1797822296831,
+            "message": "{\"level\":\"ERROR\",\"message\":\"Order processing failed\",\"timestamp\":\"2026-12-21T03:04:56.831Z\",\"service\":\"order-processing\",\"sampling_rate\":0,\"xray_trace_id\":\"1-6b289758-057880354c4a4a0821a70c4f\",\"orderId\":\"W309-20261221030258-FAULT\",\"messageId\":\"W309-20261221030258-DIRECT-CONFLICT\",\"runId\":\"W309-20261221030258\",\"attempt\":2,\"requestId\":\"b5686a11-b515-4029-96a3-160f543d4b25\",\"batchSize\":1,\"errorType\":\"IdempotencyValidationError\",\"outcome\":\"FAILED\"}\n",
+            "ingestionTime": 1797822305693,
+            "eventId": "40092776953865219984778859625989677331266309676609044481"
+        }
+    ],
+    "searchedLogStreams": []
+}
+Exit code: 0

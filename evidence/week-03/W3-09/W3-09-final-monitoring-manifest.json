@@ -1,0 +1,25 @@
+{
+  "task": "W3-08",
+  "status": "CLEANED",
+  "account": "507796976785",
+  "region": "us-east-1",
+  "gitSha": "7e5d551221375512fb0f93d0546c6daf39f3c794",
+  "updatedAtUtc": "2026-12-21T03:57:52.553134+00:00",
+  "ownershipMarker": "[MANAGED-BY:y0unglewis/lambda-powertools-order-processing/W3-08]",
+  "dashboardName": "lambda-powertools-order-processing-monitoring",
+  "alarms": [
+    "lambda-powertools-order-processing-dlq-messages-alarm",
+    "lambda-powertools-order-processing-lambda-errors-alarm"
+  ],
+  "deployedResources": {
+    "dashboard": false,
+    "alarms": []
+  },
+  "tags": {
+    "Project": "lambda-powertools-order-processing",
+    "Owner": "y0unglewis",
+    "Task": "W3-08",
+    "ManagedBy": "manage_cloudwatch_monitoring"
+  },
+  "cleanedAtUtc": "2026-12-21T03:57:52.553134+00:00"
+}

@@ -1,0 +1,45 @@
+
+UTC: Mon Dec 21 03:09:06 AM UTC 2026
+Account: 507796976785
+Region: us-east-1
+{
+    "events": [
+        {
+            "logStreamName": "2026/12/21/[$LATEST]d0b54c42c2e743f4bfadba10fe6f32c7",
+            "timestamp": 1797822296665,
+            "message": "START RequestId: b5686a11-b515-4029-96a3-160f543d4b25 Version: $LATEST\n",
+            "ingestionTime": 1797822305693,
+            "eventId": "40092776950163296281822776184494748098006681666616295424"
+        },
+        {
+            "logStreamName": "2026/12/21/[$LATEST]d0b54c42c2e743f4bfadba10fe6f32c7",
+            "timestamp": 1797822296831,
+            "message": "{\"level\":\"ERROR\",\"message\":\"Order processing failed\",\"timestamp\":\"2026-12-21T03:04:56.831Z\",\"service\":\"order-processing\",\"sampling_rate\":0,\"xray_trace_id\":\"1-6b289758-057880354c4a4a0821a70c4f\",\"orderId\":\"W309-20261221030258-FAULT\",\"messageId\":\"W309-20261221030258-DIRECT-CONFLICT\",\"runId\":\"W309-20261221030258\",\"attempt\":2,\"requestId\":\"b5686a11-b515-4029-96a3-160f543d4b25\",\"batchSize\":1,\"errorType\":\"IdempotencyValidationError\",\"outcome\":\"FAILED\"}\n",
+            "ingestionTime": 1797822305693,
+            "eventId": "40092776953865219984778859625989677331266309676609044481"
+        },
+        {
+            "logStreamName": "2026/12/21/[$LATEST]d0b54c42c2e743f4bfadba10fe6f32c7",
+            "timestamp": 1797822296832,
+            "message": "2026-12-21T03:04:56.832Z\tb5686a11-b515-4029-96a3-160f543d4b25\tERROR\tInvoke Error \t{\"errorType\":\"FullBatchFailureError\",\"errorMessage\":\"All records failed processing. See individual errors below.\",\"name\":\"FullBatchFailureError\",\"recordErrors\":[{\"errorType\":\"Error\",\"errorMessage\":\"Order processing failed.\",\"stack\":[\"Error: Order processing failed.\",\"    at BatchProcessor.recordHandler (/var/task/dist/handlers/consumer.handler.js:212:23)\",\"    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\",\"    at async BatchProcessor.processRecord (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BatchProcessor.js:174:28)\",\"    at async #processRecordsSequentially (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:177:35)\",\"    at async BatchProcessor.process (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:96:15)\",\"    at async processPartialResponse (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/processPartialResponse.js:76:5)\",\"    at async /var/task/dist/handlers/consumer.handler.js:225:20\"]}],\"stack\":[\"FullBatchFailureError: All records failed processing. See individual errors below.\",\"    at BatchProcessor.clean (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialBatchProcessor.js:79:19)\",\"    at BatchProcessor.process (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/BasePartialProcessor.js:97:14)\",\"    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\",\"    at async processPartialResponse (/var/task/node_modules/@aws-lambda-powertools/batch/lib/cjs/processPartialResponse.js:76:5)\",\"    at async /var/task/dist/handlers/consumer.handler.js:225:20\"]}\n",
+            "ingestionTime": 1797822305693,
+            "eventId": "40092776953887520729977390249131213049538958038115024899"
+        },
+        {
+            "logStreamName": "2026/12/21/[$LATEST]d0b54c42c2e743f4bfadba10fe6f32c7",
+            "timestamp": 1797822296891,
+            "message": "END RequestId: b5686a11-b515-4029-96a3-160f543d4b25\n",
+            "ingestionTime": 1797822305693,
+            "eventId": "40092776955203264696690697014481820427625211366967869444"
+        },
+        {
+            "logStreamName": "2026/12/21/[$LATEST]d0b54c42c2e743f4bfadba10fe6f32c7",
+            "timestamp": 1797822296891,
+            "message": "REPORT RequestId: b5686a11-b515-4029-96a3-160f543d4b25\tDuration: 224.99 ms\tBilled Duration: 225 ms\tMemory Size: 256 MB\tMax Memory Used: 100 MB\t\n",
+            "ingestionTime": 1797822305693,
+            "eventId": "40092776955203264696690697014481820427625211366967869445"
+        }
+    ],
+    "searchedLogStreams": []
+}
+Exit code: 0

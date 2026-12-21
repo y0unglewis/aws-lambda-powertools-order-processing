@@ -1,0 +1,38 @@
+
+UTC: Mon Dec 21 02:51:11 AM UTC 2026
+Account: 507796976785
+Region: us-east-1
+{
+    "events": [
+        {
+            "logStreamName": "2026/12/21/[$LATEST]8ff34fdcf0264ae3a6106cd8b4ca6f0f",
+            "timestamp": 1797821052739,
+            "message": "{\"level\":\"ERROR\",\"message\":\"Order processing failed\",\"timestamp\":\"2026-12-21T02:44:12.738Z\",\"service\":\"order-processing\",\"sampling_rate\":0,\"xray_trace_id\":\"1-6b28927b-b3dc2e088f194e2ad256c3b5\",\"orderId\":\"W309-20261221024345-DUP10\",\"messageId\":\"8094c416-2a2d-48cd-ba6c-6e192e6bcc6f\",\"runId\":\"W309-20261221024345\",\"attempt\":1,\"requestId\":\"8a4f383f-f4e5-5e3a-99c7-5b9d60565c71\",\"batchSize\":1,\"errorType\":\"IdempotencyAlreadyInProgressError\",\"outcome\":\"FAILED\"}\n",
+            "ingestionTime": 1797821055714,
+            "eventId": "40092749209686524454418852715403178961616365755506491394"
+        },
+        {
+            "logStreamName": "2026/12/21/[$LATEST]9dea8274c4ce48e894c671adf1720cd5",
+            "timestamp": 1797821052838,
+            "message": "{\"level\":\"INFO\",\"message\":\"Idempotent operation executed\",\"timestamp\":\"2026-12-21T02:44:12.837Z\",\"service\":\"order-processing\",\"sampling_rate\":0,\"xray_trace_id\":\"1-6b28927b-fd573f7a35bb3a8be0b2a40a\",\"orderId\":\"W309-20261221024345-DUP10\",\"messageId\":\"1fd890a8-52be-4dd8-adba-5d7532ba3cdc\",\"runId\":\"W309-20261221024345\",\"attempt\":1,\"requestId\":\"7cd4b98f-e123-59c1-ba2d-da2d7590db19\",\"batchSize\":1,\"processingCount\":1,\"created\":true,\"outcome\":\"EXECUTED\"}\n",
+            "ingestionTime": 1797821054293,
+            "eventId": "40092749211894298229073384404697384664542627311083782146"
+        },
+        {
+            "logStreamName": "2026/12/21/[$LATEST]9dea8274c4ce48e894c671adf1720cd5",
+            "timestamp": 1797821052875,
+            "message": "{\"level\":\"INFO\",\"message\":\"Order processing completed\",\"timestamp\":\"2026-12-21T02:44:12.874Z\",\"service\":\"order-processing\",\"sampling_rate\":0,\"xray_trace_id\":\"1-6b28927b-fd573f7a35bb3a8be0b2a40a\",\"orderId\":\"W309-20261221024345-DUP10\",\"messageId\":\"1fd890a8-52be-4dd8-adba-5d7532ba3cdc\",\"runId\":\"W309-20261221024345\",\"attempt\":1,\"requestId\":\"7cd4b98f-e123-59c1-ba2d-da2d7590db19\",\"batchSize\":1,\"processingCount\":1,\"created\":true,\"outcome\":\"SUCCESS\"}\n",
+            "ingestionTime": 1797821054293,
+            "eventId": "40092749212719425801419017460934206240630616686805057539"
+        },
+        {
+            "logStreamName": "2026/12/21/[$LATEST]9dea8274c4ce48e894c671adf1720cd5",
+            "timestamp": 1797821111775,
+            "message": "{\"level\":\"INFO\",\"message\":\"Order processing completed\",\"timestamp\":\"2026-12-21T02:45:11.775Z\",\"service\":\"order-processing\",\"sampling_rate\":0,\"xray_trace_id\":\"1-6b2892b7-c102ca37977c03f71776c5a3\",\"orderId\":\"W309-20261221024345-DUP10\",\"messageId\":\"8094c416-2a2d-48cd-ba6c-6e192e6bcc6f\",\"runId\":\"W309-20261221024345\",\"attempt\":2,\"requestId\":\"2cc1be71-b062-569f-85ca-ddd3248d4723\",\"batchSize\":1,\"processingCount\":1,\"created\":false,\"outcome\":\"SUCCESS\"}\n",
+            "ingestionTime": 1797821120458,
+            "eventId": "40092750526233317994872720577376099592649562111063293953"
+        }
+    ],
+    "searchedLogStreams": []
+}
+Exit code: 0

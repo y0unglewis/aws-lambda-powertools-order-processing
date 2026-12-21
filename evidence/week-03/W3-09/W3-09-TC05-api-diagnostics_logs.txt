@@ -1,0 +1,66 @@
+
+UTC: Mon Dec 21 02:46:50 AM UTC 2026
+Account: 507796976785
+Region: us-east-1
+{
+    "events": [
+        {
+            "logStreamName": "2026/12/21/[$LATEST]dda673da6fa0403e87189cd172c8b35a",
+            "timestamp": 1797821050637,
+            "message": "INIT_START Runtime Version: nodejs:22.mainline.v197\tRuntime Version ARN: arn:aws:lambda:us-east-1::runtime:8e3a785bc9c6f1c1d8514e17ba487a2eed53836b6d0d463720abffeff8d6e8e5\n",
+            "ingestionTime": 1797821052314,
+            "eventId": "40092749162810358047107482867784701322804009548739641344"
+        },
+        {
+            "logStreamName": "2026/12/21/[$LATEST]50743b7119f24f49a01bfb3503b4acf5",
+            "timestamp": 1797821050640,
+            "message": "INIT_START Runtime Version: nodejs:22.mainline.v197\tRuntime Version ARN: arn:aws:lambda:us-east-1::runtime:8e3a785bc9c6f1c1d8514e17ba487a2eed53836b6d0d463720abffeff8d6e8e5\n",
+            "ingestionTime": 1797821059123,
+            "eventId": "40092749162877260282703074745440447154731182789112496128"
+        },
+        {
+            "logStreamName": "2026/12/21/[$LATEST]50743b7119f24f49a01bfb3503b4acf5",
+            "timestamp": 1797821050914,
+            "message": "START RequestId: 34d8ba0d-084c-4b31-b060-9a02aa03e84e Version: $LATEST\n",
+            "ingestionTime": 1797821059123,
+            "eventId": "40092749168987664467100465486221233961436833841751130113"
+        },
+        {
+            "logStreamName": "2026/12/21/[$LATEST]dda673da6fa0403e87189cd172c8b35a",
+            "timestamp": 1797821050964,
+            "message": "START RequestId: ccca177c-ac3f-4d5a-ad7a-d4a5ddb4cf2e Version: $LATEST\n",
+            "ingestionTime": 1797821052314,
+            "eventId": "40092749170102701727026996635066881197960023761195237377"
+        },
+        {
+            "logStreamName": "2026/12/21/[$LATEST]50743b7119f24f49a01bfb3503b4acf5",
+            "timestamp": 1797821051382,
+            "message": "END RequestId: 34d8ba0d-084c-4b31-b060-9a02aa03e84e\n",
+            "ingestionTime": 1797821059123,
+            "eventId": "40092749179424413220012797116459950113036267026549964802"
+        },
+        {
+            "logStreamName": "2026/12/21/[$LATEST]50743b7119f24f49a01bfb3503b4acf5",
+            "timestamp": 1797821051382,
+            "message": "REPORT RequestId: 34d8ba0d-084c-4b31-b060-9a02aa03e84e\tDuration: 467.86 ms\tBilled Duration: 738 ms\tMemory Size: 256 MB\tMax Memory Used: 96 MB\tInit Duration: 270.10 ms\t\n",
+            "ingestionTime": 1797821059123,
+            "eventId": "40092749179424413220012797116459950113036267026549964803"
+        },
+        {
+            "logStreamName": "2026/12/21/[$LATEST]dda673da6fa0403e87189cd172c8b35a",
+            "timestamp": 1797821051414,
+            "message": "END RequestId: ccca177c-ac3f-4d5a-ad7a-d4a5ddb4cf2e\n",
+            "ingestionTime": 1797821052314,
+            "eventId": "40092749180138037066365777048757954420651786438886424578"
+        },
+        {
+            "logStreamName": "2026/12/21/[$LATEST]dda673da6fa0403e87189cd172c8b35a",
+            "timestamp": 1797821051414,
+            "message": "REPORT RequestId: ccca177c-ac3f-4d5a-ad7a-d4a5ddb4cf2e\tDuration: 449.90 ms\tBilled Duration: 773 ms\tMemory Size: 256 MB\tMax Memory Used: 95 MB\tInit Duration: 322.92 ms\t\n",
+            "ingestionTime": 1797821052314,
+            "eventId": "40092749180138037066365777048757954420651786438886424579"
+        }
+    ],
+    "searchedLogStreams": []
+}
+Exit code: 0

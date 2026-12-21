@@ -32,6 +32,7 @@ import { isValidId, isValidOrderEvent } from "../validators/order.validator";
 import { validateLabRegion } from "../config/region";
 import {
     FaultConfig,
+    injectPostWriteFault,
     injectTestFault,
     readFaultConfig
 } from "../config/fault-injection";
@@ -133,7 +134,9 @@ function getSafeErrorType(error: unknown): string {
         "ProvisionedThroughputExceededException",
         "ThrottlingException",
         "SimulatedTransientError",
-        "SimulatedPersistentError"
+        "SimulatedPersistentError",
+        "SimulatedPostWriteCrashError",
+        "InvalidFaultMetadataError"
     ];
 
     if (
@@ -213,7 +216,8 @@ export function createIdempotentOrderProcessor(
     repository: ConditionalOrderStore,
     persistenceStore: BasePersistenceLayer,
     config: IdempotencyConfig,
-    log: Pick<Logger, "info"> = logger
+    log: Pick<Logger, "info"> = logger,
+    faultConfig: FaultConfig = { mode: "off" }
 ): OrderProcessor {
 
     const idempotentSave = makeIdempotent(
@@ -235,6 +239,10 @@ export function createIdempotentOrderProcessor(
                 created: result.created,
                 outcome: "EXECUTED"
             });
+
+            // Chỉ dùng cho TC08: mô phỏng ngoại lệ có kiểm soát sau khi đã ghi Orders
+            // nhưng trước khi Powertools hoàn tất bản ghi Idempotency.
+            injectPostWriteFault(faultConfig, order.orderId, fields.attempt);
 
             return result.order;
         },
@@ -469,7 +477,8 @@ export async function handler(
             repository,
             persistenceStore,
             idempotencyConfig,
-            logger
+            logger,
+            faultConfig
         );
 
         consumerHandler = createConsumerHandler(
