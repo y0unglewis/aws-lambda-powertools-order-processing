@@ -1,0 +1,50 @@
+{
+    "Results": [
+        {
+            "Status": "COMPLETED",
+            "SourceArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-dlq",
+            "DestinationArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-queue",
+            "MaxNumberOfMessagesPerSecond": 1,
+            "ApproximateNumberOfMessagesMoved": 1,
+            "ApproximateNumberOfMessagesToMove": 1,
+            "StartedTimestamp": 1797781842871
+        },
+        {
+            "Status": "COMPLETED",
+            "SourceArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-dlq",
+            "DestinationArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-queue",
+            "MaxNumberOfMessagesPerSecond": 1,
+            "ApproximateNumberOfMessagesMoved": 3,
+            "ApproximateNumberOfMessagesToMove": 3,
+            "StartedTimestamp": 1797737471553
+        },
+        {
+            "Status": "COMPLETED",
+            "SourceArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-dlq",
+            "DestinationArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-queue",
+            "MaxNumberOfMessagesPerSecond": 1,
+            "ApproximateNumberOfMessagesMoved": 1,
+            "ApproximateNumberOfMessagesToMove": 1,
+            "StartedTimestamp": 1797734044487
+        },
+        {
+            "Status": "COMPLETED",
+            "SourceArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-dlq",
+            "DestinationArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-queue",
+            "MaxNumberOfMessagesPerSecond": 1,
+            "ApproximateNumberOfMessagesMoved": 1,
+            "ApproximateNumberOfMessagesToMove": 1,
+            "StartedTimestamp": 1797732148798
+        },
+        {
+            "Status": "COMPLETED",
+            "SourceArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-dlq",
+            "DestinationArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-queue",
+            "MaxNumberOfMessagesPerSecond": 1,
+            "ApproximateNumberOfMessagesMoved": 1,
+            "ApproximateNumberOfMessagesToMove": 1,
+            "StartedTimestamp": 1797726047545
+        }
+    ]
+}
+Exit code: 0

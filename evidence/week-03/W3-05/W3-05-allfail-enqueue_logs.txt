@@ -1,0 +1,25 @@
+true
+=== ALL-FAILURE ENQUEUE ===
+Sun Dec 20 03:03:58 AM UTC 2026
+Run ID: W305-20261220030214
+{
+    "Successful": [
+        {
+            "Id": "msg-1",
+            "MessageId": "57f84e22-57d7-4b79-b9c2-c732dcf9729f",
+            "MD5OfMessageBody": "1a461060d233dc8e3bcec72ef337749f"
+        },
+        {
+            "Id": "msg-2",
+            "MessageId": "f8aeacac-2baa-4aef-968c-79bcea3b2bdb",
+            "MD5OfMessageBody": "1a461060d233dc8e3bcec72ef337749f"
+        },
+        {
+            "Id": "msg-3",
+            "MessageId": "f9542ff5-176b-4f37-b3b6-6d2c28897a50",
+            "MD5OfMessageBody": "1a461060d233dc8e3bcec72ef337749f"
+        }
+    ]
+}
+=== ENQUEUE PASS ===
+Exit code: 0

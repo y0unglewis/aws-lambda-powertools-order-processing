@@ -1,0 +1,76 @@
+=== W3-05 ATTEMPT 01 NATIVE REDRIVE ===
+Sun Dec 20 02:02:23 AM UTC 2026
+Run ID: W305-20261220012601
+=== VERIFY FAULT DISABLED ===
+{
+    "State": "Active",
+    "LastUpdateStatus": "Successful",
+    "FaultMode": "off",
+    "FaultTarget": null
+}
+true
+=== VERIFY MAPPING ===
+{
+    "UUID": "102e1ffb-a393-4298-a876-27c6c3d2f155",
+    "BatchSize": 5,
+    "MaximumBatchingWindowInSeconds": 0,
+    "EventSourceArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-queue",
+    "MetricsConfig": {
+        "Metrics": []
+    },
+    "ScalingConfig": {
+        "MaximumConcurrency": 5
+    },
+    "FunctionArn": "arn:aws:lambda:us-east-1:507796976785:function:lambda-powertools-baseline-consumer",
+    "LastModified": "2026-12-20T01:40:27.733000+00:00",
+    "State": "Enabled",
+    "StateTransitionReason": "USER_INITIATED",
+    "FunctionResponseTypes": [
+        "ReportBatchItemFailures"
+    ],
+    "EventSourceMappingArn": "arn:aws:lambda:us-east-1:507796976785:event-source-mapping:102e1ffb-a393-4298-a876-27c6c3d2f155"
+}
+true
+=== VERIFY QUEUES ===
+Queue: lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "QueueArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-queue",
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+true
+Queue: lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "QueueArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-dlq",
+        "ApproximateNumberOfMessages": "1",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+true
+=== VERIFY EXISTING REDRIVE TASKS ===
+{
+    "Results": [
+        {
+            "Status": "COMPLETED",
+            "SourceArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-dlq",
+            "DestinationArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-queue",
+            "MaxNumberOfMessagesPerSecond": 1,
+            "ApproximateNumberOfMessagesMoved": 1,
+            "ApproximateNumberOfMessagesToMove": 1,
+            "StartedTimestamp": 1797726047545
+        }
+    ]
+}
+true
+=== START NATIVE REDRIVE ===
+{
+    "TaskHandle": "eyJ0YXNrSWQiOiIwODk2MTkzZC0xNDhhLTQ5ODctYWIyMC1mMWFiMmU1NDVkODkiLCJzb3VyY2VBcm4iOiJhcm46YXdzOnNxczp1cy1lYXN0LTE6NTA3Nzk2OTc2Nzg1OmxhbWJkYS1wb3dlcnRvb2xzLWJhc2VsaW5lLWRscSJ9"
+}
+true
+=== NATIVE REDRIVE STARTED ===
+Exit code: 0

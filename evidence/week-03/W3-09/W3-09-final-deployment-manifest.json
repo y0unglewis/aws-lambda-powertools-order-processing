@@ -1,0 +1,29 @@
+{
+  "task": "W3-09",
+  "status": "CLEANED",
+  "account": "507796976785",
+  "region": "us-east-1",
+  "prefix": "lambda-powertools-baseline",
+  "gitSha": "58699ad6a7c21e202bcd7d9333a3ae352ad00b33",
+  "updatedAtUtc": "2026-12-21T03:59:40.967917+00:00",
+  "tags": {
+    "Project": "lambda-powertools-order-processing",
+    "Owner": "y0unglewis",
+    "Environment": "lab",
+    "Variant": "improved"
+  },
+  "deployedResources": {
+    "orders_table": false,
+    "idempotency_table": false,
+    "queue": false,
+    "dlq": false,
+    "api_fn": false,
+    "consumer_fn": false,
+    "http_api": false,
+    "log_groups": [],
+    "dashboard": false,
+    "alarms": [],
+    "esm_uuid": null
+  },
+  "cleanedAtUtc": "2026-12-21T03:59:40.967917+00:00"
+}

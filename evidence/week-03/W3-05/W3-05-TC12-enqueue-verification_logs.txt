@@ -1,0 +1,35 @@
+=== TC12 STATE FILE ===
+{
+  "runId": "W305-20261220012601",
+  "startMs": 1797730663350,
+  "sentIds": {
+    "W305-20261220012601-OK1": "77798ee7-994b-459d-99dd-28d0cfb487bf",
+    "W305-20261220012601-FAULT": "c02d8569-9853-4735-aa11-c5ca40bc4b12",
+    "W305-20261220012601-OK2": "36643918-8160-4eec-a4d4-a453e38f6472"
+  }
+}=== MAPPING STATE ===
+{
+    "State": "Disabled",
+    "BatchSize": 5,
+    "FunctionResponseTypes": [
+        "ReportBatchItemFailures"
+    ]
+}
+=== QUEUE COUNTS ===
+Queue: lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+Queue: lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+Exit code: 0

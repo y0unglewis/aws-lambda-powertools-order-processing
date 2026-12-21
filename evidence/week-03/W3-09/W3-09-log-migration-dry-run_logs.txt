@@ -1,0 +1,38 @@
+
+UTC: Mon Dec 21 02:38:42 AM UTC 2026
+Account: 507796976785
+Region: us-east-1
+Time: 2026-12-21T02:38:42.806023+00:00
+Account ID: 507796976785
+Region: us-east-1
+Prefix: lambda-powertools-baseline
+Phase: MIGRATE-LOGS
+Git SHA: 5e301acfc3c7a70709615d89b687a5208461855b
+Apply: False
+MIGRATION PLAN (không đổi retention, không xóa): [
+  {
+    "logGroupName": "/aws/lambda/lambda-powertools-baseline-api",
+    "expectedArn": "arn:aws:logs:us-east-1:507796976785:log-group:/aws/lambda/lambda-powertools-baseline-api",
+    "reasons": [],
+    "liveArn": "arn:aws:logs:us-east-1:507796976785:log-group:/aws/lambda/lambda-powertools-baseline-api",
+    "creationTime": 1797326624472,
+    "storedBytes": 8896,
+    "retentionInDays": null,
+    "currentTagKeys": [],
+    "decision": "ADOPTABLE"
+  },
+  {
+    "logGroupName": "/aws/lambda/lambda-powertools-baseline-consumer",
+    "expectedArn": "arn:aws:logs:us-east-1:507796976785:log-group:/aws/lambda/lambda-powertools-baseline-consumer",
+    "reasons": [],
+    "liveArn": "arn:aws:logs:us-east-1:507796976785:log-group:/aws/lambda/lambda-powertools-baseline-consumer",
+    "creationTime": 1797330652616,
+    "storedBytes": 11780,
+    "retentionInDays": null,
+    "currentTagKeys": [],
+    "decision": "ADOPTABLE"
+  }
+]
+Đã lưu snapshot (chưa thay đổi AWS): /home/cloudshell-user/w3-09-state-20261221022138/log-migration-snapshot.json
+W3-09 MIGRATE-LOGS DRY-RUN — chưa thay đổi AWS
+Exit code: 0

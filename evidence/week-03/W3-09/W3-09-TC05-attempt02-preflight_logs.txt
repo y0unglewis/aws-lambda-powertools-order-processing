@@ -1,0 +1,18 @@
+
+UTC: Mon Dec 21 02:56:34 AM UTC 2026
+Account: 507796976785
+Region: us-east-1
+Time: 2026-12-21T02:56:35.064859+00:00
+Account ID: 507796976785
+Region: us-east-1
+Run ID: W309-20261221025633
+Git SHA: 3e549cab110327a45b03eca96249e334adcddc0a
+Case: TC05
+Phase: PREFLIGHT
+Apply: False
+Targets: {"dup": "W309-20261221025633-DUP10"}
+Queues: {"source": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "dlq": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}}
+Consumer FaultMode: off
+API Endpoint: https://2x0xbuiajg.execute-api.us-east-1.amazonaws.com
+W3-09 TC05 PREFLIGHT PASS — chỉ đọc, chưa gửi message
+Exit code: 0

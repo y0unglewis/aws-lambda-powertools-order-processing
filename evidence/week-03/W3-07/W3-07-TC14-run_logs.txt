@@ -1,0 +1,16 @@
+Time: 2026-12-20T13:39:57.807436+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: a4cdbc6980d587aca02f58906de1eb8bf96b1f87
+Run ID: W307-20261220133509
+Phase: RUN
+Apply: True
+CodeSHA256: E5vAYjy521dB+85th5pxgB0tswSX4xJ9ujPXIuuD14I=
+FaultMode: off
+Mapping: 102e1ffb-a393-4298-a876-27c6c3d2f155 Disabled BatchSize: 5
+Orders pre-run {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ pre-run {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+Sent Wave 1 (7 unique orders): {"W307-20261220133509-OK1": "319bf5f3-6c85-4d23-8d3c-aabc6c8fc259", "W307-20261220133509-OK2": "f2ff7cdc-23ca-4df1-8e8e-887f706ad5ae", "W307-20261220133509-OK3": "58c43e6d-1766-4a06-b25b-803de80acee7", "W307-20261220133509-OK4": "fbad4b3b-403d-4e21-8e5b-c3513b51f27f", "W307-20261220133509-OK5": "3481b24e-dbef-4e82-a749-8a393b47cbd4", "W307-20261220133509-OK6": "6863b011-45e7-4a4e-8e5e-a9c9cf6f2ad3", "W307-20261220133509-FAULT": "dd1005bd-c3f2-4dee-b17b-d0f4b1054dfd"}
+Sent Wave 2 (3 duplicates of W307-20261220133509-OK1): ["0dc53b8f-99ca-4539-a67f-281d1260a5c3", "3c4a2591-0742-476c-ab34-cd0b9e9efc4e", "f8b5e8cf-d30f-4fc8-a94c-dbcd3c0bd101"]
+Saved manifest: .tc14-state/W307-20261220133509.json
+TC14 RUN PASS — đã gửi đủ 10 messages (7 unique orders) và lưu manifest

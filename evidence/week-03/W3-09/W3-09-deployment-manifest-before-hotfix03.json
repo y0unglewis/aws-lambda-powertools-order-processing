@@ -1,0 +1,81 @@
+{
+  "task": "W3-09",
+  "status": "COMPLETE",
+  "account": "507796976785",
+  "region": "us-east-1",
+  "prefix": "lambda-powertools-baseline",
+  "gitSha": "5e301acfc3c7a70709615d89b687a5208461855b",
+  "updatedAtUtc": "2026-12-21T02:41:50.810116+00:00",
+  "tags": {
+    "Project": "lambda-powertools-order-processing",
+    "Owner": "y0unglewis",
+    "Environment": "lab",
+    "Variant": "improved"
+  },
+  "deployedResources": {
+    "orders_table": true,
+    "idempotency_table": true,
+    "queue": true,
+    "dlq": true,
+    "api_fn": true,
+    "consumer_fn": true,
+    "http_api": true,
+    "log_groups": [
+      "/aws/lambda/lambda-powertools-baseline-api",
+      "/aws/lambda/lambda-powertools-baseline-consumer"
+    ],
+    "dashboard": false,
+    "alarms": [],
+    "esm_uuid": "102e1ffb-a393-4298-a876-27c6c3d2f155"
+  },
+  "createdResources": {
+    "orders_table": false,
+    "idempotency_table": false,
+    "queue": false,
+    "dlq": false,
+    "api_fn": false,
+    "consumer_fn": false,
+    "http_api": false,
+    "log_groups": [],
+    "dashboard": false,
+    "alarms": [],
+    "esm_uuid": null
+  },
+  "existingResourcesAdopted": {
+    "orders_table": true,
+    "idempotency_table": true,
+    "queue": true,
+    "dlq": true,
+    "api_fn": true,
+    "consumer_fn": true,
+    "http_api": true,
+    "log_groups": [
+      "/aws/lambda/lambda-powertools-baseline-api",
+      "/aws/lambda/lambda-powertools-baseline-consumer"
+    ]
+  },
+  "artifacts": {
+    "api": {
+      "bytes": 3820209,
+      "sha256Hex": "14bc4ed0654797ca7a150ff3cd84ef3fa963685adf669ca0aeb4b2ab97c47d04",
+      "sha256Base64": "FLxO0GVHl8p6FQ/zzYTvP6ljaFrfZpygrrSyq5fEfQQ="
+    },
+    "consumer": {
+      "bytes": 3820214,
+      "sha256Hex": "2feb9d865771becf338bb746fb2e0c31ad03e4856711d0c0231293fd1c13c660",
+      "sha256Base64": "L+udhldxvs8zi7dG+y4MMa0D5IVnEdDAIxKT/RwTxmA="
+    }
+  },
+  "preservedUnownedLogGroups": [],
+  "externalMonitoring": {
+    "dashboard": true,
+    "alarms": [
+      "lambda-powertools-order-processing-dlq-messages-alarm",
+      "lambda-powertools-order-processing-lambda-errors-alarm"
+    ],
+    "managedBy": "W3-08"
+  },
+  "apiZipSha256Base64": "FLxO0GVHl8p6FQ/zzYTvP6ljaFrfZpygrrSyq5fEfQQ=",
+  "consumerZipSha256Base64": "L+udhldxvs8zi7dG+y4MMa0D5IVnEdDAIxKT/RwTxmA=",
+  "deployedAtUtc": "2026-12-21T02:41:50.810116+00:00"
+}

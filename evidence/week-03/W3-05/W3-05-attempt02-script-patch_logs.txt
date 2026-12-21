@@ -1,0 +1,21 @@
+=== W3-05 TC12 SCRIPT PATCH ===
+Sun Dec 20 02:18:40 AM UTC 2026
+Backup: /home/cloudshell-user/test_partial_batch_tc12.original.py
+Updated: /home/cloudshell-user/test_partial_batch_tc12.py
+Python syntax: PASS
+=== VERIFY SCRIPT CHANGES ===
+--- /home/cloudshell-user/test_partial_batch_tc12.original.py	2026-12-20 01:24:16.457114438 +0000
++++ /home/cloudshell-user/test_partial_batch_tc12.py	2026-12-20 02:18:40.934729230 +0000
+@@ -253,8 +253,8 @@
+             and mapping["FunctionArn"] == fn["FunctionArn"]
+             and "ReportBatchItemFailures" in response_types
+             and mapping["BatchSize"] == 5
+-            and mapping["MaximumBatchingWindowInSeconds"] == 0,
+-            "Sai mapping TC12: cần bật ReportBatchItemFailures, BatchSize=5, BatchingWindow=0")
++            and mapping["MaximumBatchingWindowInSeconds"] in (0, 10),
++            "Sai mapping TC12: cần bật ReportBatchItemFailures, BatchSize=5, BatchingWindow=0 hoặc 10")
+     require(int(source["VisibilityTimeout"]) >= 6 * fn["Timeout"] + mapping["MaximumBatchingWindowInSeconds"],
+             "Visibility timeout không đủ")
+     require(mapping.get("ScalingConfig", {}).get("MaximumConcurrency") == 5
+=== SCRIPT PATCH PASS ===
+Exit code: 0

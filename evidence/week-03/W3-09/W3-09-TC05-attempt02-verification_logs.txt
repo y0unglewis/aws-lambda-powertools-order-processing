@@ -1,0 +1,15 @@
+
+UTC: Mon Dec 21 02:57:38 AM UTC 2026
+Account: 507796976785
+Region: us-east-1
+Time: 2026-12-21T02:57:38.682053+00:00
+Account ID: 507796976785
+Region: us-east-1
+Run ID: W309-20261221025633
+Git SHA: 3e549cab110327a45b03eca96249e334adcddc0a
+Case: TC05
+Phase: VERIFY
+Apply: False
+TC05 summary: {"orderId": "W309-20261221025633-DUP10", "mode": "client-retry", "httpAccepted": 10, "initialAccepted": 2, "initialAcceptanceRate": 0.2, "finalAccepted": 10, "finalAcceptanceRate": 1.0, "totalRetries": 19, "initialStatuses": [503, 202, 202, 503, 503, 503, 503, 503, 503, 503], "finalStatuses": [202, 202, 202, 202, 202, 202, 202, 202, 202, 202], "distinctSuccessMessageIds": 10, "processingCount": 1, "executedCreated": 1, "inProgressRetriesObserved": 2, "queues": {"source": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "dlq": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}}}
+W3-09 TC05 (CLIENT-RETRY) VERIFY PASS — initialAccepted=2/10, finalAccepted=10/10, totalRetries=19 (không đánh đồng với 10/10 chấp nhận ngay lần đầu; chỉ tạo 1 side effect)
+Exit code: 0

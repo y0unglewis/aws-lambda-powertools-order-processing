@@ -1,0 +1,33 @@
+
+UTC: Mon Dec 21 02:44:35 AM UTC 2026
+Account: 507796976785
+Region: us-east-1
+Time: 2026-12-21T02:44:35.802092+00:00
+Account ID: 507796976785
+Region: us-east-1
+Run ID: W309-20261221024345
+Git SHA: 5e301acfc3c7a70709615d89b687a5208461855b
+Case: TC05
+Phase: VERIFY
+Apply: False
+Traceback (most recent call last):
+  File "/home/cloudshell-user/w3-09-hotfix-5e301acfc3c7/scripts/test_w3_09_integration.py", line 1117, in <module>
+    main()
+    ~~~~^^
+  File "/home/cloudshell-user/w3-09-hotfix-5e301acfc3c7/scripts/test_w3_09_integration.py", line 1108, in main
+    run_verify(args, ctx)
+    ~~~~~~~~~~^^^^^^^^^^^
+  File "/home/cloudshell-user/w3-09-hotfix-5e301acfc3c7/scripts/test_w3_09_integration.py", line 799, in run_verify
+    infra.require(
+    ~~~~~~~~~~~~~^
+        all(
+        ^^^^
+    ...<6 lines>...
+        f"TC05 có HTTP response không hợp lệ (không che giấu 429/lỗi HTTP): {responses}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/cloudshell-user/w3-09-hotfix-5e301acfc3c7/scripts/improved_aws.py", line 131, in require
+    raise RuntimeError(message)
+RuntimeError: TC05 có HTTP response không hợp lệ (không che giấu 429/lỗi HTTP): [{'status': 503, 'body': {'message': 'Service Unavailable'}, 'signed': True, 'startedAtMs': 1797821050337, 'finishedAtMs': 1797821050556}, {'status': 503, 'body': {'message': 'Service Unavailable'}, 'signed': True, 'startedAtMs': 1797821050337, 'finishedAtMs': 1797821050544}, {'status': 503, 'body': {'message': 'Service Unavailable'}, 'signed': True, 'startedAtMs': 1797821050338, 'finishedAtMs': 1797821050553}, {'status': 503, 'body': {'message': 'Service Unavailable'}, 'signed': True, 'startedAtMs': 1797821050339, 'finishedAtMs': 1797821050540}, {'status': 503, 'body': {'message': 'Service Unavailable'}, 'signed': True, 'startedAtMs': 1797821050339, 'finishedAtMs': 1797821050553}, {'status': 202, 'body': {'orderId': 'W309-20261221024345-DUP10', 'status': 'ACCEPTED'}, 'signed': True, 'startedAtMs': 1797821050340, 'finishedAtMs': 1797821051418}, {'status': 202, 'body': {'orderId': 'W309-20261221024345-DUP10', 'status': 'ACCEPTED'}, 'signed': True, 'startedAtMs': 1797821050341, 'finishedAtMs': 1797821051384}, {'status': 503, 'body': {'message': 'Service Unavailable'}, 'signed': True, 'startedAtMs': 1797821050346, 'finishedAtMs': 1797821050549}, {'status': 503, 'body': {'message': 'Service Unavailable'}, 'signed': True, 'startedAtMs': 1797821050352, 'finishedAtMs': 1797821050543}, {'status': 503, 'body': {'message': 'Service Unavailable'}, 'signed': True, 'startedAtMs': 1797821050336, 'finishedAtMs': 1797821050541}]
+Exit code: 1

@@ -1,0 +1,70 @@
+
+UTC: Mon Dec 21 02:43:16 AM UTC 2026
+Account: 507796976785
+Region: us-east-1
+Time: 2026-12-21T02:43:16.426135+00:00
+Account ID: 507796976785
+Region: us-east-1
+Prefix: lambda-powertools-baseline
+Phase: SECURITY-AUDIT
+Git SHA: 5e301acfc3c7a70709615d89b687a5208461855b
+Apply: False
+{
+  "checks": {
+    "ownership": "PASS",
+    "logGroupOwnership": "PASS",
+    "concurrency": {
+      "accountConcurrentExecutions": 400,
+      "accountUnreservedConcurrentExecutions": 393,
+      "totalReserved": 7,
+      "apiReserved": 2,
+      "consumerReserved": 5,
+      "projectReserved": 7,
+      "otherFunctionsReserved": 0,
+      "projectedTotal": 7,
+      "limit": 10
+    },
+    "apiGateway": {
+      "tls": true,
+      "burst": 10,
+      "rate": 5.0,
+      "routeOverrides": [],
+      "throttlingConfigStatus": "EXPLICIT_CONFIGURED",
+      "liveThrottling429Test": "NOT_RUN"
+    },
+    "secretScan": {
+      "status": "PASS",
+      "scannedFiles": 209,
+      "scannedZips": 2,
+      "scannedZipMembers": 7812,
+      "missingRequiredDirs": [],
+      "missingRequiredFiles": [],
+      "incompleteReasons": [],
+      "gitEnumeration": "UNAVAILABLE"
+    }
+  },
+  "totalReservedConcurrency": 7,
+  "labMaxConcurrency": 10,
+  "findings": [],
+  "warnings": [
+    "Log group /aws/lambda/lambda-powertools-baseline-api chưa đặt retentionInDays (giữ nguyên để bảo toàn evidence lịch sử)",
+    "Log group /aws/lambda/lambda-powertools-baseline-consumer chưa đặt retentionInDays (giữ nguyên để bảo toàn evidence lịch sử)"
+  ],
+  "secretScan": {
+    "status": "PASS",
+    "scannedFiles": 209,
+    "scannedZips": 2,
+    "scannedZipMembers": 7812,
+    "missingRequiredDirs": [],
+    "missingRequiredFiles": [],
+    "incompleteReasons": [],
+    "gitEnumeration": "UNAVAILABLE",
+    "hits": []
+  },
+  "secretScanHits": [],
+  "iamPassRoleRequirement": "Tạo/cập nhật Lambda cần quyền iam:PassRole cho arn:aws:iam::507796976785:role/LabRole; script không tạo/sửa IAM user/role/policy và chỉ xác minh thực tế khi chạy phase deploy.",
+  "labRoleLeastPrivilegeLimitation": "AWS Learner Lab chỉ cho phép sử dụng LabRole dùng chung và cấm tạo/sửa IAM user/role/policy. Do đó API Lambda và Consumer Lambda không thể tách hai execution role least-privilege riêng biệt cho từng bảng/queue; rủi ro được giảm thiểu bằng xác thực AWS_IAM trên HTTP API, chặn Function URL, validate input/config, conditional write và giới hạn concurrency.",
+  "liveThrottling429Test": "NOT_RUN"
+}
+W3-09 SECURITY AUDIT PASS — chỉ đọc; kiểm tra cấu hình throttling PASS, live 429 test NOT_RUN
+Exit code: 0

@@ -1,0 +1,17 @@
+
+UTC: Mon Dec 21 04:00:11 AM UTC 2026
+Account: 507796976785
+Region: us-east-1
+Time: 2026-12-21T04:00:11.634831+00:00
+Account ID: 507796976785
+Region: us-east-1
+Prefix: lambda-powertools-baseline
+Phase: PREFLIGHT
+Git SHA: 58699ad6a7c21e202bcd7d9333a3ae352ad00b33
+Apply: False
+Existing resources: {"orders_table": false, "idempotency_table": false, "queue": false, "dlq": false, "api_fn": false, "consumer_fn": false, "http_api": false, "log_groups": [], "dashboard": false, "alarms": []}
+Untagged legacy log groups (cần migrate-logs): []
+Artifacts verified: {"api": {"path": "/home/cloudshell-user/w3-09-hotfix03-58699ad6a7c2/artifacts/improved/improved-api.zip", "bytes": 3820209, "sha256Base64": "FLxO0GVHl8p6FQ/zzYTvP6ljaFrfZpygrrSyq5fEfQQ="}, "consumer": {"path": "/home/cloudshell-user/w3-09-hotfix03-58699ad6a7c2/artifacts/improved/improved-consumer.zip", "bytes": 3820214, "sha256Base64": "L+udhldxvs8zi7dG+y4MMa0D5IVnEdDAIxKT/RwTxmA="}}
+Guards: {"phase": "deploy", "mappings": [], "concurrency": {"accountConcurrentExecutions": 400, "accountUnreservedConcurrentExecutions": 400, "totalReserved": 0, "apiReserved": null, "consumerReserved": null, "projectReserved": 0, "otherFunctionsReserved": 0, "projectedTotal": 7, "limit": 10}, "reservedConcurrencyAfterDeploy": 7}
+W3-09 PREFLIGHT PASS — chỉ đọc, không va chạm tài nguyên lạ
+Exit code: 0

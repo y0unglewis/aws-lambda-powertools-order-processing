@@ -1,0 +1,16 @@
+
+UTC: Mon Dec 21 02:51:50 AM UTC 2026
+Account: 507796976785
+Region: us-east-1
+Time: 2026-12-21T02:51:51.062766+00:00
+Account ID: 507796976785
+Region: us-east-1
+Run ID: W309-20261221024345
+Git SHA: 5e301acfc3c7a70709615d89b687a5208461855b
+Case: TC05
+Phase: CLEANUP
+Apply: True
+Final queues (không purge): {"empty": true, "source": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "dlq": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}}
+Fault mode: off; target cleared; Mapping: Disabled
+W3-09 TC05 CLEANUP PASS
+Exit code: 0

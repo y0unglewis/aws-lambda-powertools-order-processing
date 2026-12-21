@@ -1,0 +1,14 @@
+
+UTC: Mon Dec 21 03:51:14 AM UTC 2026
+Account: 507796976785
+Region: us-east-1
+Time: 2026-12-21T03:51:14.658222+00:00
+Account ID: 507796976785
+Region: us-east-1
+Prefix: lambda-powertools-baseline
+Phase: DEPLOY
+Git SHA: 58699ad6a7c21e202bcd7d9333a3ae352ad00b33
+Apply: False
+DEPLOY DRY-RUN PLAN: {"core": {"orders_table": "update/verify", "idempotency_table": "update/verify", "queue": "update/verify", "dlq": "update/verify", "api_fn": "update/verify", "consumer_fn": "update/verify", "http_api": "update/verify"}, "logGroups": {"/aws/lambda/lambda-powertools-baseline-api": "gi\u1eef nguy\u00ean retention", "/aws/lambda/lambda-powertools-baseline-consumer": "gi\u1eef nguy\u00ean retention"}, "monitoring": {"dashboard": "W3-08 qu\u1ea3n l\u00fd (gi\u1eef nguy\u00ean)", "alarms": {"lambda-powertools-order-processing-dlq-messages-alarm": "W3-08 qu\u1ea3n l\u00fd (gi\u1eef nguy\u00ean)", "lambda-powertools-order-processing-lambda-errors-alarm": "W3-08 qu\u1ea3n l\u00fd (gi\u1eef nguy\u00ean)"}}, "enableMapping": false, "allowExistingUpdate": true, "hasExistingResources": true, "unownedLogGroupsPreserved": [], "guards": {"phase": "deploy", "mappings": ["102e1ffb-a393-4298-a876-27c6c3d2f155"], "concurrency": {"accountConcurrentExecutions": 400, "accountUnreservedConcurrentExecutions": 393, "totalReserved": 7, "apiReserved": 2, "consumerReserved": 5, "projectReserved": 7, "otherFunctionsReserved": 0, "projectedTotal": 7, "limit": 10}, "reservedConcurrencyAfterDeploy": 7, "sourceQueue": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "dlqInformational": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}}, "artifacts": {"api": {"bytes": 3820209, "sha256Hex": "14bc4ed0654797ca7a150ff3cd84ef3fa963685adf669ca0aeb4b2ab97c47d04", "sha256Base64": "FLxO0GVHl8p6FQ/zzYTvP6ljaFrfZpygrrSyq5fEfQQ="}, "consumer": {"bytes": 3820214, "sha256Hex": "2feb9d865771becf338bb746fb2e0c31ad03e4856711d0c0231293fd1c13c660", "sha256Base64": "L+udhldxvs8zi7dG+y4MMa0D5IVnEdDAIxKT/RwTxmA="}}}
+W3-09 DEPLOY DRY-RUN — chưa thay đổi AWS (cần --apply)
+Exit code: 0

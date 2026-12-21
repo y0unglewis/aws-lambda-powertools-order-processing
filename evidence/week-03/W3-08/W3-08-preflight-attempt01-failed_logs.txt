@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/cloudshell-user/manage_cloudwatch_monitoring.py", line 1127, in <module>
+    main()
+    ~~~~^^
+  File "/home/cloudshell-user/manage_cloudwatch_monitoring.py", line 1113, in main
+    ctx = inspect_base_resources(args)
+  File "/home/cloudshell-user/manage_cloudwatch_monitoring.py", line 519, in inspect_base_resources
+    validate_cli_args(args)
+    ~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/cloudshell-user/manage_cloudwatch_monitoring.py", line 512, in validate_cli_args
+    require(re.fullmatch(r"[0-9a-f]{40}", args.git_sha), "Git SHA không hợp lệ")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cloudshell-user/manage_cloudwatch_monitoring.py", line 104, in require
+    raise RuntimeError(message)
+RuntimeError: Git SHA không hợp lệ
+Exit code: 1

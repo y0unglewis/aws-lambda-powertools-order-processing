@@ -1,0 +1,52 @@
+=== W3-04 DIAGNOSTICS ===
+Sun Dec 20 12:14:05 AM UTC 2026
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: 30923d74de82d2fa33f41138553d6c0b14b82a51
+=== LAMBDA CONFIGURATION ===
+{
+    "State": "Active",
+    "LastUpdateStatus": "Successful",
+    "CodeSha256": "0yyCRSdm1edPksQEsfdcONYpLbDaWJGxnHCuhb6ICO8=",
+    "Timeout": 10,
+    "FaultMode": "persistent",
+    "FaultTarget": "W304-20261219235920-FAULT"
+}
+=== EVENT SOURCE MAPPING ===
+{
+    "State": "Enabled",
+    "BatchSize": 5,
+    "FunctionResponseTypes": [],
+    "LastProcessingResult": null,
+    "StateTransitionReason": "USER_INITIATED"
+}
+=== QUEUE STATUS ===
+Queue: lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0",
+        "VisibilityTimeout": "60",
+        "RedrivePolicy": "{\"deadLetterTargetArn\":\"arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-dlq\",\"maxReceiveCount\":5}"
+    }
+}
+Queue: lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "1",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0",
+        "VisibilityTimeout": "60",
+        "RedriveAllowPolicy": "{\"redrivePermission\":\"byQueue\",\"sourceQueueArns\":[\"arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-queue\"]}"
+    }
+}
+=== ORDER STATUS ===
+{
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+=== DIAGNOSTICS COMPLETE ===
+Exit code: 0

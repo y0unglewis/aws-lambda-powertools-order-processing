@@ -1,0 +1,14 @@
+
+UTC: Mon Dec 21 02:42:33 AM UTC 2026
+Account: 507796976785
+Region: us-east-1
+Time: 2026-12-21T02:42:33.836608+00:00
+Account ID: 507796976785
+Region: us-east-1
+Prefix: lambda-powertools-baseline
+Phase: VERIFY
+Git SHA: 5e301acfc3c7a70709615d89b687a5208461855b
+Apply: False
+{"checks": {"ownership": "PASS", "logGroupOwnership": "PASS", "concurrency": {"accountConcurrentExecutions": 400, "accountUnreservedConcurrentExecutions": 393, "totalReserved": 7, "apiReserved": 2, "consumerReserved": 5, "projectReserved": 7, "otherFunctionsReserved": 0, "projectedTotal": 7, "limit": 10}, "apiGateway": {"tls": true, "burst": 10, "rate": 5.0, "routeOverrides": [], "throttlingConfigStatus": "EXPLICIT_CONFIGURED", "liveThrottling429Test": "NOT_RUN"}}, "warnings": ["Log group /aws/lambda/lambda-powertools-baseline-api chưa đặt retentionInDays (giữ nguyên để bảo toàn evidence lịch sử)", "Log group /aws/lambda/lambda-powertools-baseline-consumer chưa đặt retentionInDays (giữ nguyên để bảo toàn evidence lịch sử)"], "findings": []}
+W3-09 VERIFY PASS — Improved stack đúng cấu hình đã nghiệm thu (live 429 test: NOT_RUN)
+Exit code: 0

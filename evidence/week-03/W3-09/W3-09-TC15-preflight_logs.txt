@@ -1,0 +1,18 @@
+
+UTC: Mon Dec 21 03:31:45 AM UTC 2026
+Account: 507796976785
+Region: us-east-1
+Time: 2026-12-21T03:31:45.582887+00:00
+Account ID: 507796976785
+Region: us-east-1
+Run ID: W309-20261221033144
+Git SHA: 58699ad6a7c21e202bcd7d9333a3ae352ad00b33
+Case: TC15
+Phase: PREFLIGHT
+Apply: False
+Targets: {"valid": "W309-20261221033144-E2E", "invalid": "W309-20261221033144-INVALID", "missing": "W309-20261221033144-MISSING"}
+Queues: {"source": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "dlq": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}}
+Consumer FaultMode: off
+API Endpoint: https://2x0xbuiajg.execute-api.us-east-1.amazonaws.com
+W3-09 TC15 PREFLIGHT PASS — chỉ đọc, chưa gửi message
+Exit code: 0

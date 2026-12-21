@@ -1,4 +1,3 @@
-
 import {
     DynamoDBDocumentClient,
     GetCommand,
@@ -8,6 +7,23 @@ import {
 
 import { OrderInput, ProcessedOrder } from "../models/order";
 import { prepareOrder } from "../services/order.service";
+
+// Lỗi xung đột khi cùng orderId nhưng nội dung nghiệp vụ khác nhau
+export class OrderPayloadConflictError extends Error {
+    constructor(cause?: unknown) {
+        super(
+            "Order payload conflict.",
+            cause !== undefined ? { cause } : undefined
+        );
+        this.name = "OrderPayloadConflictError";
+    }
+}
+
+// Kết quả ghi có điều kiện kèm trạng thái tạo mới hay đã tồn tại
+export interface SaveOnceResult {
+    order: ProcessedOrder;
+    created: boolean;
+}
 
 export class OrderRepository {
 
@@ -68,8 +84,8 @@ export class OrderRepository {
         return result.Attributes as ProcessedOrder;
     }
 
-    // Lưu đơn hàng một lần, không lặp lại nghiệp vụ
-    async saveOnce(order: OrderInput): Promise<ProcessedOrder> {
+    // Lưu đơn hàng một lần và phân biệt ghi mới với fallback do conditional write
+    async saveOnceWithOutcome(order: OrderInput): Promise<SaveOnceResult> {
 
         const data: ProcessedOrder = {
             ...prepareOrder(order),
@@ -86,7 +102,10 @@ export class OrderRepository {
                 })
             );
 
-            return data;
+            return {
+                order: data,
+                created: true
+            };
 
         } catch (error) {
 
@@ -109,14 +128,21 @@ export class OrderRepository {
                 existing.payloadFingerprint !==
                 data.payloadFingerprint
             ) {
-                throw new Error("Order payload conflict.", {
-                    cause: error
-                });
+                throw new OrderPayloadConflictError(error);
             }
 
             // Trả kết quả cũ, không ghi nghiệp vụ lần nữa
-            return existing;
+            return {
+                order: existing,
+                created: false
+            };
         }
+    }
+
+    // Lưu đơn hàng một lần, giữ tương thích chữ ký cũ cho các caller và unit test
+    async saveOnce(order: OrderInput): Promise<ProcessedOrder> {
+        const result = await this.saveOnceWithOutcome(order);
+        return result.order;
     }
 
     // Tìm đơn hàng theo orderId

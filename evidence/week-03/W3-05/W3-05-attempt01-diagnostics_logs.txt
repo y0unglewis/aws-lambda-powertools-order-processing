@@ -1,0 +1,40 @@
+=== W3-05 ATTEMPT 01 DIAGNOSTICS ===
+Sun Dec 20 01:57:19 AM UTC 2026
+=== MAPPING ===
+{
+    "State": "Enabled",
+    "BatchSize": 5,
+    "BatchWindow": 0,
+    "ResponseTypes": [
+        "ReportBatchItemFailures"
+    ],
+    "ScalingConfig": {
+        "MaximumConcurrency": 5
+    }
+}
+=== FAULT CONFIGURATION ===
+{
+    "State": "Active",
+    "CodeSHA256": "zMQUOU4fEwFgw/qM7aaqJXjmsBv3Ue98VqwG4r3JeGA=",
+    "FaultMode": "persistent",
+    "FaultTarget": null
+}
+=== QUEUE COUNTS ===
+Queue: lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+Queue: lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "1",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+=== DIAGNOSTICS COMPLETED ===
+Exit code: 0

@@ -1,0 +1,2340 @@
+=== CORRECTED REPLAY VERIFICATION ===
+Sun Dec 20 03:46:26 AM UTC 2026
+=== POLL 1 ===
+{
+    "Item": {
+        "quantity": {
+            "N": "2"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "orderId": {
+            "S": "W305-20261220030214-FAULT"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "processedAt": {
+            "S": "2026-12-20T03:46:14.132Z"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "payloadFingerprint": {
+            "S": "cd7046b16919bafc9949fe78e63a5f53ed40e0b71575f7fd3797f86b22cae3a7"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+[
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "55862984-8394-57e4-a727-4a25d22da02d",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "EXECUTED",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "18b5ecb1-c952-50cf-9226-8f1098eb0475",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "SUCCESS",
+    "errorType": null
+  }
+]
+Queue: lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "2",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+Queue: lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+=== POLL 2 ===
+{
+    "Item": {
+        "quantity": {
+            "N": "2"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "orderId": {
+            "S": "W305-20261220030214-FAULT"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "processedAt": {
+            "S": "2026-12-20T03:46:14.132Z"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "payloadFingerprint": {
+            "S": "cd7046b16919bafc9949fe78e63a5f53ed40e0b71575f7fd3797f86b22cae3a7"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+[
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "55862984-8394-57e4-a727-4a25d22da02d",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "EXECUTED",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "18b5ecb1-c952-50cf-9226-8f1098eb0475",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "SUCCESS",
+    "errorType": null
+  }
+]
+Queue: lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "2",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+Queue: lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+=== POLL 3 ===
+{
+    "Item": {
+        "quantity": {
+            "N": "2"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "orderId": {
+            "S": "W305-20261220030214-FAULT"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "processedAt": {
+            "S": "2026-12-20T03:46:14.132Z"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "payloadFingerprint": {
+            "S": "cd7046b16919bafc9949fe78e63a5f53ed40e0b71575f7fd3797f86b22cae3a7"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+[
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "55862984-8394-57e4-a727-4a25d22da02d",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "EXECUTED",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "18b5ecb1-c952-50cf-9226-8f1098eb0475",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "SUCCESS",
+    "errorType": null
+  }
+]
+Queue: lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "2",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+Queue: lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+=== POLL 4 ===
+{
+    "Item": {
+        "quantity": {
+            "N": "2"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "orderId": {
+            "S": "W305-20261220030214-FAULT"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "processedAt": {
+            "S": "2026-12-20T03:46:14.132Z"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "payloadFingerprint": {
+            "S": "cd7046b16919bafc9949fe78e63a5f53ed40e0b71575f7fd3797f86b22cae3a7"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+[
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "55862984-8394-57e4-a727-4a25d22da02d",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "EXECUTED",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "18b5ecb1-c952-50cf-9226-8f1098eb0475",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "SUCCESS",
+    "errorType": null
+  }
+]
+Queue: lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "2",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+Queue: lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+=== POLL 5 ===
+{
+    "Item": {
+        "quantity": {
+            "N": "2"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "orderId": {
+            "S": "W305-20261220030214-FAULT"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "processedAt": {
+            "S": "2026-12-20T03:46:14.132Z"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "payloadFingerprint": {
+            "S": "cd7046b16919bafc9949fe78e63a5f53ed40e0b71575f7fd3797f86b22cae3a7"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+[
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "55862984-8394-57e4-a727-4a25d22da02d",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "EXECUTED",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "18b5ecb1-c952-50cf-9226-8f1098eb0475",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "SUCCESS",
+    "errorType": null
+  }
+]
+Queue: lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "2",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+Queue: lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+=== POLL 6 ===
+{
+    "Item": {
+        "quantity": {
+            "N": "2"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "orderId": {
+            "S": "W305-20261220030214-FAULT"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "processedAt": {
+            "S": "2026-12-20T03:46:14.132Z"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "payloadFingerprint": {
+            "S": "cd7046b16919bafc9949fe78e63a5f53ed40e0b71575f7fd3797f86b22cae3a7"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+[
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "55862984-8394-57e4-a727-4a25d22da02d",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "EXECUTED",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "18b5ecb1-c952-50cf-9226-8f1098eb0475",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "SUCCESS",
+    "errorType": null
+  }
+]
+Queue: lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "2",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+Queue: lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+=== POLL 7 ===
+{
+    "Item": {
+        "quantity": {
+            "N": "2"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "orderId": {
+            "S": "W305-20261220030214-FAULT"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "processedAt": {
+            "S": "2026-12-20T03:46:14.132Z"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "payloadFingerprint": {
+            "S": "cd7046b16919bafc9949fe78e63a5f53ed40e0b71575f7fd3797f86b22cae3a7"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+[
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "55862984-8394-57e4-a727-4a25d22da02d",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "EXECUTED",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "18b5ecb1-c952-50cf-9226-8f1098eb0475",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "SUCCESS",
+    "errorType": null
+  }
+]
+Queue: lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+Queue: lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+=== POLL 8 ===
+{
+    "Item": {
+        "quantity": {
+            "N": "2"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "orderId": {
+            "S": "W305-20261220030214-FAULT"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "processedAt": {
+            "S": "2026-12-20T03:46:14.132Z"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "payloadFingerprint": {
+            "S": "cd7046b16919bafc9949fe78e63a5f53ed40e0b71575f7fd3797f86b22cae3a7"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+[
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "55862984-8394-57e4-a727-4a25d22da02d",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "EXECUTED",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "18b5ecb1-c952-50cf-9226-8f1098eb0475",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "SUCCESS",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "080bb6a4-3a67-5d7e-948e-d5056b96739a",
+    "attempt": 2,
+    "outcome": "SUCCESS",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "eec94289-df41-5e25-9baf-21288eb4a9ec",
+    "attempt": 2,
+    "outcome": "SUCCESS",
+    "errorType": null
+  }
+]
+Queue: lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+Queue: lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+=== POLL 9 ===
+{
+    "Item": {
+        "quantity": {
+            "N": "2"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "orderId": {
+            "S": "W305-20261220030214-FAULT"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "processedAt": {
+            "S": "2026-12-20T03:46:14.132Z"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "payloadFingerprint": {
+            "S": "cd7046b16919bafc9949fe78e63a5f53ed40e0b71575f7fd3797f86b22cae3a7"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+[
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "55862984-8394-57e4-a727-4a25d22da02d",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "EXECUTED",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "18b5ecb1-c952-50cf-9226-8f1098eb0475",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "SUCCESS",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "080bb6a4-3a67-5d7e-948e-d5056b96739a",
+    "attempt": 2,
+    "outcome": "SUCCESS",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "eec94289-df41-5e25-9baf-21288eb4a9ec",
+    "attempt": 2,
+    "outcome": "SUCCESS",
+    "errorType": null
+  }
+]
+Queue: lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+Queue: lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+=== POLL 10 ===
+{
+    "Item": {
+        "quantity": {
+            "N": "2"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "orderId": {
+            "S": "W305-20261220030214-FAULT"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "processedAt": {
+            "S": "2026-12-20T03:46:14.132Z"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "payloadFingerprint": {
+            "S": "cd7046b16919bafc9949fe78e63a5f53ed40e0b71575f7fd3797f86b22cae3a7"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+[
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "55862984-8394-57e4-a727-4a25d22da02d",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "EXECUTED",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "18b5ecb1-c952-50cf-9226-8f1098eb0475",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "SUCCESS",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "080bb6a4-3a67-5d7e-948e-d5056b96739a",
+    "attempt": 2,
+    "outcome": "SUCCESS",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "eec94289-df41-5e25-9baf-21288eb4a9ec",
+    "attempt": 2,
+    "outcome": "SUCCESS",
+    "errorType": null
+  }
+]
+Queue: lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+Queue: lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+=== POLL 11 ===
+{
+    "Item": {
+        "quantity": {
+            "N": "2"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "orderId": {
+            "S": "W305-20261220030214-FAULT"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "processedAt": {
+            "S": "2026-12-20T03:46:14.132Z"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "payloadFingerprint": {
+            "S": "cd7046b16919bafc9949fe78e63a5f53ed40e0b71575f7fd3797f86b22cae3a7"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+[
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "55862984-8394-57e4-a727-4a25d22da02d",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "EXECUTED",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "18b5ecb1-c952-50cf-9226-8f1098eb0475",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "SUCCESS",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "080bb6a4-3a67-5d7e-948e-d5056b96739a",
+    "attempt": 2,
+    "outcome": "SUCCESS",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "eec94289-df41-5e25-9baf-21288eb4a9ec",
+    "attempt": 2,
+    "outcome": "SUCCESS",
+    "errorType": null
+  }
+]
+Queue: lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+Queue: lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+=== POLL 12 ===
+{
+    "Item": {
+        "quantity": {
+            "N": "2"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "orderId": {
+            "S": "W305-20261220030214-FAULT"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "processedAt": {
+            "S": "2026-12-20T03:46:14.132Z"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "payloadFingerprint": {
+            "S": "cd7046b16919bafc9949fe78e63a5f53ed40e0b71575f7fd3797f86b22cae3a7"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+[
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "55862984-8394-57e4-a727-4a25d22da02d",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "EXECUTED",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "18b5ecb1-c952-50cf-9226-8f1098eb0475",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "SUCCESS",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "080bb6a4-3a67-5d7e-948e-d5056b96739a",
+    "attempt": 2,
+    "outcome": "SUCCESS",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "eec94289-df41-5e25-9baf-21288eb4a9ec",
+    "attempt": 2,
+    "outcome": "SUCCESS",
+    "errorType": null
+  }
+]
+Queue: lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+Queue: lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+=== POLL 13 ===
+{
+    "Item": {
+        "quantity": {
+            "N": "2"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "orderId": {
+            "S": "W305-20261220030214-FAULT"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "processedAt": {
+            "S": "2026-12-20T03:46:14.132Z"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "payloadFingerprint": {
+            "S": "cd7046b16919bafc9949fe78e63a5f53ed40e0b71575f7fd3797f86b22cae3a7"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+[
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "55862984-8394-57e4-a727-4a25d22da02d",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "EXECUTED",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "18b5ecb1-c952-50cf-9226-8f1098eb0475",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "SUCCESS",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "080bb6a4-3a67-5d7e-948e-d5056b96739a",
+    "attempt": 2,
+    "outcome": "SUCCESS",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "eec94289-df41-5e25-9baf-21288eb4a9ec",
+    "attempt": 2,
+    "outcome": "SUCCESS",
+    "errorType": null
+  }
+]
+Queue: lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+Queue: lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+=== POLL 14 ===
+{
+    "Item": {
+        "quantity": {
+            "N": "2"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "orderId": {
+            "S": "W305-20261220030214-FAULT"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "processedAt": {
+            "S": "2026-12-20T03:46:14.132Z"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "payloadFingerprint": {
+            "S": "cd7046b16919bafc9949fe78e63a5f53ed40e0b71575f7fd3797f86b22cae3a7"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+[
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "55862984-8394-57e4-a727-4a25d22da02d",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "EXECUTED",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "18b5ecb1-c952-50cf-9226-8f1098eb0475",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "SUCCESS",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "080bb6a4-3a67-5d7e-948e-d5056b96739a",
+    "attempt": 2,
+    "outcome": "SUCCESS",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "eec94289-df41-5e25-9baf-21288eb4a9ec",
+    "attempt": 2,
+    "outcome": "SUCCESS",
+    "errorType": null
+  }
+]
+Queue: lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+Queue: lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+=== POLL 15 ===
+{
+    "Item": {
+        "quantity": {
+            "N": "2"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "orderId": {
+            "S": "W305-20261220030214-FAULT"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "processedAt": {
+            "S": "2026-12-20T03:46:14.132Z"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "payloadFingerprint": {
+            "S": "cd7046b16919bafc9949fe78e63a5f53ed40e0b71575f7fd3797f86b22cae3a7"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+[
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "55862984-8394-57e4-a727-4a25d22da02d",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "EXECUTED",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "18b5ecb1-c952-50cf-9226-8f1098eb0475",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "SUCCESS",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "080bb6a4-3a67-5d7e-948e-d5056b96739a",
+    "attempt": 2,
+    "outcome": "SUCCESS",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "eec94289-df41-5e25-9baf-21288eb4a9ec",
+    "attempt": 2,
+    "outcome": "SUCCESS",
+    "errorType": null
+  }
+]
+Queue: lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+Queue: lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+=== POLL 16 ===
+{
+    "Item": {
+        "quantity": {
+            "N": "2"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "orderId": {
+            "S": "W305-20261220030214-FAULT"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "processedAt": {
+            "S": "2026-12-20T03:46:14.132Z"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "payloadFingerprint": {
+            "S": "cd7046b16919bafc9949fe78e63a5f53ed40e0b71575f7fd3797f86b22cae3a7"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+[
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "55862984-8394-57e4-a727-4a25d22da02d",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "EXECUTED",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "18b5ecb1-c952-50cf-9226-8f1098eb0475",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "SUCCESS",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "080bb6a4-3a67-5d7e-948e-d5056b96739a",
+    "attempt": 2,
+    "outcome": "SUCCESS",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "eec94289-df41-5e25-9baf-21288eb4a9ec",
+    "attempt": 2,
+    "outcome": "SUCCESS",
+    "errorType": null
+  }
+]
+Queue: lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+Queue: lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+=== POLL 17 ===
+{
+    "Item": {
+        "quantity": {
+            "N": "2"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "orderId": {
+            "S": "W305-20261220030214-FAULT"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "processedAt": {
+            "S": "2026-12-20T03:46:14.132Z"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "payloadFingerprint": {
+            "S": "cd7046b16919bafc9949fe78e63a5f53ed40e0b71575f7fd3797f86b22cae3a7"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+[
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "55862984-8394-57e4-a727-4a25d22da02d",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "EXECUTED",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "18b5ecb1-c952-50cf-9226-8f1098eb0475",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "SUCCESS",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "080bb6a4-3a67-5d7e-948e-d5056b96739a",
+    "attempt": 2,
+    "outcome": "SUCCESS",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "eec94289-df41-5e25-9baf-21288eb4a9ec",
+    "attempt": 2,
+    "outcome": "SUCCESS",
+    "errorType": null
+  }
+]
+Queue: lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+Queue: lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+=== POLL 18 ===
+{
+    "Item": {
+        "quantity": {
+            "N": "2"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "orderId": {
+            "S": "W305-20261220030214-FAULT"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "processedAt": {
+            "S": "2026-12-20T03:46:14.132Z"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "payloadFingerprint": {
+            "S": "cd7046b16919bafc9949fe78e63a5f53ed40e0b71575f7fd3797f86b22cae3a7"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+[
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "55862984-8394-57e4-a727-4a25d22da02d",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "EXECUTED",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "18b5ecb1-c952-50cf-9226-8f1098eb0475",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "SUCCESS",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "080bb6a4-3a67-5d7e-948e-d5056b96739a",
+    "attempt": 2,
+    "outcome": "SUCCESS",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "eec94289-df41-5e25-9baf-21288eb4a9ec",
+    "attempt": 2,
+    "outcome": "SUCCESS",
+    "errorType": null
+  }
+]
+Queue: lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+Queue: lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+=== POLL 19 ===
+{
+    "Item": {
+        "quantity": {
+            "N": "2"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "orderId": {
+            "S": "W305-20261220030214-FAULT"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "processedAt": {
+            "S": "2026-12-20T03:46:14.132Z"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "payloadFingerprint": {
+            "S": "cd7046b16919bafc9949fe78e63a5f53ed40e0b71575f7fd3797f86b22cae3a7"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+[
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "55862984-8394-57e4-a727-4a25d22da02d",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "EXECUTED",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "18b5ecb1-c952-50cf-9226-8f1098eb0475",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "SUCCESS",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "080bb6a4-3a67-5d7e-948e-d5056b96739a",
+    "attempt": 2,
+    "outcome": "SUCCESS",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "eec94289-df41-5e25-9baf-21288eb4a9ec",
+    "attempt": 2,
+    "outcome": "SUCCESS",
+    "errorType": null
+  }
+]
+Queue: lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+Queue: lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+=== POLL 20 ===
+{
+    "Item": {
+        "quantity": {
+            "N": "2"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "orderId": {
+            "S": "W305-20261220030214-FAULT"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "processedAt": {
+            "S": "2026-12-20T03:46:14.132Z"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "payloadFingerprint": {
+            "S": "cd7046b16919bafc9949fe78e63a5f53ed40e0b71575f7fd3797f86b22cae3a7"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+[
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "55862984-8394-57e4-a727-4a25d22da02d",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "EXECUTED",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "18b5ecb1-c952-50cf-9226-8f1098eb0475",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "SUCCESS",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "080bb6a4-3a67-5d7e-948e-d5056b96739a",
+    "attempt": 2,
+    "outcome": "SUCCESS",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "eec94289-df41-5e25-9baf-21288eb4a9ec",
+    "attempt": 2,
+    "outcome": "SUCCESS",
+    "errorType": null
+  }
+]
+Queue: lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+Queue: lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+=== POLL 21 ===
+{
+    "Item": {
+        "quantity": {
+            "N": "2"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "orderId": {
+            "S": "W305-20261220030214-FAULT"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "processedAt": {
+            "S": "2026-12-20T03:46:14.132Z"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "payloadFingerprint": {
+            "S": "cd7046b16919bafc9949fe78e63a5f53ed40e0b71575f7fd3797f86b22cae3a7"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+[
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "55862984-8394-57e4-a727-4a25d22da02d",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "EXECUTED",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "18b5ecb1-c952-50cf-9226-8f1098eb0475",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "SUCCESS",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "080bb6a4-3a67-5d7e-948e-d5056b96739a",
+    "attempt": 2,
+    "outcome": "SUCCESS",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "eec94289-df41-5e25-9baf-21288eb4a9ec",
+    "attempt": 2,
+    "outcome": "SUCCESS",
+    "errorType": null
+  }
+]
+Queue: lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+Queue: lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+=== POLL 22 ===
+{
+    "Item": {
+        "quantity": {
+            "N": "2"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "orderId": {
+            "S": "W305-20261220030214-FAULT"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "processedAt": {
+            "S": "2026-12-20T03:46:14.132Z"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "payloadFingerprint": {
+            "S": "cd7046b16919bafc9949fe78e63a5f53ed40e0b71575f7fd3797f86b22cae3a7"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+[
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "55862984-8394-57e4-a727-4a25d22da02d",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "EXECUTED",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "18b5ecb1-c952-50cf-9226-8f1098eb0475",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "SUCCESS",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "080bb6a4-3a67-5d7e-948e-d5056b96739a",
+    "attempt": 2,
+    "outcome": "SUCCESS",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "eec94289-df41-5e25-9baf-21288eb4a9ec",
+    "attempt": 2,
+    "outcome": "SUCCESS",
+    "errorType": null
+  }
+]
+Queue: lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+Queue: lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+=== POLL 23 ===
+{
+    "Item": {
+        "quantity": {
+            "N": "2"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "orderId": {
+            "S": "W305-20261220030214-FAULT"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "processedAt": {
+            "S": "2026-12-20T03:46:14.132Z"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "payloadFingerprint": {
+            "S": "cd7046b16919bafc9949fe78e63a5f53ed40e0b71575f7fd3797f86b22cae3a7"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+[
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "55862984-8394-57e4-a727-4a25d22da02d",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "EXECUTED",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "18b5ecb1-c952-50cf-9226-8f1098eb0475",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "SUCCESS",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "080bb6a4-3a67-5d7e-948e-d5056b96739a",
+    "attempt": 2,
+    "outcome": "SUCCESS",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "eec94289-df41-5e25-9baf-21288eb4a9ec",
+    "attempt": 2,
+    "outcome": "SUCCESS",
+    "errorType": null
+  }
+]
+Queue: lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+Queue: lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+=== POLL 24 ===
+{
+    "Item": {
+        "quantity": {
+            "N": "2"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "orderId": {
+            "S": "W305-20261220030214-FAULT"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "processedAt": {
+            "S": "2026-12-20T03:46:14.132Z"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "payloadFingerprint": {
+            "S": "cd7046b16919bafc9949fe78e63a5f53ed40e0b71575f7fd3797f86b22cae3a7"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+[
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "55862984-8394-57e4-a727-4a25d22da02d",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "EXECUTED",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "18b5ecb1-c952-50cf-9226-8f1098eb0475",
+    "attempt": 1,
+    "outcome": "FAILED",
+    "errorType": "IdempotencyAlreadyInProgressError"
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "139a9f58-ab6e-46f6-b3c3-0bc5700e9eda",
+    "requestId": "bd059aa4-6cc7-528b-9585-f9053d731c6f",
+    "attempt": 1,
+    "outcome": "SUCCESS",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "c74d4c77-ec2b-4b3a-a19a-7a91b422c72f",
+    "requestId": "080bb6a4-3a67-5d7e-948e-d5056b96739a",
+    "attempt": 2,
+    "outcome": "SUCCESS",
+    "errorType": null
+  },
+  {
+    "orderId": "W305-20261220030214-FAULT",
+    "messageId": "e5949fbb-1ae2-40e7-85e1-a5ea8fbeb588",
+    "requestId": "eec94289-df41-5e25-9baf-21288eb4a9ec",
+    "attempt": 2,
+    "outcome": "SUCCESS",
+    "errorType": null
+  }
+]
+Queue: lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+Queue: lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+VERIFICATION NOT CONFIRMED
+Exit code: 1

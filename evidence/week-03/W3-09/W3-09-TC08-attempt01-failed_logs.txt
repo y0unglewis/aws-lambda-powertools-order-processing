@@ -1,0 +1,37 @@
+
+UTC: Mon Dec 21 03:05:23 AM UTC 2026
+Account: 507796976785
+Region: us-east-1
+Time: 2026-12-21T03:05:23.675299+00:00
+Account ID: 507796976785
+Region: us-east-1
+Run ID: W309-20261221030258
+Git SHA: 3e549cab110327a45b03eca96249e334adcddc0a
+Case: TC08
+Phase: VERIFY
+Apply: False
+Traceback (most recent call last):
+  File "/home/cloudshell-user/w3-09-hotfix02-3e549cab1103/scripts/test_w3_09_integration.py", line 1292, in <module>
+    main()
+    ~~~~^^
+  File "/home/cloudshell-user/w3-09-hotfix02-3e549cab1103/scripts/test_w3_09_integration.py", line 1283, in main
+    run_verify(args, ctx)
+    ~~~~~~~~~~^^^^^^^^^^^
+  File "/home/cloudshell-user/w3-09-hotfix02-3e549cab1103/scripts/test_w3_09_integration.py", line 1027, in run_verify
+    verify_conflict_check(results.get("conflictCheck"), order_id, args.run_id, "TC08")
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cloudshell-user/w3-09-hotfix02-3e549cab1103/scripts/test_w3_09_integration.py", line 507, in verify_conflict_check
+    infra.require(
+    ~~~~~~~~~~~~~^
+        conflict.get("errorType") == "FullBatchFailureError"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        and conflict.get("sanitizedBatchFailure") is True,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        f"{label} conflictCheck phải là FullBatchFailureError với recordErrors đã sanitize: {conflict}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/cloudshell-user/w3-09-hotfix02-3e549cab1103/scripts/improved_aws.py", line 131, in require
+    raise RuntimeError(message)
+RuntimeError: TC08 conflictCheck phải là FullBatchFailureError với recordErrors đã sanitize: {'statusCode': 200, 'functionError': 'Unhandled', 'errorType': 'FullBatchFailureError', 'errorMessage': 'All records failed processing. See individual errors below.', 'recordErrorMessages': [], 'sanitizedBatchFailure': False, 'orderId': 'W309-20261221030258-FAULT', 'runId': 'W309-20261221030258', 'messageId': 'W309-20261221030258-DIRECT-CONFLICT', 'requestId': 'b5686a11-b515-4029-96a3-160f543d4b25', 'logSource': 'tail', 'errorTypes': ['IdempotencyValidationError'], 'leakedSensitiveFields': []}
+Exit code: 1

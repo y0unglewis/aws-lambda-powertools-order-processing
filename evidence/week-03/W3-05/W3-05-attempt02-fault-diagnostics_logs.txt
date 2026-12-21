@@ -1,0 +1,23 @@
+=== W3-05 ATTEMPT 02 FAULT DIAGNOSTICS ===
+Sun Dec 20 02:08:38 AM UTC 2026
+=== CURRENT SESSION VARIABLES ===
+GIT_SHA: 047ba7fbba053fa89c132bd19621588e458693dd
+ZIP_SHA256: zMQUOU4fEwFgw/qM7aaqJXjmsBv3Ue98VqwG4r3JeGA=
+RUN_ID: W305-20261220020644
+STATE_FILE: /home/cloudshell-user/W3-05-TC12-attempt02-state.json
+=== VERIFY ACCOUNT ===
+=== ACTUAL CONSUMER CONFIGURATION ===
+{
+    "State": "Active",
+    "LastUpdateStatus": "Successful",
+    "CodeSHA256": null,
+    "FaultMode": "off",
+    "FaultTarget": null
+}
+=== LOCAL ZIP HASH ===
+zMQUOU4fEwFgw/qM7aaqJXjmsBv3Ue98VqwG4r3JeGA=
+=== AVAILABLE MANIFEST FILES ===
+/home/cloudshell-user/W2-11-deploy-manifest.txt
+/home/cloudshell-user/W3-05-deploy-manifest.txt
+=== DIAGNOSTICS COMPLETED ===
+Exit code: 0

@@ -1,0 +1,25 @@
+Time: 2026-12-20T00:20:46.830119+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: 30923d74de82d2fa33f41138553d6c0b14b82a51
+Run ID: W304-20261219235920
+Phase: TC11
+Mode: APPLY
+CodeSHA256: 0yyCRSdm1edPksQEsfdcONYpLbDaWJGxnHCuhb6ICO8=
+Mapping: 102e1ffb-a393-4298-a876-27c6c3d2f155 Enabled
+VisibilityTimeout: 60 maxReceiveCount: 5
+BatchSize: 5 FunctionResponseTypes: []
+Fault mode: off; target cleared
+Orders initial {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ initial {'ApproximateNumberOfMessages': 1, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ scope verified: {"messageId": "9fd1c8b7-2c0e-4d7f-85c4-2cf6fa046d7a", "orderId": "W304-20261219235920-FAULT"}
+Started native SQS redrive task: eyJ0YXNrSWQiOiI2ZjM1Y2QxNS0xMjQ0LTRkMzYtODI3Yi1mNjc3YTc1OTNmMmUiLCJzb3VyY2VBcm4iOiJhcm46YXdzOnNxczp1cy1lYXN0LTE6NTA3Nzk2OTc2Nzg1OmxhbWJkYS1wb3dlcnRvb2xzLWJhc2VsaW5lLWRscSJ9
+Redrive task status: {"Status": "RUNNING", "Moved": 0, "ToMove": null}
+Redrive task status: {"Status": "COMPLETED", "Moved": 1, "ToMove": 1}
+CloudWatch 2026-12-20T00:20:48.868000+00:00 {"orderId": "W304-20261219235920-FAULT", "messageId": "f56ad5f1-5071-4888-861f-1ef68ee18e90", "runId": "W304-20261219235920", "attempt": 1, "outcome": "EXECUTED", "errorType": null, "processingCount": 1}
+CloudWatch 2026-12-20T00:20:48.905000+00:00 {"orderId": "W304-20261219235920-FAULT", "messageId": "f56ad5f1-5071-4888-861f-1ef68ee18e90", "runId": "W304-20261219235920", "attempt": 1, "outcome": "SUCCESS", "errorType": null, "processingCount": 1}
+Queue counts after redrive: [{'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}, {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}]
+Queue counts after redrive: [{'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}, {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}]
+Orders: {"orderId": {"S": "W304-20261219235920-FAULT"}, "processingCount": {"N": "1"}, "totalAmount": {"N": "300000"}, "status": {"S": "PROCESSED"}}
+TC11 PASS — xác minh native SQS redrive có kiểm soát và processingCount=1
+Exit code: 0

@@ -1,0 +1,34 @@
+Time: 2026-12-20T02:25:36.530921+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: 047ba7fbba053fa89c132bd19621588e458693dd
+Run ID: W305-20261220020644
+Mode: APPLY (verify)
+CodeSHA256: zMQUOU4fEwFgw/qM7aaqJXjmsBv3Ue98VqwG4r3JeGA=
+Fault mode: persistent; target: W305-20261220020644-FAULT
+Mapping: 102e1ffb-a393-4298-a876-27c6c3d2f155 Enabled
+VisibilityTimeout: 70 maxReceiveCount: 5
+BatchSize: 5 FunctionResponseTypes: ['ReportBatchItemFailures']
+CloudWatch 2026-12-20T02:24:54.603000+00:00 {"orderId": "W305-20261220020644-OK1", "messageId": "b6e70e87-a434-4b2e-9792-4d5edb1c5c91", "runId": "W305-20261220020644", "attempt": 1, "requestId": "b0c0457b-95f3-5422-849d-26daab52f0c1", "batchSize": 2, "outcome": "EXECUTED", "errorType": null, "processingCount": 1}
+CloudWatch 2026-12-20T02:24:54.692000+00:00 {"orderId": "W305-20261220020644-OK2", "messageId": "7063c6b6-c353-43ef-89a5-14b2f3ae23b0", "runId": "W305-20261220020644", "attempt": 1, "requestId": "3965e00b-b640-5b7a-ba27-83aa88e1121b", "batchSize": 1, "outcome": "EXECUTED", "errorType": null, "processingCount": 1}
+CloudWatch 2026-12-20T02:24:54.838000+00:00 {"orderId": "W305-20261220020644-OK1", "messageId": "b6e70e87-a434-4b2e-9792-4d5edb1c5c91", "runId": "W305-20261220020644", "attempt": 1, "requestId": "b0c0457b-95f3-5422-849d-26daab52f0c1", "batchSize": 2, "outcome": "SUCCESS", "errorType": null, "processingCount": 1}
+CloudWatch 2026-12-20T02:24:54.839000+00:00 {"orderId": "W305-20261220020644-FAULT", "messageId": "614c1a20-3872-495c-82f1-4b6494156e33", "runId": "W305-20261220020644", "attempt": 1, "requestId": "b0c0457b-95f3-5422-849d-26daab52f0c1", "batchSize": 2, "outcome": "FAILED", "errorType": "SimulatedPersistentError", "processingCount": null}
+CloudWatch 2026-12-20T02:24:54.873000+00:00 {"orderId": "W305-20261220020644-OK2", "messageId": "7063c6b6-c353-43ef-89a5-14b2f3ae23b0", "runId": "W305-20261220020644", "attempt": 1, "requestId": "3965e00b-b640-5b7a-ba27-83aa88e1121b", "batchSize": 1, "outcome": "SUCCESS", "errorType": null, "processingCount": 1}
+Traceback (most recent call last):
+  File "/home/cloudshell-user/test_partial_batch_tc12.py", line 530, in <module>
+    main()
+    ~~~~^^
+  File "/home/cloudshell-user/test_partial_batch_tc12.py", line 526, in main
+    run_tc12(args, ctx)
+    ~~~~~~~~^^^^^^^^^^^
+  File "/home/cloudshell-user/test_partial_batch_tc12.py", line 413, in run_tc12
+    shared_invocation = verify_same_invocation(rows, orders)
+  File "/home/cloudshell-user/test_partial_batch_tc12.py", line 140, in verify_same_invocation
+    require(bsize >= 3,
+    ~~~~~~~^^^^^^^^^^^^
+            f"TC12 CHƯA ĐẠT (BATCH BỊ CHIA TÁCH): {oid} chạy với batchSize={bsize} < 3; không kết luận PASS")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cloudshell-user/test_partial_batch_tc12.py", line 32, in require
+    raise RuntimeError(message)
+RuntimeError: TC12 CHƯA ĐẠT (BATCH BỊ CHIA TÁCH): W305-20261220020644-OK1 chạy với batchSize=2 < 3; không kết luận PASS
+Exit code: 1

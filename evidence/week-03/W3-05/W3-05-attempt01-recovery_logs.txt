@@ -1,0 +1,169 @@
+=== W3-05 ATTEMPT 01 RECOVERY VERIFICATION ===
+Sun Dec 20 02:03:36 AM UTC 2026
+Run ID: W305-20261220012601
+=== VERIFY CURRENT REDRIVE TASK ===
+[
+  {
+    "Status": "COMPLETED",
+    "SourceArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-dlq",
+    "DestinationArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-queue",
+    "MaxNumberOfMessagesPerSecond": 1,
+    "ApproximateNumberOfMessagesMoved": 1,
+    "ApproximateNumberOfMessagesToMove": 1,
+    "StartedTimestamp": 1797732148798
+  }
+]
+true
+=== VERIFY RECOVERED ORDERS ===
+Order: W305-20261220012601-OK1
+{
+    "Item": {
+        "quantity": {
+            "N": "2"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "orderId": {
+            "S": "W305-20261220012601-OK1"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "processedAt": {
+            "S": "2026-12-20T01:40:34.551Z"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "payloadFingerprint": {
+            "S": "48be01f012ec28f37710e31a38e97725601ddfcc12d40a6d3bdcca9f01b678fc"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+true
+Order: W305-20261220012601-OK2
+{
+    "Item": {
+        "quantity": {
+            "N": "1"
+        },
+        "totalAmount": {
+            "N": "200000"
+        },
+        "orderId": {
+            "S": "W305-20261220012601-OK2"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "200000"
+        },
+        "processedAt": {
+            "S": "2026-12-20T01:40:34.512Z"
+        },
+        "productId": {
+            "S": "PROD-002"
+        },
+        "payloadFingerprint": {
+            "S": "07556d4d01872eb6a6deee1136ebac6b5a2c40c6b35143079d635258443e559d"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+true
+Order: W305-20261220012601-FAULT
+{
+    "Item": {
+        "quantity": {
+            "N": "2"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "orderId": {
+            "S": "W305-20261220012601-FAULT"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "processedAt": {
+            "S": "2026-12-20T02:02:30.074Z"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "payloadFingerprint": {
+            "S": "8b9e94c248b7f61a07efaabb4186bac785db807cbef0667ace17972dec88faf7"
+        }
+    },
+    "ConsumedCapacity": {
+        "TableName": "lambda-powertools-baseline-orders",
+        "CapacityUnits": 1.0
+    }
+}
+true
+=== VERIFY QUEUES EMPTY ===
+Verification round: 1
+Queue: lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+true
+Queue: lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+true
+Verification round: 2
+Queue: lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+true
+Queue: lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0"
+    }
+}
+true
+=== W3-05 ATTEMPT 01 RECOVERY PASS ===
+Exit code: 0

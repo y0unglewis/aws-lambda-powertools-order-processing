@@ -1,0 +1,17 @@
+Time: 2026-12-20T00:19:36.530452+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: 30923d74de82d2fa33f41138553d6c0b14b82a51
+Run ID: W304-20261219235920
+Phase: TC11
+Mode: PREFLIGHT: chỉ đọc
+CodeSHA256: 0yyCRSdm1edPksQEsfdcONYpLbDaWJGxnHCuhb6ICO8=
+Mapping: 102e1ffb-a393-4298-a876-27c6c3d2f155 Enabled
+VisibilityTimeout: 60 maxReceiveCount: 5
+BatchSize: 5 FunctionResponseTypes: []
+Fault mode: off; target cleared
+Orders initial {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ initial {'ApproximateNumberOfMessages': 1, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ scope verified: {"messageId": "9fd1c8b7-2c0e-4d7f-85c4-2cf6fa046d7a", "orderId": "W304-20261219235920-FAULT"}
+TC11 PREFLIGHT PASS — đã xác minh phạm vi 1 message trong DLQ, chưa redrive
+Exit code: 0
