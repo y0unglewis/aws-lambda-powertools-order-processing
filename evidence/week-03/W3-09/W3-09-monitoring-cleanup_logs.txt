@@ -1,0 +1,12 @@
+
+UTC: Mon Dec 21 03:57:51 AM UTC 2026
+Account: 507796976785
+Region: us-east-1
+Time: 2026-12-21T03:57:51.465548+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: 7e5d551221375512fb0f93d0546c6daf39f3c794
+Phase: CLEANUP
+Apply: True
+W3-08 CLEANUP PASS — chỉ xóa tài nguyên monitoring W3-08
+Exit code: 0

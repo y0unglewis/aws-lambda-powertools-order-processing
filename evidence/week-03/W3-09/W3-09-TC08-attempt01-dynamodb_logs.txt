@@ -1,0 +1,36 @@
+
+UTC: Mon Dec 21 03:08:35 AM UTC 2026
+Account: 507796976785
+Region: us-east-1
+{
+    "Item": {
+        "quantity": {
+            "N": "2"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "orderId": {
+            "S": "W309-20261221030258-FAULT"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "processedAt": {
+            "S": "2026-12-21T03:03:26.849Z"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "payloadFingerprint": {
+            "S": "20936bb81a66aaca266a48d2c0b98572555a73a5f224a61fd1722a4082ef5c70"
+        }
+    }
+}
+Exit code: 0

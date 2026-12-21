@@ -1,0 +1,13 @@
+
+UTC: Mon Dec 21 03:57:44 AM UTC 2026
+Account: 507796976785
+Region: us-east-1
+Time: 2026-12-21T03:57:45.301721+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: 7e5d551221375512fb0f93d0546c6daf39f3c794
+Phase: CLEANUP
+Apply: False
+CLEANUP DRY-RUN: {"manifestStatus": "COMPLETE", "deleteDashboard": "lambda-powertools-order-processing-monitoring", "deleteAlarms": ["lambda-powertools-order-processing-dlq-messages-alarm", "lambda-powertools-order-processing-lambda-errors-alarm"], "untouched": ["lambda-powertools-baseline-consumer", "lambda-powertools-baseline-api", "lambda-powertools-baseline-queue", "lambda-powertools-baseline-dlq", "lambda-powertools-baseline-orders", "lambda-powertools-improved-idempotency"]}
+W3-08 CLEANUP DRY-RUN — chưa xóa tài nguyên (cần --apply)
+Exit code: 0

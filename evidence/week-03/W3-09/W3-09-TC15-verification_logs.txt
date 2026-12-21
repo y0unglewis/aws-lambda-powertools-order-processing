@@ -1,0 +1,73 @@
+
+UTC: Mon Dec 21 03:36:40 AM UTC 2026
+Account: 507796976785
+Region: us-east-1
+Time: 2026-12-21T03:36:40.847386+00:00
+Account ID: 507796976785
+Region: us-east-1
+Run ID: W309-20261221033144
+Git SHA: 58699ad6a7c21e202bcd7d9333a3ae352ad00b33
+Case: TC15
+Phase: VERIFY
+Apply: False
+{
+  "checks": {
+    "ownership": "PASS",
+    "logGroupOwnership": "PASS",
+    "concurrency": {
+      "accountConcurrentExecutions": 400,
+      "accountUnreservedConcurrentExecutions": 393,
+      "totalReserved": 7,
+      "apiReserved": 2,
+      "consumerReserved": 5,
+      "projectReserved": 7,
+      "otherFunctionsReserved": 0,
+      "projectedTotal": 7,
+      "limit": 10
+    },
+    "apiGateway": {
+      "tls": true,
+      "burst": 10,
+      "rate": 5.0,
+      "routeOverrides": [],
+      "throttlingConfigStatus": "EXPLICIT_CONFIGURED",
+      "liveThrottling429Test": "NOT_RUN"
+    },
+    "secretScan": {
+      "status": "PASS",
+      "scannedFiles": 209,
+      "scannedZips": 2,
+      "scannedZipMembers": 7812,
+      "missingRequiredDirs": [],
+      "missingRequiredFiles": [],
+      "incompleteReasons": [],
+      "gitEnumeration": "UNAVAILABLE"
+    }
+  },
+  "totalReservedConcurrency": 7,
+  "labMaxConcurrency": 10,
+  "findings": [],
+  "warnings": [
+    "Log group /aws/lambda/lambda-powertools-baseline-api chưa đặt retentionInDays (giữ nguyên để bảo toàn evidence lịch sử)",
+    "Log group /aws/lambda/lambda-powertools-baseline-consumer chưa đặt retentionInDays (giữ nguyên để bảo toàn evidence lịch sử)"
+  ],
+  "secretScan": {
+    "status": "PASS",
+    "scannedFiles": 209,
+    "scannedZips": 2,
+    "scannedZipMembers": 7812,
+    "missingRequiredDirs": [],
+    "missingRequiredFiles": [],
+    "incompleteReasons": [],
+    "gitEnumeration": "UNAVAILABLE",
+    "hits": []
+  },
+  "secretScanHits": [],
+  "iamPassRoleRequirement": "Tạo/cập nhật Lambda cần quyền iam:PassRole cho arn:aws:iam::507796976785:role/LabRole; script không tạo/sửa IAM user/role/policy và chỉ xác minh thực tế khi chạy phase deploy.",
+  "labRoleLeastPrivilegeLimitation": "AWS Learner Lab chỉ cho phép sử dụng LabRole dùng chung và cấm tạo/sửa IAM user/role/policy. Do đó API Lambda và Consumer Lambda không thể tách hai execution role least-privilege riêng biệt cho từng bảng/queue; rủi ro được giảm thiểu bằng xác thực AWS_IAM trên HTTP API, chặn Function URL, validate input/config, conditional write và giới hạn concurrency.",
+  "liveThrottling429Test": "NOT_RUN"
+}
+W3-09 SECURITY AUDIT PASS — chỉ đọc; kiểm tra cấu hình throttling PASS, live 429 test NOT_RUN
+TC15 correlation: {"orderId": "W309-20261221033144-E2E", "initialMessageId": "eab4bbcb-f8b2-4818-862c-e76381375efb", "initialRequestId": "61d3afbe-8df4-5ad0-a79e-cc1c1207cfac", "duplicateMessageId": "4e50985a-cbca-4c17-8343-20bc6c509f82", "duplicateRequestId": "5f9a7c2a-f647-5805-ba1f-1f8869b476ef", "conflictRequestId": "974e01c6-d57a-4a86-9607-5af089f92029", "conflictLogSource": "tail", "conflictVerificationMode": "nested_record_errors_verified", "conflictNestedRecordErrorsPresent": true, "conflictNestedRecordErrorsVerified": true, "conflictNestedRecordErrorsSource": "runtime_log", "emfMetricsObserved": ["DuplicateOrders", "OrderConflicts", "OrderErrors", "OrderRetries", "OrdersProcessed", "OrdersReceived", "ProcessingDuration"], "emfLogStreams": ["2026/12/21/[$LATEST]de604815106f4f6c9d3ea57bd5df4538"], "queues": {"source": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "dlq": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}}, "throttlingConfigStatus": "EXPLICIT_CONFIGURED", "liveThrottling429Test": "NOT_RUN"}
+W3-09 TC15 VERIFY PASS — tích hợp đầy đủ, bảo mật và cấu hình cuối phiên hợp lệ (live 429 test: NOT_RUN)
+Exit code: 0

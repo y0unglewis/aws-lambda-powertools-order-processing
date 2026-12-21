@@ -184,3 +184,35 @@
 **Phần em đã sửa và hoàn thiện:** Trực tiếp chạy lệnh trên AWS CloudShell/PowerShell, xác minh từng trạng thái thực tế trên Console, xử lý lỗi Git SHA ở preflight attempt 01, thu thập minh chứng gốc và kiểm chứng lại kết quả trước khi tổng hợp báo cáo.
 
 **Minh chứng:** [Issue #25](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/25), commit `7e5d551`, `evidence/week-03/W3-08/`.
+
+## AI-11 — W3-09
+
+- **Công cụ AI:** Google Antigravity
+- **Phiên bản/model:** Gemini Neon Medium, Gemini Neon High
+- **Trạng thái:** APPROVED (ngày duyệt: 21/12/2026)
+
+**Prompt đã dùng:** Triển khai W3-09, bổ sung các script kiểm tra bảo mật, triển khai, kiểm thử và cleanup hệ thống Improved. Hoàn thiện TC05, TC08 và TC15, khắc phục các lỗi phát sinh trong quá trình review và thực nghiệm AWS. Kiểm tra minh chứng, cập nhật tài liệu và worklog.
+
+**Nội dung AI tạo ra:**
+
+- Triển khai chế độ `post_write_crash` (`src/config/fault-injection.ts`, `src/handlers/consumer.handler.ts`) và unit tests (`tests/unit/fault-injection.test.cjs`, `tests/unit/consumer.handler.test.cjs`).
+- Xây dựng và hoàn thiện `scripts/improved_aws.py`, `scripts/test_w3_09_integration.py`, bộ mock regression tests (`tests/test_improved_aws.py`, `tests/test_w3_09_integration.py`) và cấu hình CI (`.github/workflows/ci.yml`), bao gồm 3 hotfix thực nghiệm (`5e301acf`, `3e549cab`, `58699ad6`).
+- Kiểm tra độc lập gói minh chứng, rà soát quyền riêng tư (tách 46 tệp chứa email phiên Lab về backup riêng tư, giữ 58 tệp công khai sạch PII), cập nhật `docs/knowledge/W3-09-Security-Integration.md`, `evidence/week-03/W3-09/README.md`, `README.md`, `docs/worklogs/week-03-y0unglewis.md` và `docs/worklogs/SUMMARY.md`.
+
+**Phần em đã sửa và hoàn thiện:** Em trực tiếp đóng gói source, upload artifacts lên CloudShell, thực nghiệm các test case trên AWS Learner Lab, cung cấp log và ảnh khi phát sinh lỗi để yêu cầu điều chỉnh. Sau khi kiểm thử, em thực hiện sao lưu minh chứng, cleanup tài nguyên và xác nhận thời gian thực hiện.
+
+**Minh chứng:** [Issue #26](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/26), commits `dd81db9`..`58699ad`, `evidence/week-03/W3-09/README.md`.
+
+## AI-12 — W3-09
+
+- **Công cụ AI:** OpenAI ChatGPT
+- **Phiên bản/model:** GPT-6.2 Medium, GPT-6.2 High
+- **Trạng thái:** APPROVED (ngày duyệt: 21/12/2026)
+
+**Prompt đã dùng:** Review mã nguồn W3-09, hướng dẫn thực nghiệm trên AWS Learner Lab, phân tích các lỗi phát sinh trong quá trình kiểm thử TC05, TC08 và TC15. Kiểm tra kết quả thực nghiệm, hướng dẫn thu thập minh chứng, sao lưu, cleanup và hoàn thiện tài liệu.
+
+**Nội dung AI tạo ra:** Hỗ trợ review độc lập mã nguồn W3-09, hướng dẫn thực nghiệm trên AWS Learner Lab (preflight, log migration, deploy/redeploy, TC05, TC08, TC15, security audit, sao lưu trước cleanup và full cleanup), phân tích lỗi thực nghiệm và kiểm kê ban đầu bộ minh chứng.
+
+**Phần em đã sửa và hoàn thiện:** Em trực tiếp thực hiện các lệnh trên PowerShell và AWS CloudShell, kiểm tra kết quả từng bước, thu thập log và ảnh thực tế. Em lưu trữ các gói minh chứng, thực hiện cleanup tài nguyên và cung cấp kết quả để đối chiếu trước khi hoàn thiện repository.
+
+**Minh chứng:** [Issue #26](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/26), `evidence/week-03/W3-09/README.md`.

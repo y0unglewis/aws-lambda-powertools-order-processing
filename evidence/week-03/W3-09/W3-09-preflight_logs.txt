@@ -1,0 +1,17 @@
+
+UTC: Mon Dec 21 02:34:46 AM UTC 2026
+Account: 507796976785
+Region: us-east-1
+Time: 2026-12-21T02:34:47.216825+00:00
+Account ID: 507796976785
+Region: us-east-1
+Prefix: lambda-powertools-baseline
+Phase: PREFLIGHT
+Git SHA: 5e301acfc3c7a70709615d89b687a5208461855b
+Apply: False
+Existing resources: {"orders_table": true, "idempotency_table": true, "queue": true, "dlq": true, "api_fn": true, "consumer_fn": true, "http_api": true, "log_groups": ["/aws/lambda/lambda-powertools-baseline-api", "/aws/lambda/lambda-powertools-baseline-consumer"], "dashboard": true, "alarms": ["lambda-powertools-order-processing-dlq-messages-alarm", "lambda-powertools-order-processing-lambda-errors-alarm"]}
+Untagged legacy log groups (cần migrate-logs): ["/aws/lambda/lambda-powertools-baseline-api", "/aws/lambda/lambda-powertools-baseline-consumer"]
+Artifacts verified: {"api": {"path": "/home/cloudshell-user/w3-09-hotfix-5e301acfc3c7/artifacts/improved/improved-api.zip", "bytes": 3820209, "sha256Base64": "FLxO0GVHl8p6FQ/zzYTvP6ljaFrfZpygrrSyq5fEfQQ="}, "consumer": {"path": "/home/cloudshell-user/w3-09-hotfix-5e301acfc3c7/artifacts/improved/improved-consumer.zip", "bytes": 3820214, "sha256Base64": "L+udhldxvs8zi7dG+y4MMa0D5IVnEdDAIxKT/RwTxmA="}}
+Guards: {"phase": "deploy", "mappings": ["102e1ffb-a393-4298-a876-27c6c3d2f155"], "concurrency": {"accountConcurrentExecutions": 400, "accountUnreservedConcurrentExecutions": 393, "totalReserved": 7, "apiReserved": 2, "consumerReserved": 5, "projectReserved": 7, "otherFunctionsReserved": 0, "projectedTotal": 7, "limit": 10}, "reservedConcurrencyAfterDeploy": 7, "sourceQueue": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "dlqInformational": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}}
+W3-09 PREFLIGHT PASS — chỉ đọc, không va chạm tài nguyên lạ
+Exit code: 0

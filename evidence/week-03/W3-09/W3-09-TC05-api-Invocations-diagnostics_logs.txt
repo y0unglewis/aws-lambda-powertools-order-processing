@@ -1,0 +1,15 @@
+
+UTC: Mon Dec 21 02:46:28 AM UTC 2026
+Account: 507796976785
+Region: us-east-1
+{
+    "Label": "Invocations",
+    "Datapoints": [
+        {
+            "Timestamp": "2026-12-21T02:44:00+00:00",
+            "Sum": 2.0,
+            "Unit": "Count"
+        }
+    ]
+}
+Exit code: 0

@@ -1,0 +1,16 @@
+
+UTC: Mon Dec 21 03:03:07 AM UTC 2026
+Account: 507796976785
+Region: us-east-1
+Time: 2026-12-21T03:03:07.962282+00:00
+Account ID: 507796976785
+Region: us-east-1
+Run ID: W309-20261221030258
+Git SHA: 3e549cab110327a45b03eca96249e334adcddc0a
+Case: TC08
+Phase: RUN
+Apply: True
+TC08 submitted order and executed mandatory post-retry conflict check
+Saved manifest: /home/cloudshell-user/w3-09-state-20261221022138/tc08-W309-20261221030258.json
+W3-09 TC08 RUN PASS — tiếp tục chạy --phase verify để đối chiếu
+Exit code: 0
