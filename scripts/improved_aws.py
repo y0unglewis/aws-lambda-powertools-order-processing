@@ -737,16 +737,78 @@ def assert_queue_stably_empty(sqs, url, label, sleep_fn=time.sleep, checks=2, in
     return counts
 
 
-def compute_other_reserved(ctx, names):
-    own = {names["api_fn"], names["consumer_fn"]}
-    total = 0
-    for fn in list_pages("lambda:ListFunctions", ctx["lam"], "list_functions", "Functions"):
-        if fn["FunctionName"] in own:
+def _is_non_negative_int(val):
+    return type(val) is int and val >= 0
+
+
+def _fn_is_owned(ctx, fn):
+    tags = fn.get("Tags")
+    if tags is None:
+        tags = call_aws("lambda:ListTags", ctx["lam"].list_tags,
+                        Resource=fn["Configuration"]["FunctionArn"]).get("Tags", {})
+    return owned(tags)
+
+
+def compute_account_concurrency(ctx, inv, names):
+    """Tính reserved concurrency toàn account bằng lambda:GetAccountSettings.
+
+    Không duyệt toàn bộ Lambda (tránh truy vấn RoleCreationFunction bị Learner Lab Pvoclabs1
+    từ chối quyền). Chỉ gọi lambda:GetFunctionConcurrency trực tiếp cho API Lambda và Consumer
+    Lambda thuộc project đã xác minh ownership.
+    """
+    lam = ctx["lam"]
+    settings = call_aws("lambda:GetAccountSettings", lam.get_account_settings)
+    require(isinstance(settings, dict) and isinstance(settings.get("AccountLimit"), dict),
+            f"Dữ liệu lambda:GetAccountSettings không hợp lệ (thiếu AccountLimit): {settings}")
+    limit = settings["AccountLimit"]
+    concurrent = limit.get("ConcurrentExecutions")
+    unreserved = limit.get("UnreservedConcurrentExecutions")
+    require(
+        _is_non_negative_int(concurrent) and _is_non_negative_int(unreserved),
+        f"Dữ liệu lambda:GetAccountSettings không hợp lệ (ConcurrentExecutions={concurrent!r}, "
+        f"UnreservedConcurrentExecutions={unreserved!r})",
+    )
+    require(
+        unreserved <= concurrent,
+        f"Dữ liệu lambda:GetAccountSettings không nhất quán: "
+        f"UnreservedConcurrentExecutions ({unreserved}) > ConcurrentExecutions ({concurrent})",
+    )
+    total_reserved = concurrent - unreserved
+
+    fn_reserved = {"api_fn": None, "consumer_fn": None}
+    project_reserved = 0
+    for key, label in (("api_fn", names["api_fn"]), ("consumer_fn", names["consumer_fn"])):
+        fn = inv.get(key)
+        if not fn:
             continue
-        conc = call_aws("lambda:GetFunctionConcurrency", ctx["lam"].get_function_concurrency,
-                        FunctionName=fn["FunctionName"])
-        total += conc.get("ReservedConcurrentExecutions") or 0
-    return total
+        require(_fn_is_owned(ctx, fn),
+                f"Không được gọi lambda:GetFunctionConcurrency cho Lambda chưa xác minh ownership: {label}")
+        res = call_aws("lambda:GetFunctionConcurrency", lam.get_function_concurrency, FunctionName=label)
+        require(isinstance(res, dict), f"Dữ liệu lambda:GetFunctionConcurrency không hợp lệ cho {label}")
+        val = res.get("ReservedConcurrentExecutions")
+        if val is not None:
+            require(_is_non_negative_int(val),
+                    f"ReservedConcurrentExecutions không hợp lệ cho {label}: {val!r}")
+            project_reserved += val
+        fn_reserved[key] = val
+
+    other_reserved = total_reserved - project_reserved
+    require(
+        other_reserved >= 0,
+        f"Dữ liệu concurrency không nhất quán: totalReserved ({total_reserved}) < projectReserved ({project_reserved})",
+    )
+    projected_total = other_reserved + API_CONCURRENCY + CONSUMER_CONCURRENCY
+    return {
+        "accountConcurrentExecutions": concurrent,
+        "accountUnreservedConcurrentExecutions": unreserved,
+        "totalReserved": total_reserved,
+        "apiReserved": fn_reserved["api_fn"],
+        "consumerReserved": fn_reserved["consumer_fn"],
+        "projectReserved": project_reserved,
+        "otherFunctionsReserved": other_reserved,
+        "projectedTotal": projected_total,
+        "limit": LAB_MAX_CONCURRENCY,
+    }
 
 
 def assert_pre_mutation_guards(args, ctx, inv, sleep_fn=time.sleep, phase="deploy"):
@@ -778,12 +840,15 @@ def assert_pre_mutation_guards(args, ctx, inv, sleep_fn=time.sleep, phase="deplo
         require(all(url == inv["queue_url"] for url in sources), "DLQ có source queue ngoài project")
 
     if phase == "deploy":
-        others = compute_other_reserved(ctx, names)
-        total = others + API_CONCURRENCY + CONSUMER_CONCURRENCY
-        require(total <= LAB_MAX_CONCURRENCY,
-                f"Tổng reserved concurrency sau deploy {total} vượt giới hạn Learner Lab {LAB_MAX_CONCURRENCY} "
-                f"(các function khác đang giữ {others})")
-        report["reservedConcurrencyAfterDeploy"] = total
+        conc = compute_account_concurrency(ctx, inv, names)
+        require(
+            conc["projectedTotal"] <= LAB_MAX_CONCURRENCY,
+            f"Tổng reserved concurrency dự kiến sau deploy {conc['projectedTotal']} vượt giới hạn Learner Lab "
+            f"{LAB_MAX_CONCURRENCY} (totalReserved={conc['totalReserved']}, projectReserved={conc['projectReserved']}, "
+            f"otherReserved={conc['otherFunctionsReserved']})",
+        )
+        report["concurrency"] = conc
+        report["reservedConcurrencyAfterDeploy"] = conc["projectedTotal"]
         if inv["queue_url"]:
             report["sourceQueue"] = assert_queue_stably_empty(ctx["sqs"], inv["queue_url"], "Source queue", sleep_fn)
         if inv["dlq_url"]:
@@ -889,7 +954,8 @@ def evaluate_stack(args, ctx, inv, expected_mapping_state=None):
 
     # Lambda
     expected_hashes = {"api_fn": _opt(args, "api_zip_sha256_base64"), "consumer_fn": _opt(args, "consumer_zip_sha256_base64")}
-    total_reserved = 0
+    conc = compute_account_concurrency(ctx, inv, names)
+    reserved_by_key = {"api_fn": conc["apiReserved"], "consumer_fn": conc["consumerReserved"]}
     for key, label, expected_conc in (("api_fn", names["api_fn"], API_CONCURRENCY),
                                       ("consumer_fn", names["consumer_fn"], CONSUMER_CONCURRENCY)):
         fn = inv[key]
@@ -907,17 +973,18 @@ def evaluate_stack(args, ctx, inv, expected_mapping_state=None):
             findings.append(f"CodeSha256 của {label} không khớp artifact: {cfg.get('CodeSha256')} != {expected_hashes[key]}")
         if call_optional("lambda:GetFunctionUrlConfig", lam.get_function_url_config, FunctionName=label) is not None:
             findings.append(f"Lambda {label} đang bật Function URL ngoài thiết kế")
-        reserved = call_aws("lambda:GetFunctionConcurrency", lam.get_function_concurrency,
-                            FunctionName=label).get("ReservedConcurrentExecutions")
+        reserved = reserved_by_key[key]
         if reserved != expected_conc:
             findings.append(f"Lambda {label} reserved concurrency {reserved} != {expected_conc}")
-        if isinstance(reserved, int):
-            total_reserved += reserved
-    others = compute_other_reserved(ctx, names) if (inv["api_fn"] or inv["consumer_fn"]) else 0
-    checks["concurrency"] = {"projectReserved": total_reserved, "otherFunctionsReserved": others,
-                             "total": total_reserved + others, "limit": LAB_MAX_CONCURRENCY}
-    if total_reserved + others > LAB_MAX_CONCURRENCY:
-        findings.append(f"Tổng reserved concurrency {total_reserved + others} vượt giới hạn Learner Lab {LAB_MAX_CONCURRENCY}")
+    checks["concurrency"] = conc
+    if conc["totalReserved"] > LAB_MAX_CONCURRENCY:
+        findings.append(f"Tổng reserved concurrency hiện tại {conc['totalReserved']} vượt giới hạn Learner Lab {LAB_MAX_CONCURRENCY}")
+    if conc["projectedTotal"] > LAB_MAX_CONCURRENCY:
+        findings.append(
+            f"Tổng reserved concurrency dự kiến {conc['projectedTotal']} "
+            f"(otherReserved={conc['otherFunctionsReserved']} + {API_CONCURRENCY} + {CONSUMER_CONCURRENCY}) "
+            f"vượt giới hạn Learner Lab {LAB_MAX_CONCURRENCY}"
+        )
 
     queue_url = inv["queue_url"]
     if inv["api_fn"]:
@@ -1030,7 +1097,7 @@ def evaluate_stack(args, ctx, inv, expected_mapping_state=None):
             monitoring.validate_alarm_config(alarm, spec, {t["Key"]: t["Value"] for t in tag_list})
         except RuntimeError as exc:
             findings.append(f"Alarm sai cấu hình: {exc}")
-    return findings, warnings, checks, total_reserved + others
+    return findings, warnings, checks, conc["totalReserved"]
 
 
 def run_preflight(args, ctx, sleep_fn=time.sleep):

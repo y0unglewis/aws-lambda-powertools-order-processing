@@ -116,6 +116,9 @@ class FakeImprovedAWS:
         self.functions = {}
         self.function_tags = {}
         self.concurrency = {}
+        self.account_concurrent_limit = 1000
+        self.account_settings_override = None
+        self.concurrency_queries = []
         self.function_urls = {}
         self.policies = {}
         self.mappings = {}
@@ -394,7 +397,22 @@ class FakeImprovedAWS:
                     raise make_error("ResourceNotFoundException")
                 return parent.function_urls[FunctionName]
 
+            def get_account_settings(self):
+                parent._maybe_error("get_account_settings")
+                if parent.account_settings_override is not None:
+                    return parent.account_settings_override
+                total_res = sum(v for v in parent.concurrency.values() if type(v) is int)
+                return {
+                    "AccountLimit": {
+                        "ConcurrentExecutions": parent.account_concurrent_limit,
+                        "UnreservedConcurrentExecutions": parent.account_concurrent_limit - total_res,
+                    }
+                }
+
             def get_function_concurrency(self, FunctionName):
+                parent.concurrency_queries.append(FunctionName)
+                if FunctionName == "RoleCreationFunction":
+                    raise make_error("AccessDeniedException", "Explicit deny by Pvoclabs1 on RoleCreationFunction")
                 val = parent.concurrency.get(FunctionName)
                 return {"ReservedConcurrentExecutions": val} if val is not None else {}
 
@@ -1108,6 +1126,96 @@ class ImprovedAwsTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, "không nhất quán"):
                     mod.run_cleanup(c_drift, mod.create_clients(c_drift, session=aws2.session()), sleep_fn=lambda _: None)
             self.assertEqual(aws2.mutations, [])
+
+    def test_concurrency_uses_get_account_settings_never_queries_role_creation_and_validates_data(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, art, api_sha, con_sha = seed_fake_repo(tmp)
+            aws = FakeImprovedAWS()
+            aws.seed_full_stack(api_sha=api_sha, con_sha=con_sha)
+            # Giả lập RoleCreationFunction của AWS Learner Lab (bị Pvoclabs1 explicit deny GetFunctionConcurrency).
+            aws.functions["RoleCreationFunction"] = {
+                "Configuration": {
+                    "FunctionName": "RoleCreationFunction",
+                    "FunctionArn": f"arn:aws:lambda:{REGION}:{ACCOUNT}:function:RoleCreationFunction",
+                },
+                "Tags": {},
+            }
+            aws.concurrency["RoleCreationFunction"] = 0
+
+            # 1) preflight, verify và security-audit chỉ truy vấn API & Consumer, KHÔNG chạm RoleCreationFunction.
+            for phase in ("preflight", "verify", "security-audit"):
+                aws.concurrency_queries.clear()
+                args = make_args(
+                    phase, apply=False, repo_root=str(root), artifacts=str(art),
+                    api_zip_sha256_base64=api_sha, consumer_zip_sha256_base64=con_sha,
+                )
+                with redirect_stdout(io.StringIO()):
+                    ctx = mod.create_clients(args, session=aws.session())
+                    if phase == "preflight":
+                        mod.run_preflight(args, ctx, sleep_fn=lambda _: None)
+                    elif phase == "verify":
+                        mod.run_verify(args, ctx)
+                    else:
+                        report = mod.run_security_audit(args, ctx)
+                        self.assertEqual(report["checks"]["concurrency"]["otherFunctionsReserved"], 0)
+                        self.assertEqual(report["checks"]["concurrency"]["projectedTotal"], 7)
+                self.assertEqual(aws.concurrency_queries, [NAMES["api_fn"], NAMES["consumer_fn"]])
+                self.assertNotIn("RoleCreationFunction", aws.concurrency_queries)
+
+            # 2) otherReserved = 4 => projectedTotal = 4 + 2 + 5 = 11 > 10 -> FAIL cả preflight lẫn verify/security-audit.
+            aws.concurrency["RoleCreationFunction"] = 4
+            for phase in ("preflight", "verify", "security-audit"):
+                args = make_args(
+                    phase, apply=False, repo_root=str(root), artifacts=str(art),
+                    api_zip_sha256_base64=api_sha, consumer_zip_sha256_base64=con_sha,
+                )
+                with redirect_stdout(io.StringIO()):
+                    ctx = mod.create_clients(args, session=aws.session())
+                    with self.assertRaises(RuntimeError):
+                        if phase == "preflight":
+                            mod.run_preflight(args, ctx, sleep_fn=lambda _: None)
+                        elif phase == "verify":
+                            mod.run_verify(args, ctx)
+                        else:
+                            mod.run_security_audit(args, ctx)
+
+            # 3) GetAccountSettings bị AccessDenied -> báo BLOCKED, KHÔNG giả định reserved = 0.
+            aws_denied = FakeImprovedAWS(error_on="get_account_settings", error_code="AccessDeniedException")
+            aws_denied.seed_full_stack(api_sha=api_sha, con_sha=con_sha)
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                args = make_args("preflight", apply=False, artifacts=str(art),
+                                 api_zip_sha256_base64=api_sha, consumer_zip_sha256_base64=con_sha)
+                with self.assertRaises(mod.ImprovedAwsAccessDeniedError):
+                    mod.run_preflight(args, mod.create_clients(args, session=aws_denied.session()), sleep_fn=lambda _: None)
+            self.assertIn("W3-09 BLOCKED (Learner Lab)", buf.getvalue())
+            self.assertIn("lambda:GetAccountSettings", buf.getvalue())
+
+            # 4) Kiểu dữ liệu sai, giá trị âm, hoặc không nhất quán -> từ chối rõ ràng.
+            aws_bad = FakeImprovedAWS()
+            aws_bad.seed_full_stack(api_sha=api_sha, con_sha=con_sha)
+            bad_payloads = [
+                {"AccountLimit": {"ConcurrentExecutions": True, "UnreservedConcurrentExecutions": 0}},
+                {"AccountLimit": {"ConcurrentExecutions": "1000", "UnreservedConcurrentExecutions": 993}},
+                {"AccountLimit": {"ConcurrentExecutions": -1, "UnreservedConcurrentExecutions": 0}},
+                {"AccountLimit": {"ConcurrentExecutions": 100, "UnreservedConcurrentExecutions": 101}},
+                # totalReserved = 5 < projectReserved = 7 -> không nhất quán.
+                {"AccountLimit": {"ConcurrentExecutions": 100, "UnreservedConcurrentExecutions": 95}},
+            ]
+            for payload in bad_payloads:
+                aws_bad.account_settings_override = payload
+                args = make_args("preflight", apply=False, artifacts=str(art),
+                                 api_zip_sha256_base64=api_sha, consumer_zip_sha256_base64=con_sha)
+                with redirect_stdout(io.StringIO()):
+                    with self.assertRaises(RuntimeError):
+                        mod.run_preflight(args, mod.create_clients(args, session=aws_bad.session()), sleep_fn=lambda _: None)
+
+            # 5) ReservedConcurrentExecutions của project function âm hoặc sai kiểu -> từ chối.
+            aws_bad.account_settings_override = None
+            aws_bad.concurrency[NAMES["api_fn"]] = -1
+            with redirect_stdout(io.StringIO()):
+                with self.assertRaisesRegex(RuntimeError, "ReservedConcurrentExecutions không hợp lệ"):
+                    mod.run_preflight(args, mod.create_clients(args, session=aws_bad.session()), sleep_fn=lambda _: None)
 
     def test_distinguishes_access_denied_from_other_api_errors(self):
         aws_other = FakeImprovedAWS(error_on="create_table", error_code="ServiceUnavailable")
