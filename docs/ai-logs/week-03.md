@@ -146,7 +146,7 @@
 - Hướng dẫn kiểm tra biểu đồ CloudWatch, thu thập minh chứng và khôi phục cấu hình.
 - Phân tích kết quả kiểm thử, hạn chế và đề xuất nội dung báo cáo.
 
-**Phần em đã sửa và hoàn thiện:** Trực tiếp thực hiện các lệnh trên PowerShell và AWS CloudShell; xác minh checksum của artifact; triển khai và kiểm thử 10 message gồm 7 đơn hàng riêng biệt và 3 message trùng lặp; đối chiếu Structured Logs, EMF và CloudWatch Metrics. Thực hiện khôi phục cấu hình cuối phiên, thu thập 10 ảnh và 5 file log, kiểm tra kết quả và xác nhận thời gian thực tế 50 phút.
+**Phần em đã sửa và hoàn thiện:** Trực tiếp thực hiện các lệnh trên PowerShell và AWS CloudShell; xác minh checksum của artifact; triển khai và kiểm thử 10 message gồm 7 đơn hàng riêng biệt và 3 message trùng lặp; đối chiếu Structured Logs, EMF và CloudWatch Metrics. Thực hiện khôi phục cấu hình cuối phiên, thu thập 10 ảnh và 5 file log, kiểm tra kết quả và xác nhận thời gian thực tế 60 phút.
 
 **Minh chứng:** [Issue #24](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/24), commit `a4cdbc6`, `evidence/week-03/W3-07/`.
 
@@ -206,7 +206,7 @@
 ## AI-12 — W3-09
 
 - **Công cụ AI:** OpenAI ChatGPT
-- **Phiên bản/model:** GPT-6.2 Medium, GPT-6.2 High
+- **Phiên bản/model:** GPT-6.2 Sol Medium, GPT-6.2 Sol High
 - **Trạng thái:** APPROVED (ngày duyệt: 21/12/2026)
 
 **Prompt đã dùng:** Review mã nguồn W3-09, hướng dẫn thực nghiệm trên AWS Learner Lab, phân tích các lỗi phát sinh trong quá trình kiểm thử TC05, TC08 và TC15. Kiểm tra kết quả thực nghiệm, hướng dẫn thu thập minh chứng, sao lưu, cleanup và hoàn thiện tài liệu.
@@ -216,3 +216,17 @@
 **Phần em đã sửa và hoàn thiện:** Em trực tiếp thực hiện các lệnh trên PowerShell và AWS CloudShell, kiểm tra kết quả từng bước, thu thập log và ảnh thực tế. Em lưu trữ các gói minh chứng, thực hiện cleanup tài nguyên và cung cấp kết quả để đối chiếu trước khi hoàn thiện repository.
 
 **Minh chứng:** [Issue #26](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/26), `evidence/week-03/W3-09/README.md`.
+
+## AI-13 — Báo cáo tuần 3
+
+- **Công cụ AI:** Google Antigravity, OpenAI ChatGPT
+- **Phiên bản/model:** Gemini Neon High; GPT-6.2 Sol High
+- **Trạng thái:** APPROVED (ngày duyệt: 21/12/2026)
+
+**Prompt đã dùng:** *(bản diễn đạt lại đã chuẩn hóa)* Hỗ trợ tổng hợp và hoàn thiện báo cáo tuần 3 dựa trên kết quả thực nghiệm, mã nguồn, worklog và minh chứng của các nhiệm vụ đã hoàn thành. Rà soát thông tin cá nhân trong minh chứng, sao lưu dữ liệu, kiểm tra tính nhất quán của tài liệu, cập nhật README và kiểm tra các điều kiện phát hành phiên bản v0.2.0-reliable.
+
+**Nội dung AI tạo ra:** Hỗ trợ tổng hợp báo cáo tiến độ tuần 3 (`docs/reports/week-03.md`), cập nhật `README.md`, bổ sung chú thích kết quả thực nghiệm TC09 trong `docs/knowledge/W3-03-Retry-Backoff.md`, rà soát PII trên toàn bộ 100 ảnh PNG tuần 3 bằng OCR và kiểm tra trực tiếp, kiểm tra sai khác thời gian W3-07 giữa `AI-08` và worklog, chạy lại các quality gates cục bộ và soạn dự thảo gói phát hành ứng viên `v0.2.0-reliable`. ChatGPT (GPT-6.2 Sol High) hỗ trợ rà soát chéo PR #65 với worklog, AI log, Issue, tài liệu kỹ thuật và minh chứng thực nghiệm; phát hiện các điểm chưa đồng bộ và đề xuất hiệu chỉnh tài liệu trước release.
+
+**Phần em đã sửa và hoàn thiện:** Em cung cấp kết quả thực nghiệm và minh chứng, rà soát nội dung báo cáo, đối chiếu kết quả kiểm thử, xác nhận thời gian thực hiện các nhiệm vụ và kiểm tra phương án lưu trữ minh chứng. Em chịu trách nhiệm kiểm tra nội dung cuối cùng trước khi commit và phát hành phiên bản.
+
+**Minh chứng:** [Báo cáo tuần 3](../reports/week-03.md), [README.md](../../README.md), [W3-03 — Retry & Backoff](../knowledge/W3-03-Retry-Backoff.md), [PR #65](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/pull/65).

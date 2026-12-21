@@ -21,7 +21,7 @@ Hai phiên bản Baseline và Improved được so sánh bằng cùng dữ liệ
 |---|---|---|---|
 | 1 | Nghiên cứu, thiết kế và chuẩn bị môi trường | 11/12/2026 | [Báo cáo](docs/reports/week-01.md) · [Worklog](docs/worklogs/week-01-y0unglewis.md) |
 | 2 | Triển khai Baseline, Idempotency và Logger; kiểm thử E2E | 18/12/2026 | [Báo cáo](docs/reports/week-02.md) · [Worklog](docs/worklogs/week-02-y0unglewis.md) |
-| 3 | Retry, DLQ, Partial Batch, Metrics, bảo mật và tự động hóa | 25/12/2026 | [Worklog](docs/worklogs/week-03-y0unglewis.md) |
+| 3 | Retry, DLQ, Partial Batch, Metrics, bảo mật và tự động hóa | 25/12/2026 | [Báo cáo](docs/reports/week-03.md) · [Worklog](docs/worklogs/week-03-y0unglewis.md) |
 | 4 | Đánh giá, sơ đồ AWS, chi phí, báo cáo và demo | 01/01/2027 | [Worklog](docs/worklogs/week-04-y0unglewis.md) |
 
 [Issues](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues) · [Milestones](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/milestones) · [Tổng hợp giờ công](docs/worklogs/SUMMARY.md) · [Lịch báo cáo](docs/REPORT_SCHEDULE.md)
@@ -32,6 +32,16 @@ Hai phiên bản Baseline và Improved được so sánh bằng cùng dữ liệ
 - Gửi trùng đơn hàng ba lần qua API Gateway: processingCount giảm từ 3 xuống 1 trong kịch bản kiểm thử. Không suy ra mức giảm chi phí hoặc exactly-once toàn hệ thống.
 - 61/61 unit test và 8/8 test suite PASS; [CI](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/actions/runs/49737882102).
 - [Minh chứng tuần 1](evidence/week-01/learner-lab/) · [Minh chứng tuần 2](evidence/week-02/) · [Baseline](evidence/week-02/W2-08/BASELINE.md) · [Improved E2E](evidence/week-02/W2-11/W2-11-improved-e2e_logs.txt).
+
+## Kết quả tuần 3
+
+- **Tiến độ & triển khai Improved:** Hoàn thành 6 nhiệm vụ tuần 3 (`W3-03`, `W3-04`, `W3-05`, `W3-07`, `W3-08`, `W3-09`) qua các PR `#59`–`#64` đã hợp nhất vào `develop`; tổng giờ công thực tế tuần 3 là `800` phút (`13` giờ `20` phút, lũy kế `2.155` phút). Toàn bộ tài nguyên AWS (kể cả Dashboard & 2 Alarms W3-08) đã được full cleanup (`CLEANED`, `totalReserved = 0`).
+- **Kết quả kiểm thử (phân biệt rõ PASS / FAIL / NOT_RUN):**
+  - **PASS:** `TC09` (retry/backoff), `TC10–11` (DLQ & native SQS redrive), `TC12 attempt02` (mixed invocation thật với `ReportBatchItemFailures`), `TC14` (Powertools Metrics `OrderProcessing`), CloudWatch Dashboard (8 widgets) & 2 Alarms (`ALARM → OK` thật), `TC05 attempt02` (`client-retry`: `initial 2/10`, `final 10/10`, `1` side effect), `TC08 attempt02` (controlled post-write exception), `TC15`, `security-audit`, `secret-scan`, redeploy tại chỗ và full cleanup. Kiểm thử local: `100/100` Jest unit tests (`10/10` suites), `80/80` Python regression tests PASS; [CI của PR #65](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/actions/runs/50747839052).
+  - **FAIL (bảo toàn lịch sử):** `TC05 attempt01` (`strict`: `2` HTTP `202`, `8` HTTP `503` do `API reservedConcurrency = 2`); `TC08 attempt01` (verifier cũ chưa xử lý generic `FullBatchFailureError` envelope của Node.js 22.x); `TC12 attempt01` (split batch, không kết luận PASS).
+  - **NOT_RUN:** `live HTTP 429` throttling, fresh deployment từ trạng thái AWS trống hoàn toàn, Lambda runtime timeout `10s` thật trên AWS (chỉ mô phỏng unit test), và hard runtime crash (`SIGKILL`/`OOM`).
+- **Hạn chế còn lại & trạng thái phiên bản:** Dùng chung `LabRole` của Learner Lab (giới hạn least privilege), không dùng X-Ray/SNS; rà soát OCR + trực tiếp phát hiện `88/100` ảnh PNG lịch sử (PR `#59`–`#63`) hiển thị email phiên Lab ở thanh tài khoản (đã sao lưu nguyên bản ngoại tuyến; sinh viên quyết định giữ nguyên ảnh lịch sử, không coi toàn bộ minh chứng công khai là sạch PII). **Phiên bản bàn giao tuần 3:** `v0.2.0-reliable` (annotated tag tại commit phát hành trên `main` theo `CONTRIBUTING.md`).
+- [Báo cáo tuần 3](docs/reports/week-03.md) · [Minh chứng tuần 3](evidence/week-03/) · [Minh chứng công khai W3-09 (58 tệp sạch PII)](evidence/week-03/W3-09/README.md).
 
 ## Thiết lập, triển khai và dọn dẹp
 
