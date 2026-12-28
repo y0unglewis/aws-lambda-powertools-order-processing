@@ -1,0 +1,12 @@
+Time: 2026-12-25T14:11:48.324485+00:00
+Account ID: 507796976785
+Region: us-east-1
+Variant: improved
+Run ID: W401-20261225141117
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Phase: RUN
+Events: 10 DuplicateRatio: 0.3 Seed: 20261223
+Apply: True
+Status distribution: {"202": 10}
+Saved benchmark manifest: /home/cloudshell-user/w4-01-20261225125328/evidence/improved-10/manifest.json
+W4-01 BENCHMARK RUN DONE — hãy chạy --phase verify để thu thập metrics và raw JSON/CSV

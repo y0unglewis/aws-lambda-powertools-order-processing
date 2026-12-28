@@ -1,0 +1,122 @@
+{
+  "task": "W3-09",
+  "case": "tc15",
+  "account": "507796976785",
+  "region": "us-east-1",
+  "prefix": "lambda-powertools-baseline",
+  "runId": "W309-20261225143427",
+  "gitSha": "f7e79f463904a652095f39be14683bdca53e35b0",
+  "apiZipSha256Base64": "kAjFjFqsDTgp/p4f6E1VvB11IadQb+CsjcBAxmEVQNk=",
+  "consumerZipSha256Base64": "44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=",
+  "startedAtMs": 1798209270523,
+  "startedAtUtc": "2026-12-25T14:34:30.523000+00:00",
+  "targets": {
+    "valid": "W309-20261225143427-E2E",
+    "invalid": "W309-20261225143427-INVALID",
+    "missing": "W309-20261225143427-MISSING"
+  },
+  "results": {
+    "unauthHealth": {
+      "status": 403,
+      "body": {
+        "message": "Forbidden"
+      },
+      "signed": false,
+      "requestIdHeader": "I8jG4gdkIAMEPdA="
+    },
+    "unauthPost": {
+      "status": 403,
+      "body": {
+        "message": "Forbidden"
+      },
+      "signed": false,
+      "requestIdHeader": "I8jG4iMboAMEZ2Q="
+    },
+    "authHealth": {
+      "status": 200,
+      "body": {
+        "status": "OK"
+      },
+      "signed": true,
+      "requestIdHeader": "I8jG5iH_oAMEZWQ="
+    },
+    "invalidPost": {
+      "status": 400,
+      "body": {
+        "message": "Invalid order input."
+      },
+      "signed": true,
+      "requestIdHeader": "I8jG-ghuoAMEPlA="
+    },
+    "validPost": {
+      "status": 202,
+      "body": {
+        "orderId": "W309-20261225143427-E2E",
+        "status": "ACCEPTED"
+      },
+      "signed": true,
+      "requestIdHeader": "I8jG_jKIoAMEPqA="
+    },
+    "missingGet": {
+      "status": 404,
+      "body": {
+        "message": "Order not found."
+      },
+      "signed": true,
+      "requestIdHeader": "I8jHEjARIAMEZDg="
+    },
+    "validGet": {
+      "status": 200,
+      "body": {
+        "orderId": "W309-20261225143427-E2E",
+        "productId": "PROD-001",
+        "quantity": 2,
+        "unitPrice": 150000,
+        "totalAmount": 300000,
+        "status": "PROCESSED",
+        "processedAt": "2026-12-25T14:34:34.915Z"
+      },
+      "signed": true,
+      "requestIdHeader": "I8jIDjjtoAMEZiQ="
+    },
+    "duplicatePost": {
+      "status": 202,
+      "body": {
+        "orderId": "W309-20261225143427-E2E",
+        "status": "ACCEPTED"
+      },
+      "signed": true,
+      "requestIdHeader": "I8jIDh6FoAMEPDw="
+    },
+    "conflictCheck": {
+      "statusCode": 200,
+      "functionError": "Unhandled",
+      "errorType": "FullBatchFailureError",
+      "errorMessage": "All records failed processing. See individual errors below.",
+      "envelopeMode": "generic_full_batch_failure",
+      "validEnvelope": true,
+      "nestedRecordErrorsPresent": true,
+      "nestedRecordErrorsVerified": true,
+      "nestedRecordErrorsSource": "runtime_log",
+      "recordErrorMessages": [
+        "Order processing failed."
+      ],
+      "runtimeErrorObserved": true,
+      "runtimeErrorType": "FullBatchFailureError",
+      "runtimeRecordErrorsEmptyObjects": false,
+      "tracePresent": true,
+      "unsanitizedErrorMarkers": [],
+      "verificationMode": "nested_record_errors_verified",
+      "sanitizedBatchFailure": true,
+      "orderId": "W309-20261225143427-E2E",
+      "runId": "W309-20261225143427",
+      "messageId": "W309-20261225143427-DIRECT-CONFLICT",
+      "requestId": "1f9b84e8-9081-490e-9f4e-918ef46badcf",
+      "logSource": "tail",
+      "errorTypes": [
+        "IdempotencyValidationError"
+      ],
+      "leakedSensitiveFields": []
+    }
+  }
+}

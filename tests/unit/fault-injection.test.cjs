@@ -9,7 +9,8 @@ const { PutCommand, GetCommand } = require("@aws-sdk/lib-dynamodb");
 const {
     readFaultConfig,
     injectTestFault,
-    injectPostWriteFault
+    injectPostWriteFault,
+    applyPostWriteFault
 } = require("../../dist/config/fault-injection.js");
 const { createIdempotencyConfig } = require("../../dist/config/powertools.js");
 const { OrderRepository } = require("../../dist/repositories/order.repository.js");
@@ -400,5 +401,215 @@ describe("Giả lập lỗi và thử lại có kiểm soát", () => {
         );
         expect(ordersTable.get(order.orderId).processingCount).toBe(1);
         expect(ordersTable.get(order.orderId).payloadFingerprint).toBe(originalFingerprint);
+    });
+
+    test("W4-01: chấp nhận orderId W4xx và kiểm tra cấu hình post_write_timeout / post_write_hard_crash", () => {
+        const w4OrderId = "W401-20261223000000-FAULT";
+        expect(readFaultConfig({
+            ORDER_TEST_FAULT_MODE: "post_write_timeout",
+            ORDER_TEST_FAULT_ORDER_ID: w4OrderId
+        })).toEqual({ mode: "post_write_timeout", orderId: w4OrderId, timeoutDelayMs: 15000 });
+        expect(readFaultConfig({
+            ORDER_TEST_FAULT_MODE: "post_write_timeout",
+            ORDER_TEST_FAULT_ORDER_ID: w4OrderId,
+            ORDER_TEST_TIMEOUT_DELAY_MS: "12000"
+        })).toEqual({ mode: "post_write_timeout", orderId: w4OrderId, timeoutDelayMs: 12000 });
+        expect(readFaultConfig({
+            ORDER_TEST_FAULT_MODE: "post_write_hard_crash",
+            ORDER_TEST_FAULT_ORDER_ID: w4OrderId
+        })).toEqual({ mode: "post_write_hard_crash", orderId: w4OrderId });
+        for (const badDelay of ["500", "60000", "abc", "-1000", "15000.5"]) {
+            expect(() => readFaultConfig({
+                ORDER_TEST_FAULT_MODE: "post_write_timeout",
+                ORDER_TEST_FAULT_ORDER_ID: w4OrderId,
+                ORDER_TEST_TIMEOUT_DELAY_MS: badDelay
+            })).toThrow("Invalid order test fault configuration.");
+        }
+        // Không ném lỗi trước khi ghi đối với cả 2 chế độ mới.
+        expect(() => injectTestFault({ mode: "post_write_timeout", orderId: w4OrderId, timeoutDelayMs: 15000 }, w4OrderId, 1)).not.toThrow();
+        expect(() => injectTestFault({ mode: "post_write_hard_crash", orderId: w4OrderId }, w4OrderId, 1)).not.toThrow();
+    });
+
+    test("W4-01: post_write_timeout kích hoạt sau ghi Orders, chặn metadata lỗi và không lặp side effect khi retry", async () => {
+        const w4Order = { ...order, orderId: "W401-20261223010000-FAULT" };
+        const ordersTable = new Map();
+        const mockDdb = {
+            send: jestMock.fn(async command => {
+                if (command instanceof PutCommand) {
+                    const item = command.input.Item;
+                    if (command.input.ConditionExpression === "attribute_not_exists(orderId)"
+                        && ordersTable.has(item.orderId)) {
+                        const err = new Error("Conditional check failed");
+                        err.name = "ConditionalCheckFailedException";
+                        throw err;
+                    }
+                    ordersTable.set(item.orderId, { ...item });
+                    return {};
+                }
+                if (command instanceof GetCommand) {
+                    const item = ordersTable.get(command.input.Key.orderId);
+                    return item ? { Item: { ...item } } : {};
+                }
+                throw new Error("Unexpected DynamoDB command");
+            })
+        };
+        class MemoryPersistence extends BasePersistenceLayer {
+            constructor() {
+                super();
+                this.records = new Map();
+            }
+            async _getRecord(key) {
+                if (!this.records.has(key)) throw new IdempotencyItemNotFoundError("Not found");
+                return this.records.get(key);
+            }
+            async _putRecord(record) {
+                if (this.records.has(record.idempotencyKey)) {
+                    throw new IdempotencyItemAlreadyExistsError("Exists", this.records.get(record.idempotencyKey));
+                }
+                this.records.set(record.idempotencyKey, record);
+            }
+            async _updateRecord(record) { this.records.set(record.idempotencyKey, record); }
+            async _deleteRecord(record) { this.records.delete(record.idempotencyKey); }
+        }
+        const persistence = new MemoryPersistence();
+        const logger = { info: jestMock.fn(), error: jestMock.fn() };
+        const faultConfig = { mode: "post_write_timeout", orderId: w4Order.orderId, timeoutDelayMs: 15000 };
+        const sleepHook = jestMock.fn(async () => {});
+        const processor = createIdempotentOrderProcessor(
+            new OrderRepository(mockDdb, "orders-test"),
+            persistence,
+            createIdempotencyConfig(),
+            logger,
+            faultConfig,
+            { sleepMs: sleepHook }
+        );
+        const handler = createConsumerHandler(processor, logger, faultConfig);
+
+        // Metadata sai phải báo InvalidFaultMetadataError mà không gọi sleepMs.
+        await expect(applyPostWriteFault(faultConfig, w4Order.orderId, 0, { sleepMs: sleepHook }))
+            .rejects.toThrow("Invalid receive count metadata");
+        expect(sleepHook).not.toHaveBeenCalled();
+
+        // Lần nhận 1: ghi Orders thành công rồi mới gọi sleepMs(15000).
+        await expect(handler(event("1", w4Order, "MSG-TO-1"), { awsRequestId: "req-to-1" }))
+            .rejects.toThrow(FullBatchFailureError);
+        expect(sleepHook).toHaveBeenCalledTimes(1);
+        expect(sleepHook).toHaveBeenCalledWith(15000);
+        expect(ordersTable.get(w4Order.orderId).processingCount).toBe(1);
+        expect(logger.info).toHaveBeenCalledWith(
+            "Idempotent operation executed",
+            expect.objectContaining({ orderId: w4Order.orderId, attempt: 1, created: true, outcome: "EXECUTED" })
+        );
+        expect(logger.error).toHaveBeenCalledWith(
+            "Order processing failed",
+            expect.objectContaining({ errorType: "SimulatedTimeoutFaultNotTerminatedError", outcome: "FAILED" })
+        );
+
+        // Lần nhận 2 (retry cùng payload): không gọi sleepMs, phục hồi với created=false, processingCount=1.
+        const retryResult = await handler(event("2", w4Order, "MSG-TO-1"), { awsRequestId: "req-to-2" });
+        expect(retryResult).toEqual({ batchItemFailures: [] });
+        expect(sleepHook).toHaveBeenCalledTimes(1);
+        expect(ordersTable.get(w4Order.orderId).processingCount).toBe(1);
+        expect(logger.info).toHaveBeenLastCalledWith(
+            "Order processing completed",
+            expect.objectContaining({ orderId: w4Order.orderId, attempt: 2, created: false, processingCount: 1, outcome: "SUCCESS" })
+        );
+
+        // Payload conflict sau retry vẫn bị chặn.
+        await expect(handler(event("3", { ...w4Order, quantity: 3 }, "MSG-TO-CONFLICT"), { awsRequestId: "req-to-c" }))
+            .rejects.toThrow(FullBatchFailureError);
+        expect(ordersTable.get(w4Order.orderId).processingCount).toBe(1);
+    });
+
+    test("W4-01: post_write_hard_crash gọi SIGKILL hook sau ghi Orders, chặn metadata lỗi và phục hồi INPROGRESS hết hạn", async () => {
+        const w4Order = { ...order, orderId: "W401-20261223020000-FAULT" };
+        const ordersTable = new Map();
+        const mockDdb = {
+            send: jestMock.fn(async command => {
+                if (command instanceof PutCommand) {
+                    const item = command.input.Item;
+                    if (command.input.ConditionExpression === "attribute_not_exists(orderId)"
+                        && ordersTable.has(item.orderId)) {
+                        const err = new Error("Conditional check failed");
+                        err.name = "ConditionalCheckFailedException";
+                        throw err;
+                    }
+                    ordersTable.set(item.orderId, { ...item });
+                    return {};
+                }
+                if (command instanceof GetCommand) {
+                    const item = ordersTable.get(command.input.Key.orderId);
+                    return item ? { Item: { ...item } } : {};
+                }
+                throw new Error("Unexpected DynamoDB command");
+            })
+        };
+        class MemoryPersistence extends BasePersistenceLayer {
+            constructor() {
+                super();
+                this.records = new Map();
+            }
+            async _getRecord(key) {
+                if (!this.records.has(key)) throw new IdempotencyItemNotFoundError("Not found");
+                return this.records.get(key);
+            }
+            async _putRecord(record) {
+                if (this.records.has(record.idempotencyKey)) {
+                    throw new IdempotencyItemAlreadyExistsError("Exists", this.records.get(record.idempotencyKey));
+                }
+                this.records.set(record.idempotencyKey, record);
+            }
+            async _updateRecord(record) { this.records.set(record.idempotencyKey, record); }
+            async _deleteRecord(record) { this.records.delete(record.idempotencyKey); }
+        }
+        const persistence = new MemoryPersistence();
+        const logger = { info: jestMock.fn(), error: jestMock.fn() };
+        const faultConfig = { mode: "post_write_hard_crash", orderId: w4Order.orderId };
+        const terminateSpy = jestMock.fn(() => {
+            throw new Error("TEST_SIGKILL_SENTINEL");
+        });
+        const processor = createIdempotentOrderProcessor(
+            new OrderRepository(mockDdb, "orders-test"),
+            persistence,
+            createIdempotencyConfig(),
+            logger,
+            faultConfig,
+            { terminateProcess: terminateSpy }
+        );
+        const handler = createConsumerHandler(processor, logger, faultConfig);
+
+        // Metadata không hợp lệ không kích hoạt SIGKILL.
+        await expect(applyPostWriteFault(faultConfig, w4Order.orderId, null, { terminateProcess: terminateSpy }))
+            .rejects.toThrow("Invalid receive count metadata");
+        expect(terminateSpy).not.toHaveBeenCalled();
+
+        // Lần nhận 1: Orders đã được ghi + log EXECUTED đã chạy trước khi gọi terminateProcess.
+        await expect(handler(event("1", w4Order, "MSG-HC-1"), { awsRequestId: "req-hc-1" }))
+            .rejects.toThrow(FullBatchFailureError);
+        expect(terminateSpy).toHaveBeenCalledTimes(1);
+        expect(ordersTable.get(w4Order.orderId).processingCount).toBe(1);
+        const originalFingerprint = ordersTable.get(w4Order.orderId).payloadFingerprint;
+        expect(logger.info).toHaveBeenCalledWith(
+            "Idempotent operation executed",
+            expect.objectContaining({ orderId: w4Order.orderId, attempt: 1, created: true, outcome: "EXECUTED" })
+        );
+
+        // Mô phỏng trạng thái INPROGRESS còn sót lại đã hết hạn sau hard SIGKILL (Powertools xóa lock trong catch JS,
+        // nhưng trong SIGKILL thật lock INPROGRESS tồn tại cho tới khi inProgressExpiryTimestamp hết hạn).
+        const retryResult = await handler(event("2", w4Order, "MSG-HC-1"), { awsRequestId: "req-hc-2" });
+        expect(retryResult).toEqual({ batchItemFailures: [] });
+        expect(terminateSpy).toHaveBeenCalledTimes(1);
+        expect(ordersTable.get(w4Order.orderId).processingCount).toBe(1);
+        expect(ordersTable.get(w4Order.orderId).payloadFingerprint).toBe(originalFingerprint);
+        expect(logger.info).toHaveBeenLastCalledWith(
+            "Order processing completed",
+            expect.objectContaining({ orderId: w4Order.orderId, attempt: 2, created: false, processingCount: 1, outcome: "SUCCESS" })
+        );
+
+        // Payload conflict vẫn bị từ chối.
+        await expect(handler(event("3", { ...w4Order, quantity: 4 }, "MSG-HC-CONFLICT"), { awsRequestId: "req-hc-c" }))
+            .rejects.toThrow(FullBatchFailureError);
+        expect(ordersTable.get(w4Order.orderId).processingCount).toBe(1);
+        expect(ordersTable.get(w4Order.orderId).payloadFingerprint).toBe(originalFingerprint);
     });
 });

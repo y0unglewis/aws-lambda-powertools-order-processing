@@ -1,0 +1,10 @@
+Time: 2026-12-25T16:00:48.325313+00:00
+Account ID: 507796976785
+Region: us-east-1
+Case: HARDCRASH
+Phase: CLEANUP
+Run ID: W401-20261225154257
+Git SHA: f9b8f4d05bb7ea6cd68f31b40269422f7c8fd48f
+Apply: True
+{"faultMode": "off", "mapping": "Disabled", "sourceQueue": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "dlq": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}}
+W4-01 HARDCRASH CLEANUP PASS — không purge queue, không xóa tài nguyên

@@ -1,0 +1,6 @@
+Variant: improved
+Git ref: v0.2.0-reliable
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+improved-api.zip: SHA256 PASS
+improved-consumer.zip: SHA256 PASS
+IMPROVED ARTIFACT VERIFICATION PASS

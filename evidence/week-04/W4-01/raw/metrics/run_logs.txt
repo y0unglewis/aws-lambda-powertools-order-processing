@@ -1,0 +1,16 @@
+Time: 2026-12-25T15:30:08.218027+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Run ID: W307-20261225153005
+Phase: RUN
+Apply: True
+CodeSHA256: 44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=
+FaultMode: off
+Mapping: 10a5905f-33ef-486e-bafd-cc7f22bcb296 Disabled BatchSize: 5
+Orders pre-run {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ pre-run {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+Sent Wave 1 (7 unique orders): {"W307-20261225153005-OK1": "a71e6a1a-acc2-4911-b22b-1c7161f661ed", "W307-20261225153005-OK2": "cc46527b-216a-4cb9-bffd-ae6f72a8b0cf", "W307-20261225153005-OK3": "93fbce1b-0eab-4181-8cd0-1d173b48e952", "W307-20261225153005-OK4": "6ebe08a2-b8b9-4962-8796-8a6a0a7bfa39", "W307-20261225153005-OK5": "d3a2b8d9-9830-4167-a563-c0172354ee04", "W307-20261225153005-OK6": "07876543-216b-4bea-b9c5-23e8eb363055", "W307-20261225153005-FAULT": "3da0b63a-391b-4d17-a250-9ca199c1e009"}
+Sent Wave 2 (3 duplicates of W307-20261225153005-OK1): ["381b2526-0f5c-4bd2-b6d4-d2598ba552b3", "f90dc587-0ad4-4547-bf50-c1b4de17cb9c", "6cd69724-f5a1-438d-ba01-8d069b284fca"]
+Saved manifest: /home/cloudshell-user/w4-01-20261225125328/evidence/metrics/W307-20261225153005.json
+TC14 RUN PASS — đã gửi đủ 10 messages (7 unique orders) và lưu manifest

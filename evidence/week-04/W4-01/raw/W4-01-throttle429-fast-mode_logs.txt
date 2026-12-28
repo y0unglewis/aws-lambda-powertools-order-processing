@@ -1,0 +1,164 @@
+3a987d6c5997b6dc379abce5349e7927156b392d434c7fde2a3bcefbfcd843f5  /home/cloudshell-user/W4-01-resilience-bundle.tar.gz
+=== RESILIENCE SCRIPTS ===
+scripts/test_baseline_e2e.py
+scripts/test_dlq_tc10_tc11.py
+scripts/test_metrics_tc14.py
+scripts/test_partial_batch_tc12.py
+scripts/test_retry_tc09.py
+scripts/test_w3_09_integration.py
+scripts/test_w4_01_resilience.py
+=== FAULT ARTIFACT MANIFEST ===
+{
+  "variant": "improved",
+  "gitRef": "WORKTREE",
+  "gitSha": "f9b8f4d05bb7ea6cd68f31b40269422f7c8fd48f",
+  "sourceMode": "worktree",
+  "worktreeDirty": true,
+  "dirtyBuildFiles": [
+    "src/config/fault-injection.ts",
+    "src/handlers/consumer.handler.ts"
+  ],
+  "sourceSnapshotSha256": "6073161dbed068fd03a9a5686d13eb64f5e874493b490a6acfcb203c1bf864c4",
+  "capabilities": {
+    "hasPostWriteTimeout": true,
+    "hasPostWriteHardCrash": true,
+    "hasTimeoutDelayEnv": true,
+    "faultOrderIdAcceptsW4": true,
+    "usesApplyPostWriteFault": true
+  },
+  "verifiedW4FaultInjection": true,
+  "packagedAtUtc": "2026-12-25T14:47:36.674150+00:00",
+  "artifacts": {
+    "api": {
+      "path": "artifacts\\w4-01-fault\\improved-api.zip",
+      "bytes": 3821328,
+      "sha256Hex": "af9a7d8c9697484521e3c81747e0743ab7a93dd73f4c872d822daaf6314b1cd6",
+      "sha256Base64": "r5p9jJaXSEUh48gXR+B0OrepPdc/TIctgi2q9jFLHNY="
+    },
+    "consumer": {
+      "path": "artifacts\\w4-01-fault\\improved-consumer.zip",
+      "bytes": 3821333,
+      "sha256Hex": "d995b062572e08120ca2ad73afb7cf91fe644c03228b36a09645026d2cc4a1a4",
+      "sha256Base64": "2ZWwYlcuCBIMoq1zr7fPkf5kTAMiizaglkUCbSzEoaQ="
+    }
+  }
+}
+Time: 2026-12-25T14:48:11.355531+00:00
+Account ID: 507796976785
+Region: us-east-1
+Case: THROTTLE429
+Phase: PREFLIGHT
+Run ID: W401-20261225144810
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Apply: False
+{"case": "throttle429", "consumerTimeout": 10, "mappingState": "Disabled", "dlqCounts": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "totalReservedConcurrency": 7}
+W4-01 THROTTLE429 PREFLIGHT PASS — chỉ đọc
+Time: 2026-12-25T14:48:19.131410+00:00
+Account ID: 507796976785
+Region: us-east-1
+Case: THROTTLE429
+Phase: RUN
+Run ID: W401-20261225144810
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Apply: True
+W4-01 THROTTLE429 RUN DONE — /home/cloudshell-user/w4-01-20261225125328/evidence/throttle429/manifest.json
+Time: 2026-12-25T14:50:20.977736+00:00
+Account ID: 507796976785
+Region: us-east-1
+Case: THROTTLE429
+Phase: VERIFY
+Run ID: W401-20261225144810
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Apply: False
+{
+  "case": "throttle429",
+  "totalRequests": 24,
+  "http200Ok": 2,
+  "http429ApiGateway": 7,
+  "http429WithGatewayMessage": 7,
+  "http429WithRequestIdHeader": 7,
+  "throttle429Evidence": {
+    "http429WithGatewayMessage": 7,
+    "http429WithRequestIdHeader": 7,
+    "apiGateway4xxMetric": 7.0,
+    "corroboratedByGatewayMessage": true,
+    "corroboratedByGatewayRequestId": true,
+    "corroboratedByCloudWatch4xx": true
+  },
+  "http503ServiceUnavailable": 15,
+  "http503Attribution": {
+    "status": "CORROBORATED_LAMBDA_THROTTLING",
+    "http503Count": 15,
+    "lambdaThrottlesMetric": 15.0,
+    "http503WithThrottleErrorHeader": 0,
+    "reason": "Metric AWS/Lambda Throttles (15.0) >= số HTTP 503 (15); có bằng chứng đối chiếu Lambda concurrency throttling."
+  },
+  "http5xxOther": 0,
+  "networkOrOther": 0,
+  "requestIdsCaptured": 24,
+  "cloudWatchAndLogCorroboration": {
+    "apiGatewayCount": 24.0,
+    "apiGateway4xx": 7.0,
+    "apiGateway5xx": 15.0,
+    "apiLambdaInvocations": 2.0,
+    "apiLambdaThrottles": 15.0,
+    "apiLambdaReportInvocationsInLogs": 2
+  },
+  "note": "HTTP 429 có thông điệp/header Too Many Requests là API Gateway rate/burst throttling; HTTP 503 là Service Unavailable và KHÔNG mặc định là Lambda concurrency throttling nếu thiếu bằng chứng AWS/Lambda Throttles hoặc header/log xác nhận; None = chưa có datapoint CloudWatch."
+}
+W4-01 THROTTLE429 VERIFY PASS — xác minh HTTP 429 thật từ API Gateway kèm bằng chứng đối chiếu
+Time: 2026-12-25T14:50:22.968098+00:00
+Account ID: 507796976785
+Region: us-east-1
+Case: THROTTLE429
+Phase: CLEANUP
+Run ID: W401-20261225144810
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Apply: True
+{"faultMode": "off", "mapping": "Disabled", "sourceQueue": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "dlq": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}}
+W4-01 THROTTLE429 CLEANUP PASS — không purge queue, không xóa tài nguyên
+[H[JTime: 2026-12-25T14:50:20.977736+00:00
+Account ID: 507796976785
+Region: us-east-1
+Case: THROTTLE429
+Phase: VERIFY
+Run ID: W401-20261225144810
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Apply: False
+{
+  "case": "throttle429",
+  "totalRequests": 24,
+  "http200Ok": 2,
+  "http429ApiGateway": 7,
+  "http429WithGatewayMessage": 7,
+  "http429WithRequestIdHeader": 7,
+  "throttle429Evidence": {
+    "http429WithGatewayMessage": 7,
+    "http429WithRequestIdHeader": 7,
+    "apiGateway4xxMetric": 7.0,
+    "corroboratedByGatewayMessage": true,
+    "corroboratedByGatewayRequestId": true,
+    "corroboratedByCloudWatch4xx": true
+  },
+  "http503ServiceUnavailable": 15,
+  "http503Attribution": {
+    "status": "CORROBORATED_LAMBDA_THROTTLING",
+    "http503Count": 15,
+    "lambdaThrottlesMetric": 15.0,
+    "http503WithThrottleErrorHeader": 0,
+    "reason": "Metric AWS/Lambda Throttles (15.0) >= số HTTP 503 (15); có bằng chứng đối chiếu Lambda concurrency throttling."
+  },
+  "http5xxOther": 0,
+  "networkOrOther": 0,
+  "requestIdsCaptured": 24,
+  "cloudWatchAndLogCorroboration": {
+    "apiGatewayCount": 24.0,
+    "apiGateway4xx": 7.0,
+    "apiGateway5xx": 15.0,
+    "apiLambdaInvocations": 2.0,
+    "apiLambdaThrottles": 15.0,
+    "apiLambdaReportInvocationsInLogs": 2
+  },
+  "note": "HTTP 429 có thông điệp/header Too Many Requests là API Gateway rate/burst throttling; HTTP 503 là Service Unavailable và KHÔNG mặc định là Lambda concurrency throttling nếu thiếu bằng chứng AWS/Lambda Throttles hoặc header/log xác nhận; None = chưa có datapoint CloudWatch."
+}
+W4-01 THROTTLE429 VERIFY PASS — xác minh HTTP 429 thật từ API Gateway kèm bằng chứng đối chiếu

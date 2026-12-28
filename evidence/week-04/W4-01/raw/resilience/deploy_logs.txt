@@ -1,0 +1,11 @@
+Time: 2026-12-25T15:38:19.726965+00:00
+Account ID: 507796976785
+Region: us-east-1
+Prefix: lambda-powertools-baseline
+Phase: DEPLOY
+Git SHA: f9b8f4d05bb7ea6cd68f31b40269422f7c8fd48f
+Apply: True
+Pre-deploy inventory: {"orders_table": true, "idempotency_table": true, "queue": true, "dlq": true, "api_fn": true, "consumer_fn": true, "http_api": true, "log_groups": ["/aws/lambda/lambda-powertools-baseline-api", "/aws/lambda/lambda-powertools-baseline-consumer"], "dashboard": true, "alarms": ["lambda-powertools-order-processing-dlq-messages-alarm", "lambda-powertools-order-processing-lambda-errors-alarm"], "accountConcurrency": {"accountConcurrentExecutions": 400, "accountUnreservedConcurrentExecutions": 393, "totalReserved": 7, "apiReserved": 2, "consumerReserved": 5, "projectReserved": 7, "otherFunctionsReserved": 0, "projectedTotal": 7, "limit": 10}}
+Post-deploy inventory: {"orders_table": true, "idempotency_table": true, "queue": true, "dlq": true, "api_fn": true, "consumer_fn": true, "http_api": true, "log_groups": ["/aws/lambda/lambda-powertools-baseline-api", "/aws/lambda/lambda-powertools-baseline-consumer"], "dashboard": true, "alarms": ["lambda-powertools-order-processing-dlq-messages-alarm", "lambda-powertools-order-processing-lambda-errors-alarm"], "accountConcurrency": {"accountConcurrentExecutions": 400, "accountUnreservedConcurrentExecutions": 393, "totalReserved": 7, "apiReserved": 2, "consumerReserved": 5, "projectReserved": 7, "otherFunctionsReserved": 0, "projectedTotal": 7, "limit": 10}}
+Saved manifest: /home/cloudshell-user/w4-01-20261225125328/evidence/fault-deployment-manifest.json
+W3-09 DEPLOY PASS — đã triển khai/cập nhật idempotent Improved stack

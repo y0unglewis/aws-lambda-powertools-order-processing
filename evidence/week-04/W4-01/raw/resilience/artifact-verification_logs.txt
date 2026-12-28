@@ -1,0 +1,7 @@
+improved-api.zip: SHA256 PASS
+improved-consumer.zip: SHA256 PASS
+Git SHA: f9b8f4d05bb7ea6cd68f31b40269422f7c8fd48f
+Worktree dirty: True
+Source snapshot: 6073161dbed068fd03a9a5686d13eb64f5e874493b490a6acfcb203c1bf864c4
+Capabilities: {"hasPostWriteTimeout": true, "hasPostWriteHardCrash": true, "hasTimeoutDelayEnv": true, "faultOrderIdAcceptsW4": true, "usesApplyPostWriteFault": true}
+=== FAULT ARTIFACT VERIFICATION PASS ===

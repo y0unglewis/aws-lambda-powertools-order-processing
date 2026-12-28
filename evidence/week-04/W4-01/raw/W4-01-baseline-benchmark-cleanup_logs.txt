@@ -1,0 +1,11 @@
+Time: 2026-12-25T13:44:21.279989+00:00
+Account ID: 507796976785
+Region: us-east-1
+Variant: baseline
+Run ID: W401-20261225132911
+Git SHA: 976ae65987735a91f88fc9af0faf98704e255950
+Phase: CLEANUP
+Events: 100 DuplicateRatio: 0.3 Seed: 20261223
+Apply: True
+Cleanup state: {"mapping": "Disabled", "sourceQueue": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "dlq": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}}
+W4-01 BENCHMARK CLEANUP PASS — không purge queue, không xóa tài nguyên

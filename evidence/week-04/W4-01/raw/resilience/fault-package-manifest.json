@@ -1,0 +1,35 @@
+{
+  "variant": "improved",
+  "gitRef": "WORKTREE",
+  "gitSha": "f9b8f4d05bb7ea6cd68f31b40269422f7c8fd48f",
+  "sourceMode": "worktree",
+  "worktreeDirty": true,
+  "dirtyBuildFiles": [
+    "src/config/fault-injection.ts",
+    "src/handlers/consumer.handler.ts"
+  ],
+  "sourceSnapshotSha256": "6073161dbed068fd03a9a5686d13eb64f5e874493b490a6acfcb203c1bf864c4",
+  "capabilities": {
+    "hasPostWriteTimeout": true,
+    "hasPostWriteHardCrash": true,
+    "hasTimeoutDelayEnv": true,
+    "faultOrderIdAcceptsW4": true,
+    "usesApplyPostWriteFault": true
+  },
+  "verifiedW4FaultInjection": true,
+  "packagedAtUtc": "2026-12-25T14:47:36.674150+00:00",
+  "artifacts": {
+    "api": {
+      "path": "artifacts\\w4-01-fault\\improved-api.zip",
+      "bytes": 3821328,
+      "sha256Hex": "af9a7d8c9697484521e3c81747e0743ab7a93dd73f4c872d822daaf6314b1cd6",
+      "sha256Base64": "r5p9jJaXSEUh48gXR+B0OrepPdc/TIctgi2q9jFLHNY="
+    },
+    "consumer": {
+      "path": "artifacts\\w4-01-fault\\improved-consumer.zip",
+      "bytes": 3821333,
+      "sha256Hex": "d995b062572e08120ca2ad73afb7cf91fe644c03228b36a09645026d2cc4a1a4",
+      "sha256Base64": "2ZWwYlcuCBIMoq1zr7fPkf5kTAMiizaglkUCbSzEoaQ="
+    }
+  }
+}

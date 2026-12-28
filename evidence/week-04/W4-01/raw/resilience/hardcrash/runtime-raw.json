@@ -1,0 +1,82 @@
+{
+    "events": [
+        {
+            "logStreamName": "2026/12/25/[$LATEST]36c2559df6d2429d9d89b3739a3f8a69",
+            "timestamp": 1798213402469,
+            "message": "INIT_START Runtime Version: nodejs:22.mainline.v197\tRuntime Version ARN: arn:aws:lambda:us-east-1::runtime:8e3a785bc9c6f1c1d8514e17ba487a2eed53836b6d0d463720abffeff8d6e8e5\n",
+            "ingestionTime": 1798213404045,
+            "eventId": "40101498901043966740805640326280196958717106814779457536"
+        },
+        {
+            "logStreamName": "2026/12/25/[$LATEST]36c2559df6d2429d9d89b3739a3f8a69",
+            "timestamp": 1798213402863,
+            "message": "START RequestId: 6a221bb9-d6f3-5377-8f80-781147a0d654 Version: $LATEST\n",
+            "ingestionTime": 1798213404045,
+            "eventId": "40101498909830460349026705844045269958140561248135741441"
+        },
+        {
+            "logStreamName": "2026/12/25/[$LATEST]36c2559df6d2429d9d89b3739a3f8a69",
+            "timestamp": 1798213403723,
+            "message": "{\"level\":\"INFO\",\"message\":\"Idempotent operation executed\",\"timestamp\":\"2026-12-25T15:43:23.722Z\",\"service\":\"order-processing\",\"sampling_rate\":0,\"xray_trace_id\":\"1-6b2e8f1a-eaa0859c060ec44f1cf1b277\",\"orderId\":\"W401-20261225154257-FAULT\",\"messageId\":\"da0b9484-e71b-4604-8eca-8f1cf98879b1\",\"runId\":\"W401-20261225154257\",\"attempt\":1,\"requestId\":\"6a221bb9-d6f3-5377-8f80-781147a0d654\",\"batchSize\":1,\"processingCount\":1,\"created\":true,\"outcome\":\"EXECUTED\"}\n",
+            "ingestionTime": 1798213404045,
+            "eventId": "40101498929009101219763041745765987672618152143278899202"
+        },
+        {
+            "logStreamName": "2026/12/25/[$LATEST]36c2559df6d2429d9d89b3739a3f8a69",
+            "timestamp": 1798213403763,
+            "message": "END RequestId: 6a221bb9-d6f3-5377-8f80-781147a0d654\n",
+            "ingestionTime": 1798213404082,
+            "eventId": "40101498929901131027704266671472110216730658276396826624"
+        },
+        {
+            "logStreamName": "2026/12/25/[$LATEST]36c2559df6d2429d9d89b3739a3f8a69",
+            "timestamp": 1798213403763,
+            "message": "REPORT RequestId: 6a221bb9-d6f3-5377-8f80-781147a0d654\tDuration: 899.94 ms\tBilled Duration: 1290 ms\tMemory Size: 256 MB\tMax Memory Used: 100 MB\tInit Duration: 390.03 ms\tStatus: error\tError Type: Runtime.ExitError\n",
+            "ingestionTime": 1798213404082,
+            "eventId": "40101498929901131027704266671472110216730658276396826625"
+        },
+        {
+            "logStreamName": "2026/12/25/[$LATEST]36c2559df6d2429d9d89b3739a3f8a69",
+            "timestamp": 1798213462601,
+            "message": "START RequestId: fac23c1d-afb1-5638-a7a5-5fb53e3e0eb9 Version: $LATEST\n",
+            "ingestionTime": 1798213471633,
+            "eventId": "40101500242032377018849071154814716349213399956141768704"
+        },
+        {
+            "logStreamName": "2026/12/25/[$LATEST]36c2559df6d2429d9d89b3739a3f8a69",
+            "timestamp": 1798213463456,
+            "message": "{\"level\":\"INFO\",\"message\":\"Idempotent operation executed\",\"timestamp\":\"2026-12-25T15:44:23.455Z\",\"service\":\"order-processing\",\"sampling_rate\":0,\"xray_trace_id\":\"1-6b2e8f56-e174aa87b517c2c379d4527e\",\"orderId\":\"W401-20261225154257-FAULT\",\"messageId\":\"da0b9484-e71b-4604-8eca-8f1cf98879b1\",\"runId\":\"W401-20261225154257\",\"attempt\":2,\"requestId\":\"fac23c1d-afb1-5638-a7a5-5fb53e3e0eb9\",\"batchSize\":1,\"processingCount\":1,\"created\":false,\"outcome\":\"EXECUTED\"}\n",
+            "ingestionTime": 1798213471633,
+            "eventId": "40101500261099514163592753940827755472327749043755024385"
+        },
+        {
+            "logStreamName": "2026/12/25/[$LATEST]36c2559df6d2429d9d89b3739a3f8a69",
+            "timestamp": 1798213463514,
+            "message": "{\"level\":\"INFO\",\"message\":\"Order processing completed\",\"timestamp\":\"2026-12-25T15:44:23.513Z\",\"service\":\"order-processing\",\"sampling_rate\":0,\"xray_trace_id\":\"1-6b2e8f56-e174aa87b517c2c379d4527e\",\"orderId\":\"W401-20261225154257-FAULT\",\"messageId\":\"da0b9484-e71b-4604-8eca-8f1cf98879b1\",\"runId\":\"W401-20261225154257\",\"attempt\":2,\"requestId\":\"fac23c1d-afb1-5638-a7a5-5fb53e3e0eb9\",\"batchSize\":1,\"processingCount\":1,\"created\":false,\"outcome\":\"SUCCESS\"}\n",
+            "ingestionTime": 1798213471633,
+            "eventId": "40101500262392957385107530083036827132141354011101888514"
+        },
+        {
+            "logStreamName": "2026/12/25/[$LATEST]36c2559df6d2429d9d89b3739a3f8a69",
+            "timestamp": 1798213463533,
+            "message": "{\"_aws\":{\"Timestamp\":1798213463533,\"CloudWatchMetrics\":[{\"Namespace\":\"OrderProcessing\",\"Dimensions\":[[\"service\"]],\"Metrics\":[{\"Name\":\"OrdersReceived\",\"Unit\":\"Count\"},{\"Name\":\"OrderRetries\",\"Unit\":\"Count\"},{\"Name\":\"DuplicateOrders\",\"Unit\":\"Count\"},{\"Name\":\"ProcessingDuration\",\"Unit\":\"Milliseconds\"}]}]},\"service\":\"order-processing\",\"OrdersReceived\":1,\"OrderRetries\":1,\"DuplicateOrders\":1,\"ProcessingDuration\":839.3502830000001}\n",
+            "ingestionTime": 1798213471633,
+            "eventId": "40101500262816671543879611922726005779321672879715516419"
+        },
+        {
+            "logStreamName": "2026/12/25/[$LATEST]36c2559df6d2429d9d89b3739a3f8a69",
+            "timestamp": 1798213463555,
+            "message": "END RequestId: fac23c1d-afb1-5638-a7a5-5fb53e3e0eb9\n",
+            "ingestionTime": 1798213471633,
+            "eventId": "40101500263307287938247285631839791581319936832847085572"
+        },
+        {
+            "logStreamName": "2026/12/25/[$LATEST]36c2559df6d2429d9d89b3739a3f8a69",
+            "timestamp": 1798213463555,
+            "message": "REPORT RequestId: fac23c1d-afb1-5638-a7a5-5fb53e3e0eb9\tDuration: 1258.97 ms\tBilled Duration: 1259 ms\tMemory Size: 256 MB\tMax Memory Used: 101 MB\t\n",
+            "ingestionTime": 1798213471633,
+            "eventId": "40101500263307287938247285631839791581319936832847085573"
+        }
+    ],
+    "searchedLogStreams": []
+}

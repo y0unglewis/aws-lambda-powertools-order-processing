@@ -1,0 +1,45 @@
+Time: 2026-12-25T14:50:20.977736+00:00
+Account ID: 507796976785
+Region: us-east-1
+Case: THROTTLE429
+Phase: VERIFY
+Run ID: W401-20261225144810
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Apply: False
+{
+  "case": "throttle429",
+  "totalRequests": 24,
+  "http200Ok": 2,
+  "http429ApiGateway": 7,
+  "http429WithGatewayMessage": 7,
+  "http429WithRequestIdHeader": 7,
+  "throttle429Evidence": {
+    "http429WithGatewayMessage": 7,
+    "http429WithRequestIdHeader": 7,
+    "apiGateway4xxMetric": 7.0,
+    "corroboratedByGatewayMessage": true,
+    "corroboratedByGatewayRequestId": true,
+    "corroboratedByCloudWatch4xx": true
+  },
+  "http503ServiceUnavailable": 15,
+  "http503Attribution": {
+    "status": "CORROBORATED_LAMBDA_THROTTLING",
+    "http503Count": 15,
+    "lambdaThrottlesMetric": 15.0,
+    "http503WithThrottleErrorHeader": 0,
+    "reason": "Metric AWS/Lambda Throttles (15.0) >= số HTTP 503 (15); có bằng chứng đối chiếu Lambda concurrency throttling."
+  },
+  "http5xxOther": 0,
+  "networkOrOther": 0,
+  "requestIdsCaptured": 24,
+  "cloudWatchAndLogCorroboration": {
+    "apiGatewayCount": 24.0,
+    "apiGateway4xx": 7.0,
+    "apiGateway5xx": 15.0,
+    "apiLambdaInvocations": 2.0,
+    "apiLambdaThrottles": 15.0,
+    "apiLambdaReportInvocationsInLogs": 2
+  },
+  "note": "HTTP 429 có thông điệp/header Too Many Requests là API Gateway rate/burst throttling; HTTP 503 là Service Unavailable và KHÔNG mặc định là Lambda concurrency throttling nếu thiếu bằng chứng AWS/Lambda Throttles hoặc header/log xác nhận; None = chưa có datapoint CloudWatch."
+}
+W4-01 THROTTLE429 VERIFY PASS — xác minh HTTP 429 thật từ API Gateway kèm bằng chứng đối chiếu

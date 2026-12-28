@@ -1,0 +1,109 @@
+=== RESUME TIMEOUT CLEANUP ===
+Check 1 {'lambda-powertools-baseline-queue': {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '0', 'ApproximateNumberOfMessagesDelayed': '0'}, 'lambda-powertools-baseline-dlq': {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '0', 'ApproximateNumberOfMessagesDelayed': '0'}}
+Check 2 {'lambda-powertools-baseline-queue': {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '0', 'ApproximateNumberOfMessagesDelayed': '0'}, 'lambda-powertools-baseline-dlq': {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '0', 'ApproximateNumberOfMessagesDelayed': '0'}}
+Check 3 {'lambda-powertools-baseline-queue': {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '0', 'ApproximateNumberOfMessagesDelayed': '0'}, 'lambda-powertools-baseline-dlq': {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '0', 'ApproximateNumberOfMessagesDelayed': '0'}}
+STABLE QUEUES PASS
+Time: 2026-12-25T15:42:47.914615+00:00
+Account ID: 507796976785
+Region: us-east-1
+Case: TIMEOUT10S
+Phase: CLEANUP
+Run ID: W401-20261225153842
+Git SHA: f9b8f4d05bb7ea6cd68f31b40269422f7c8fd48f
+Apply: True
+{"faultMode": "off", "mapping": "Disabled", "sourceQueue": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "dlq": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}}
+W4-01 TIMEOUT10S CLEANUP PASS — không purge queue, không xóa tài nguyên
+=== START HARDCRASH ===
+Time: 2026-12-25T15:42:57.548540+00:00
+Account ID: 507796976785
+Region: us-east-1
+Case: HARDCRASH
+Phase: PREFLIGHT
+Run ID: W401-20261225154257
+Git SHA: f9b8f4d05bb7ea6cd68f31b40269422f7c8fd48f
+Apply: False
+{"case": "hardcrash", "consumerTimeout": 10, "mappingState": "Disabled", "dlqCounts": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "totalReservedConcurrency": 7}
+W4-01 HARDCRASH PREFLIGHT PASS — chỉ đọc
+Time: 2026-12-25T15:43:05.273336+00:00
+Account ID: 507796976785
+Region: us-east-1
+Case: HARDCRASH
+Phase: RUN
+Run ID: W401-20261225154257
+Git SHA: f9b8f4d05bb7ea6cd68f31b40269422f7c8fd48f
+Apply: True
+W4-01 HARDCRASH RUN DONE — orderId=W401-20261225154257-FAULT, apiRequestId=I8tMIhzcoAMEZkg=
+Time: 2026-12-25T15:43:22.710342+00:00
+Account ID: 507796976785
+Region: us-east-1
+Case: HARDCRASH
+Phase: VERIFY
+Run ID: W401-20261225154257
+Git SHA: f9b8f4d05bb7ea6cd68f31b40269422f7c8fd48f
+Apply: False
+{
+  "case": "hardcrash",
+  "crashMechanism": "SIGKILL",
+  "oomTested": false,
+  "oomNote": "Chỉ thực hiện kiểm thử SIGKILL có kiểm soát; KHÔNG tuyên bố đã kiểm thử OOM.",
+  "runtimeTerminationVsJsError": {
+    "realRuntimeTerminationObserved": false,
+    "simulatedJsErrorObserved": false
+  },
+  "partialBatchResponseEffectOnRuntimeTermination": "NONE — khi Lambda bị timeout hoặc SIGKILL trước khi trả SQSBatchResponse, partial batch response không có tác dụng; toàn bộ batch quay lại SQS sau VisibilityTimeout.",
+  "orderId": "W401-20261225154257-FAULT",
+  "attempt1RequestId": "6a221bb9-d6f3-5377-8f80-781147a0d654",
+  "attempt1MessageId": "da0b9484-e71b-4604-8eca-8f1cf98879b1",
+  "processingCount": 1,
+  "orderStatus": "PROCESSED",
+  "payloadFingerprintMatches": true,
+  "idempotencyKey": "order-processing#I6zNGR+QS9vLHckDOiCbnw==",
+  "idempotencyRecord": {
+    "present": true,
+    "status": "COMPLETED",
+    "orderId": "W401-20261225154257-FAULT",
+    "processingCount": 1,
+    "hasExpiration": true,
+    "valid": true
+  },
+  "sourceQueue": {
+    "ApproximateNumberOfMessages": 0,
+    "ApproximateNumberOfMessagesNotVisible": 0,
+    "ApproximateNumberOfMessagesDelayed": 0
+  },
+  "dlq": {
+    "ApproximateNumberOfMessages": 0,
+    "ApproximateNumberOfMessagesNotVisible": 0,
+    "ApproximateNumberOfMessagesDelayed": 0
+  },
+  "executedCreatedAttempt1Count": 1,
+  "retryExecCorrelatedCount": 1,
+  "retrySuccessCorrelatedCount": 1,
+  "runtimeTimeoutMatchedCount": 0,
+  "runtimeTimeoutUnmatchedCount": 0,
+  "runtimeHardCrashMatchedCount": 0,
+  "runtimeHardCrashUnmatchedCount": 0,
+  "runtimeGenericExitErrorOnlyMatchedCount": 1,
+  "simulatedPostWriteCrashOnAttempt1": false,
+  "jsTimeoutErrorOnAttempt1": false
+}
+Traceback (most recent call last):
+  File "/home/cloudshell-user/w4-01-20261225125328/scripts/test_w4_01_resilience.py", line 771, in <module>
+    main()
+    ~~~~^^
+  File "/home/cloudshell-user/w4-01-20261225125328/scripts/test_w4_01_resilience.py", line 763, in main
+    run_verify(args, ctx)
+    ~~~~~~~~~~^^^^^^^^^^^
+  File "/home/cloudshell-user/w4-01-20261225125328/scripts/test_w4_01_resilience.py", line 709, in run_verify
+    infra.require(
+    ~~~~~~~~~~~~~^
+        evidence["runtimeHardCrashMatchedCount"] >= 1,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        f"(genericOnly={evidence['runtimeGenericExitErrorOnlyMatchedCount']})",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/cloudshell-user/w4-01-20261225125328/scripts/improved_aws.py", line 131, in require
+    raise RuntimeError(message)
+RuntimeError: Thiếu bằng chứng AWS Lambda SIGKILL thật (signal: killed / SIGKILL) tương quan đúng requestId 6a221bb9-d6f3-5377-8f80-781147a0d654; không chấp nhận Runtime.ExitError chung chung (genericOnly=1)

@@ -1,0 +1,29 @@
+Time: 2026-12-25T15:03:52.029280+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Run ID: W304-20261225145649
+Phase: TC11
+Mode: APPLY
+CodeSHA256: 44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=
+Mapping: 10a5905f-33ef-486e-bafd-cc7f22bcb296 Enabled
+VisibilityTimeout: 60 maxReceiveCount: 5
+BatchSize: 5 FunctionResponseTypes: ['ReportBatchItemFailures']
+PartialBatchResponse: Enabled
+Fault mode: off; target cleared
+Orders initial {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ initial {'ApproximateNumberOfMessages': 1, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ scope verified: {"messageId": "d4d9d6d1-6a50-46ac-bd86-ea28b84b684d", "orderId": "W304-20261225145649-FAULT", "dlqReceiveCount": "7"}
+Started native SQS redrive task: eyJ0YXNrSWQiOiJhMDhhODUzNy1kMDAyLTQ5ODAtYTMxYi1mZjQ0ZDA0YTE0ZmIiLCJzb3VyY2VBcm4iOiJhcm46YXdzOnNxczp1cy1lYXN0LTE6NTA3Nzk2OTc2Nzg1OmxhbWJkYS1wb3dlcnRvb2xzLWJhc2VsaW5lLWRscSJ9
+Redrive task status: {"Status": "RUNNING", "Moved": 0, "ToMove": null, "StartedTimestamp": 1798211033648, "MatchedByHandle": true}
+Redrive task status: {"Status": "COMPLETED", "Moved": 1, "ToMove": 1, "StartedTimestamp": 1798211033648, "MatchedByHandle": false}
+CloudWatch 2026-12-25T15:03:55.206000+00:00 {"orderId": "W304-20261225145649-FAULT", "messageId": "42c6f4f4-6a79-4073-b0a4-86594b8c9b8d", "runId": "W304-20261225145649", "attempt": 1, "outcome": "EXECUTED", "errorType": null, "processingCount": 1, "requestId": "f6f81623-fc90-5407-9167-758b7481f3f1", "batchSize": 1, "created": true}
+CloudWatch 2026-12-25T15:03:55.305000+00:00 {"orderId": "W304-20261225145649-FAULT", "messageId": "42c6f4f4-6a79-4073-b0a4-86594b8c9b8d", "runId": "W304-20261225145649", "attempt": 1, "outcome": "SUCCESS", "errorType": null, "processingCount": 1, "requestId": "f6f81623-fc90-5407-9167-758b7481f3f1", "batchSize": 1, "created": true}
+Queue counts after redrive: [{'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}, {'ApproximateNumberOfMessages': 1, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}]
+Queue counts after redrive: [{'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}, {'ApproximateNumberOfMessages': 1, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}]
+Queue counts after redrive: [{'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}, {'ApproximateNumberOfMessages': 1, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}]
+Queue counts after redrive: [{'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}, {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}]
+Queue counts after redrive: [{'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}, {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}]
+Redrive message correlation: {"preRedriveMessageId": "d4d9d6d1-6a50-46ac-bd86-ea28b84b684d", "postRedriveMessageId": "42c6f4f4-6a79-4073-b0a4-86594b8c9b8d", "orderId": "W304-20261225145649-FAULT", "runId": "W304-20261225145649"}
+Orders: {"orderId": {"S": "W304-20261225145649-FAULT"}, "processingCount": {"N": "1"}, "totalAmount": {"N": "300000"}, "status": {"S": "PROCESSED"}}
+TC11 PASS — xác minh native SQS redrive có kiểm soát và processingCount=1

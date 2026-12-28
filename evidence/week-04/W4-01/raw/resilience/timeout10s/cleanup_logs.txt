@@ -1,0 +1,25 @@
+Time: 2026-12-25T15:40:26.775829+00:00
+Account ID: 507796976785
+Region: us-east-1
+Case: TIMEOUT10S
+Phase: CLEANUP
+Run ID: W401-20261225153842
+Git SHA: f9b8f4d05bb7ea6cd68f31b40269422f7c8fd48f
+Apply: True
+Traceback (most recent call last):
+  File "/home/cloudshell-user/w4-01-20261225125328/scripts/test_w4_01_resilience.py", line 771, in <module>
+    main()
+    ~~~~^^
+  File "/home/cloudshell-user/w4-01-20261225125328/scripts/test_w4_01_resilience.py", line 765, in main
+    run_cleanup(args, ctx)
+    ~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/cloudshell-user/w4-01-20261225125328/scripts/test_w4_01_resilience.py", line 727, in run_cleanup
+    src = infra.assert_queue_stably_empty(ctx["sqs"], ctx["inv"]["queue_url"], ctx["names"]["queue"], sleep_fn)
+  File "/home/cloudshell-user/w4-01-20261225125328/scripts/improved_aws.py", line 733, in assert_queue_stably_empty
+    require(not any(counts.values()),
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+            f"{label} chưa rỗng ({counts}); dừng — không purge, không xóa message chưa xử lý, không tự redrive")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cloudshell-user/w4-01-20261225125328/scripts/improved_aws.py", line 131, in require
+    raise RuntimeError(message)
+RuntimeError: lambda-powertools-baseline-queue chưa rỗng ({'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 1, 'ApproximateNumberOfMessagesDelayed': 0}); dừng — không purge, không xóa message chưa xử lý, không tự redrive

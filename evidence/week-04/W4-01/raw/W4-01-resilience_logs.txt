@@ -1,0 +1,139 @@
+=== FAULT ARTIFACT VERIFICATION ===
+improved-api.zip: SHA256 PASS
+improved-consumer.zip: SHA256 PASS
+Git SHA: f9b8f4d05bb7ea6cd68f31b40269422f7c8fd48f
+Worktree dirty: True
+Source snapshot: 6073161dbed068fd03a9a5686d13eb64f5e874493b490a6acfcb203c1bf864c4
+Capabilities: {"hasPostWriteTimeout": true, "hasPostWriteHardCrash": true, "hasTimeoutDelayEnv": true, "faultOrderIdAcceptsW4": true, "usesApplyPostWriteFault": true}
+=== FAULT ARTIFACT VERIFICATION PASS ===
+=== FAULT DEPLOY DRY RUN ===
+Time: 2026-12-25T15:38:14.797181+00:00
+Account ID: 507796976785
+Region: us-east-1
+Prefix: lambda-powertools-baseline
+Phase: DEPLOY
+Git SHA: f9b8f4d05bb7ea6cd68f31b40269422f7c8fd48f
+Apply: False
+DEPLOY DRY-RUN PLAN: {"core": {"orders_table": "update/verify", "idempotency_table": "update/verify", "queue": "update/verify", "dlq": "update/verify", "api_fn": "update/verify", "consumer_fn": "update/verify", "http_api": "update/verify"}, "logGroups": {"/aws/lambda/lambda-powertools-baseline-api": "gi\u1eef nguy\u00ean retention", "/aws/lambda/lambda-powertools-baseline-consumer": "gi\u1eef nguy\u00ean retention"}, "monitoring": {"dashboard": "update", "alarms": {"lambda-powertools-order-processing-dlq-messages-alarm": "update", "lambda-powertools-order-processing-lambda-errors-alarm": "update"}}, "enableMapping": false, "allowExistingUpdate": true, "hasExistingResources": true, "unownedLogGroupsPreserved": [], "guards": {"phase": "deploy", "mappings": ["10a5905f-33ef-486e-bafd-cc7f22bcb296"], "concurrency": {"accountConcurrentExecutions": 400, "accountUnreservedConcurrentExecutions": 393, "totalReserved": 7, "apiReserved": 2, "consumerReserved": 5, "projectReserved": 7, "otherFunctionsReserved": 0, "projectedTotal": 7, "limit": 10}, "reservedConcurrencyAfterDeploy": 7, "sourceQueue": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "dlqInformational": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}}, "artifacts": {"api": {"bytes": 3821328, "sha256Hex": "af9a7d8c9697484521e3c81747e0743ab7a93dd73f4c872d822daaf6314b1cd6", "sha256Base64": "r5p9jJaXSEUh48gXR+B0OrepPdc/TIctgi2q9jFLHNY="}, "consumer": {"bytes": 3821333, "sha256Hex": "d995b062572e08120ca2ad73afb7cf91fe644c03228b36a09645026d2cc4a1a4", "sha256Base64": "2ZWwYlcuCBIMoq1zr7fPkf5kTAMiizaglkUCbSzEoaQ="}}}
+W3-09 DEPLOY DRY-RUN — chưa thay đổi AWS (cần --apply)
+=== FAULT DEPLOY APPLY ===
+Time: 2026-12-25T15:38:19.726965+00:00
+Account ID: 507796976785
+Region: us-east-1
+Prefix: lambda-powertools-baseline
+Phase: DEPLOY
+Git SHA: f9b8f4d05bb7ea6cd68f31b40269422f7c8fd48f
+Apply: True
+Pre-deploy inventory: {"orders_table": true, "idempotency_table": true, "queue": true, "dlq": true, "api_fn": true, "consumer_fn": true, "http_api": true, "log_groups": ["/aws/lambda/lambda-powertools-baseline-api", "/aws/lambda/lambda-powertools-baseline-consumer"], "dashboard": true, "alarms": ["lambda-powertools-order-processing-dlq-messages-alarm", "lambda-powertools-order-processing-lambda-errors-alarm"], "accountConcurrency": {"accountConcurrentExecutions": 400, "accountUnreservedConcurrentExecutions": 393, "totalReserved": 7, "apiReserved": 2, "consumerReserved": 5, "projectReserved": 7, "otherFunctionsReserved": 0, "projectedTotal": 7, "limit": 10}}
+Post-deploy inventory: {"orders_table": true, "idempotency_table": true, "queue": true, "dlq": true, "api_fn": true, "consumer_fn": true, "http_api": true, "log_groups": ["/aws/lambda/lambda-powertools-baseline-api", "/aws/lambda/lambda-powertools-baseline-consumer"], "dashboard": true, "alarms": ["lambda-powertools-order-processing-dlq-messages-alarm", "lambda-powertools-order-processing-lambda-errors-alarm"], "accountConcurrency": {"accountConcurrentExecutions": 400, "accountUnreservedConcurrentExecutions": 393, "totalReserved": 7, "apiReserved": 2, "consumerReserved": 5, "projectReserved": 7, "otherFunctionsReserved": 0, "projectedTotal": 7, "limit": 10}}
+Saved manifest: /home/cloudshell-user/w4-01-20261225125328/evidence/fault-deployment-manifest.json
+W3-09 DEPLOY PASS — đã triển khai/cập nhật idempotent Improved stack
+Time: 2026-12-25T15:38:40.737530+00:00
+Account ID: 507796976785
+Region: us-east-1
+Prefix: lambda-powertools-baseline
+Phase: VERIFY
+Git SHA: f9b8f4d05bb7ea6cd68f31b40269422f7c8fd48f
+Apply: False
+{"checks": {"ownership": "PASS", "logGroupOwnership": "PASS", "concurrency": {"accountConcurrentExecutions": 400, "accountUnreservedConcurrentExecutions": 393, "totalReserved": 7, "apiReserved": 2, "consumerReserved": 5, "projectReserved": 7, "otherFunctionsReserved": 0, "projectedTotal": 7, "limit": 10}, "apiGateway": {"tls": true, "burst": 10, "rate": 5.0, "routeOverrides": [], "throttlingConfigStatus": "EXPLICIT_CONFIGURED", "liveThrottling429Test": "NOT_RUN"}}, "warnings": [], "findings": []}
+W3-09 VERIFY PASS — Improved stack đúng cấu hình đã nghiệm thu (live 429 test: NOT_RUN)
+=== START CASE: timeout10s ===
+Time: 2026-12-25T15:38:43.042800+00:00
+Account ID: 507796976785
+Region: us-east-1
+Case: TIMEOUT10S
+Phase: PREFLIGHT
+Run ID: W401-20261225153842
+Git SHA: f9b8f4d05bb7ea6cd68f31b40269422f7c8fd48f
+Apply: False
+{"case": "timeout10s", "consumerTimeout": 10, "mappingState": "Disabled", "dlqCounts": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "totalReservedConcurrency": 7}
+W4-01 TIMEOUT10S PREFLIGHT PASS — chỉ đọc
+Time: 2026-12-25T15:38:50.699928+00:00
+Account ID: 507796976785
+Region: us-east-1
+Case: TIMEOUT10S
+Phase: RUN
+Run ID: W401-20261225153842
+Git SHA: f9b8f4d05bb7ea6cd68f31b40269422f7c8fd48f
+Apply: True
+W4-01 TIMEOUT10S RUN DONE — orderId=W401-20261225153842-FAULT, apiRequestId=I8skVguUIAMEZVg=
+Time: 2026-12-25T15:39:08.735551+00:00
+Account ID: 507796976785
+Region: us-east-1
+Case: TIMEOUT10S
+Phase: VERIFY
+Run ID: W401-20261225153842
+Git SHA: f9b8f4d05bb7ea6cd68f31b40269422f7c8fd48f
+Apply: False
+{
+  "case": "timeout10s",
+  "crashMechanism": "AWS_LAMBDA_TIMEOUT_10S",
+  "oomTested": false,
+  "oomNote": "Chỉ thực hiện kiểm thử SIGKILL có kiểm soát; KHÔNG tuyên bố đã kiểm thử OOM.",
+  "runtimeTerminationVsJsError": {
+    "realRuntimeTerminationObserved": true,
+    "simulatedJsErrorObserved": false
+  },
+  "partialBatchResponseEffectOnRuntimeTermination": "NONE — khi Lambda bị timeout hoặc SIGKILL trước khi trả SQSBatchResponse, partial batch response không có tác dụng; toàn bộ batch quay lại SQS sau VisibilityTimeout.",
+  "orderId": "W401-20261225153842-FAULT",
+  "attempt1RequestId": "e36d22bb-fc30-56a9-b16a-41136c64da5a",
+  "attempt1MessageId": "e71dc960-9e3e-451e-b085-7d81fb74c52b",
+  "processingCount": 1,
+  "orderStatus": "PROCESSED",
+  "payloadFingerprintMatches": true,
+  "idempotencyKey": "order-processing#3eE52ZNvGohHTIHNLcDhzA==",
+  "idempotencyRecord": {
+    "present": true,
+    "status": "COMPLETED",
+    "orderId": "W401-20261225153842-FAULT",
+    "processingCount": 1,
+    "hasExpiration": true,
+    "valid": true
+  },
+  "sourceQueue": {
+    "ApproximateNumberOfMessages": 0,
+    "ApproximateNumberOfMessagesNotVisible": 0,
+    "ApproximateNumberOfMessagesDelayed": 0
+  },
+  "dlq": {
+    "ApproximateNumberOfMessages": 0,
+    "ApproximateNumberOfMessagesNotVisible": 0,
+    "ApproximateNumberOfMessagesDelayed": 0
+  },
+  "executedCreatedAttempt1Count": 1,
+  "retryExecCorrelatedCount": 1,
+  "retrySuccessCorrelatedCount": 1,
+  "runtimeTimeoutMatchedCount": 1,
+  "runtimeTimeoutUnmatchedCount": 0,
+  "runtimeHardCrashMatchedCount": 0,
+  "runtimeHardCrashUnmatchedCount": 0,
+  "runtimeGenericExitErrorOnlyMatchedCount": 0,
+  "simulatedPostWriteCrashOnAttempt1": false,
+  "jsTimeoutErrorOnAttempt1": false
+}
+W4-01 TIMEOUT10S VERIFY PASS — runtime timeout 10s thật, retry không lặp side effect
+Time: 2026-12-25T15:40:26.775829+00:00
+Account ID: 507796976785
+Region: us-east-1
+Case: TIMEOUT10S
+Phase: CLEANUP
+Run ID: W401-20261225153842
+Git SHA: f9b8f4d05bb7ea6cd68f31b40269422f7c8fd48f
+Apply: True
+Traceback (most recent call last):
+  File "/home/cloudshell-user/w4-01-20261225125328/scripts/test_w4_01_resilience.py", line 771, in <module>
+    main()
+    ~~~~^^
+  File "/home/cloudshell-user/w4-01-20261225125328/scripts/test_w4_01_resilience.py", line 765, in main
+    run_cleanup(args, ctx)
+    ~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/cloudshell-user/w4-01-20261225125328/scripts/test_w4_01_resilience.py", line 727, in run_cleanup
+    src = infra.assert_queue_stably_empty(ctx["sqs"], ctx["inv"]["queue_url"], ctx["names"]["queue"], sleep_fn)
+  File "/home/cloudshell-user/w4-01-20261225125328/scripts/improved_aws.py", line 733, in assert_queue_stably_empty
+    require(not any(counts.values()),
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+            f"{label} chưa rỗng ({counts}); dừng — không purge, không xóa message chưa xử lý, không tự redrive")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cloudshell-user/w4-01-20261225125328/scripts/improved_aws.py", line 131, in require
+    raise RuntimeError(message)
+RuntimeError: lambda-powertools-baseline-queue chưa rỗng ({'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 1, 'ApproximateNumberOfMessagesDelayed': 0}); dừng — không purge, không xóa message chưa xử lý, không tự redrive

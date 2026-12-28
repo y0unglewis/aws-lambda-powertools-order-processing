@@ -1,0 +1,10 @@
+Time: 2026-12-25T14:48:11.355531+00:00
+Account ID: 507796976785
+Region: us-east-1
+Case: THROTTLE429
+Phase: PREFLIGHT
+Run ID: W401-20261225144810
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Apply: False
+{"case": "throttle429", "consumerTimeout": 10, "mappingState": "Disabled", "dlqCounts": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "totalReservedConcurrency": 7}
+W4-01 THROTTLE429 PREFLIGHT PASS — chỉ đọc

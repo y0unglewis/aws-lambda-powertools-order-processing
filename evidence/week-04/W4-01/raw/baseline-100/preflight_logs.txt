@@ -1,0 +1,55 @@
+Time: 2026-12-25T13:29:24.199196+00:00
+Account ID: 507796976785
+Region: us-east-1
+Variant: baseline
+Run ID: W401-20261225132911
+Git SHA: 976ae65987735a91f88fc9af0faf98704e255950
+Phase: PREFLIGHT
+Events: 100 DuplicateRatio: 0.3 Seed: 20261223
+Apply: False
+{
+  "variant": "baseline",
+  "apiEndpoint": "https://j5ox5ta9wl.execute-api.us-east-1.amazonaws.com",
+  "apiCodeSha256": "UrWIrxsJLbIHA6qbxRjRsaZSPA7CsKfDxnw7EO6jjUo=",
+  "consumerCodeSha256": "QrcIH84mZ0YU17wVE4eDcKQ7CH3zcBm0v79Kv7caTls=",
+  "configSnapshot": {
+    "apiRuntime": "nodejs22.x",
+    "apiTimeout": 10,
+    "apiMemoryMb": 256,
+    "consumerRuntime": "nodejs22.x",
+    "consumerTimeout": 10,
+    "consumerMemoryMb": 256,
+    "apiReservedConcurrency": 2,
+    "consumerReservedConcurrency": 5,
+    "totalReservedConcurrency": 7,
+    "esmState": "Enabled",
+    "esmBatchSize": 5,
+    "esmBatchingWindowSeconds": 0,
+    "esmMaxConcurrency": 5,
+    "esmFunctionResponseTypes": [],
+    "sqsVisibilityTimeout": 60,
+    "sqsMaxReceiveCount": 5,
+    "stageThrottleBurst": null,
+    "stageThrottleRate": null,
+    "hasIdempotencyTable": false,
+    "idempotencyTtlStatus": null
+  },
+  "sourceQueueCounts": {
+    "ApproximateNumberOfMessages": 0,
+    "ApproximateNumberOfMessagesNotVisible": 0,
+    "ApproximateNumberOfMessagesDelayed": 0
+  },
+  "dlqCounts": {
+    "ApproximateNumberOfMessages": 0,
+    "ApproximateNumberOfMessagesNotVisible": 0,
+    "ApproximateNumberOfMessagesDelayed": 0
+  },
+  "plannedEvents": 100,
+  "plannedUniqueOrders": 70,
+  "plannedDuplicateInputs": 30,
+  "fixtureDigestSha256": "5413f047be2381ca7e0654826b1ea3ec762d6abd46555e44b5a13feb7ec1851c",
+  "warnings": [
+    "Stage $default chưa cấu hình explicit throttling (mặc định của v0.1.0-baseline); ghi nhận khác biệt này trong so sánh công bằng với Improved."
+  ]
+}
+W4-01 BENCHMARK PREFLIGHT PASS — chỉ đọc, chưa gửi request
