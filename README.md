@@ -10,28 +10,12 @@
 | Học kỳ | HK1, năm học 2026–2027 — đợt 2 |
 | Phiên bản Baseline | [`v0.1.0-baseline`](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/tree/v0.1.0-baseline) (`976ae659`) |
 | Phiên bản Improved | [`v0.2.0-reliable`](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/tree/v0.2.0-reliable) (`f7e79f46`) |
-| Trạng thái hồ sơ | Báo cáo cuối kỳ đã được sinh viên duyệt; video hoàn thành; final cleanup **PASS**. Tag `v1.0.0` chưa phát hành. |
 
 ## Giới thiệu
 
 Đồ án xây dựng hệ thống xử lý đơn hàng giả lập trên AWS theo mô hình Serverless, nhằm nghiên cứu khả năng chịu lỗi và tính nhất quán dữ liệu khi yêu cầu bị gửi lại nhiều lần hoặc xảy ra lỗi xử lý bất đồng bộ. Hệ thống sử dụng **AWS Lambda (`Node.js 22.x`)**, **Amazon API Gateway (HTTP API)**, **Amazon SQS Standard + DLQ**, **Amazon DynamoDB (On-Demand)**, **Amazon CloudWatch** và **AWS Lambda Powertools `v2.37.0`**.
 
 Hai phiên bản **Baseline (`v0.1.0-baseline`)** và **Improved (`v0.2.0-reliable`)** được đối chứng trên cùng bộ dữ liệu và môi trường **AWS Learner Lab (`us-east-1`, Account `507796976785`)** để đánh giá: **Idempotency**, **retry/backoff**, **DLQ & Native SQS Redrive**, **Partial Batch Failure**, **Powertools Metrics / Dashboard / Alarms**, **bảo mật (`AWS_IAM` + TLS)** và **chi phí**.
-
-## Hướng dẫn nhanh cho Giảng viên (8 hạng mục nộp cuối kỳ)
-
-Bảng dưới đây ánh xạ trực tiếp tới 8 hạng mục bắt buộc trong [docs/PROJECT_REQUIREMENTS.md](docs/PROJECT_REQUIREMENTS.md):
-
-| # | Hạng mục bắt buộc | Trạng thái hiện tại | Đường dẫn trực tiếp |
-|---:|---|---|---|
-| 1 | Báo cáo cuối kỳ (PDF/DOCX) | **Đã được sinh viên duyệt**, nộp riêng. | [Issue #30](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/30) |
-| 2 | Sơ đồ kiến trúc AWS (Baseline & Improved, AWS Icons + file nguồn) | **Hoàn tất** (`PNG`, `PDF`, `.drawio`) | [W4-08](docs/architecture/W4-08-Architecture-Diagrams.md) · [Baseline `.drawio`](docs/architecture/baseline-architecture.drawio) · [Improved `.drawio`](docs/architecture/improved-architecture.drawio) |
-| 3 | Mã nguồn, script triển khai/kiểm thử/dọn dẹp & CI | Kiểm thử local theo workflow | [src/](src/) · [scripts/](scripts/) · [tests/](tests/) · [CI](.github/workflows/ci.yml) |
-| 4 | Minh chứng thực nghiệm AWS tại us-east-1 | **Đã tổng hợp benchmark và demo**, giữ các log `FAIL`, `INCONCLUSIVE`, `NOT_RUN` và diagnostics. | [Lịch sử tuần 1](evidence/week-01/) · [Tuần 2](evidence/week-02/) · [Tuần 3](evidence/week-03/) · [Benchmark](evidence/week-04/W4-01/README.md) · [Demo](evidence/week-04/W4-06/README.md) |
-| 5 | Video demo cuối kỳ (tối đa 10 phút) | **Đã kiểm thử và ghi hình trên AWS ngày 31/12/2026**; video dựng lại từ log, ảnh gốc và thuyết minh. | [Issue #32](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/32) · [Minh chứng demo](evidence/week-04/W4-06/README.md) · [Video demo](https://youtu.be/Zi709KuhsOo) |
-| 6 | Nhật ký giờ công 4 tuần | **3.185 phút đã xác nhận, 4/4 tuần đạt tối thiểu 480 phút**. SUMMARY đã tính đủ 120 phút liên nhiệm vụ trong nhóm `MULTI-TASK`. | [Worklog tuần 4](docs/worklogs/week-04-y0unglewis.md) · [SUMMARY](docs/worklogs/SUMMARY.md) |
-| 7 | Khai báo sử dụng AI | **Tuần 1–3 và toàn bộ AI-01 đến AI-05 của tuần 4 đã được duyệt**; hậu kiểm W4-07 chờ duyệt khai báo bổ sung. | [docs/ai-logs/README.md](docs/ai-logs/README.md) · [week-01](docs/ai-logs/week-01.md) · [week-02](docs/ai-logs/week-02.md) · [week-03](docs/ai-logs/week-03.md) · [week-04](docs/ai-logs/week-04.md) |
-| 8 | Phân tích chi phí và cleanup | **W4-03 đã thu thập Cost Explorer và ngân sách Learner Lab** ngày 01/01/2027. Final cleanup sau demo **PASS** ngày 01/01/2027, inventory đồ án rỗng, `totalReserved = 0`. Ngân sách Learner Lab hiển thị **$0.10 / $50 (0,2%)**. | [Chi phí](docs/knowledge/W4-03-Cost-Analysis.md) · [CSV và ảnh](evidence/week-04/W4-03/README.md) · [Final cleanup](evidence/week-04/W4-07/README.md) |
 
 ## Sơ đồ kiến trúc (As-Built — W4-08)
 
@@ -58,7 +42,6 @@ Tài liệu chi tiết, trust boundary và lý do lựa chọn dịch vụ: [W4-
 | 3 | 980 phút (16h20p) | [Worklog](docs/worklogs/week-03-y0unglewis.md) |
 | 4 | 850 phút (14h10p) | [Worklog](docs/worklogs/week-04-y0unglewis.md) |
 | **Tổng (4/4 tuần đạt ≥ 480 phút)** | **3.185 phút (53h05p)** | [SUMMARY](docs/worklogs/SUMMARY.md) |
-
 
 ## Cấu trúc repository
 
