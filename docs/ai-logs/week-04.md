@@ -73,16 +73,3 @@
 **Phần em đã sửa và hoàn thiện:** Em trực tiếp thực nghiệm và ghi hình trên AWS ngày 31/12/2026, hoàn thành video demo, xác nhận kết quả cleanup và cung cấp minh chứng. Em đã trực tiếp chỉnh sửa README trước lượt hỗ trợ này. Sau đó em đã trực tiếp rà soát báo cáo Markdown tuần 4 và yêu cầu sửa nội dung chưa phù hợp.
 
 **Minh chứng:** [Báo cáo tuần 4](../reports/week-04.md) · [Chỉ mục demo](../../evidence/week-04/W4-06/README.md) · [Chỉ mục cleanup](../../evidence/week-04/W4-07/README.md)
-
-## Đối chiếu worklog tuần 4
-
-| Nhiệm vụ | Phiên đã xác nhận | Phút |
-|---|---|---:|
-| W1-01 — Chuẩn bị báo cáo tuần 3, ghi vào tuần 4 theo yêu cầu GVHD | 001 | 90 |
-| W4-04 — Soạn, chỉnh sửa và rà soát báo cáo cuối kỳ | 002, 005 | 290 |
-| W4-06 — Chuẩn bị, thực nghiệm và quay demo | 003, 004 | 350 |
-| W4-01, W4-02, W4-03, W4-08 — Trao đổi AI, benchmark, chi phí và kiến trúc | 006 | 60 |
-| W4-03, W4-06 — Thu hồi minh chứng và kiểm tra chi phí | 007 | 60 |
-| **Tổng tuần 4** | **7 phiên** | **850 (14 giờ 10 phút)** |
-
-Hai phiên liên nhiệm vụ tổng cộng 120 phút được tính một lần theo từng phiên. Lũy kế bốn tuần là **3.185 phút (53 giờ 05 phút)**, với **4/4 tuần** đạt mốc 480 phút. [Worklog tuần 4](../worklogs/week-04-y0unglewis.md) · [SUMMARY](../worklogs/SUMMARY.md) · [Mục chờ xác nhận](../worklogs/README.md#lưu-vết-các-mục-chờ-xác-nhận)
