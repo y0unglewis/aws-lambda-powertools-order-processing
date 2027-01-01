@@ -87,7 +87,7 @@ Em **không** kết luận toàn hệ thống đạt `exactly-once`, cũng **kh�
 
 ## 3. Phân công và giờ công
 
-Toàn bộ 6 nhiệm vụ tuần 3 do em (`y0unglewis`) trực tiếp thực hiện và xác nhận thời gian thực tế, với sự hỗ trợ của công cụ AI đã khai báo ở Mục 7. Thời gian chuẩn bị báo cáo tuần 3 hiện chưa được cộng vào nhật ký cho đến khi em xác nhận số phút thực tế.
+Toàn bộ 6 nhiệm vụ tuần 3 do em (`y0unglewis`) trực tiếp thực hiện và xác nhận thời gian thực tế, với sự hỗ trợ của công cụ AI đã khai báo ở Mục 7. Tại thời điểm nộp báo cáo tuần 3, thời gian chuẩn bị báo cáo chưa được tính. Bổ sung theo yêu cầu GVHD: em đã xác nhận **90 phút viết và chuẩn bị báo cáo tuần 3**, ghi nhận trong tuần 4 tại phiên `w04-y0unglewis-001` ([worklog tuần 4](../worklogs/week-04-y0unglewis.md)). Khoản này đã được tính vào tổng tuần 4, không cộng trùng vào tuần 3.
 
 | Nhiệm vụ | Issue | Phút thực tế |
 |---|---:|---:|
@@ -99,7 +99,7 @@ Toàn bộ 6 nhiệm vụ tuần 3 do em (`y0unglewis`) trực tiếp thực hi�
 | W3-09 | #26 | 180 |
 | **Tổng tuần 3** | | **800 (13 giờ 20 phút)** |
 
-Lũy kế 3 tuần đã xác nhận: **2.155 phút (35 giờ 55 phút)** trên **31 phiên làm việc** (`3/4` tuần đạt mốc tối thiểu `480` phút/tuần; tuần 1: `550`, tuần 2: `805`, tuần 3: `800`). Xem [Worklog tuần 3](../../docs/worklogs/week-03-y0unglewis.md) và [Tổng hợp giờ công](../../docs/worklogs/SUMMARY.md).
+Tại thời điểm nộp báo cáo, lũy kế 3 tuần đã xác nhận: **2.155 phút (35 giờ 55 phút)** trên **31 phiên làm việc** (`3/3` tuần đã nộp đạt mốc tối thiểu `480` phút/tuần; tuần 1: `550`, tuần 2: `805`, tuần 3: `800`). Xem [Worklog tuần 3](../../docs/worklogs/week-03-y0unglewis.md) và [Tổng hợp giờ công](../../docs/worklogs/SUMMARY.md).
 
 ## 4. Khó khăn, cách xử lý và giới hạn thực tế
 

@@ -40,7 +40,7 @@
 - Tính thời gian thực tế dành cho nghiên cứu, thảo luận với AI, soạn và điều chỉnh yêu cầu, đọc hiểu, rà soát, kiểm thử, sửa mã, nghiệm thu và hợp nhất PR. Chỉ loại trừ thời gian AI tự thực thi khi không trực tiếp tham gia và thời gian nghỉ. Không tính trùng, không lấy thời gian CI/commit làm giờ công; chỉ cộng số phút đã xác nhận.
 - Đối chiếu lịch báo cáo tại docs/REPORT_SCHEDULE.md; phân tuần theo ngày thực tế, không dựa vào mã nhiệm vụ.
 
-- Đọc docs/worklogs/README.md, PENDING.md và weekly log trước khi ghi; map đúng task ID/issue, người thực hiện, ngày thực tế, phút đã xác nhận, evidence, AI-assisted và trạng thái.
+- Đọc docs/worklogs/README.md (mục chờ xác nhận) và weekly log trước khi ghi; map đúng task ID/issue, người thực hiện, ngày thực tế, phút đã xác nhận, evidence, AI-assisted và trạng thái.
 - Mỗi khi sinh viên báo đã làm/bắt đầu/kết thúc task, ghi tiến độ thực tế ngay (confirmed session hoặc pending), không đợi hết tuần; không coi yêu cầu agent làm thay là giờ sinh viên. Khi thiếu giờ hoặc lịch chính thức, lưu pending và hỏi ngắn phần thiếu; không bịa giờ hoặc lấy thời gian AI/commit làm giờ công.
 - Dùng session ID duy nhất, tránh trùng; chuyển pending sang tuần thực tế một lần khi có xác nhận. Cập nhật SUMMARY bằng python scripts/summarize_worklogs.py --write, kiểm tra --check và ghi issue comment liên quan. Không tự đóng issue nếu acceptance criteria chưa đạt; không tự merge PR ngoài quyền đã giao.
 - Worklog repo là nguồn bền vững giữa các phiên chat; không dựa vào trí nhớ hoặc tự theo dõi hoạt động ngoài chat. Báo rõ nếu chưa thể ghi GitHub.

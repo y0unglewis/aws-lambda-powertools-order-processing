@@ -19,4 +19,4 @@ Thời gian: 04/12/2026–01/01/2027. Xem [lịch báo cáo](REPORT_SCHEDULE.md)
 
 P0: bắt buộc; P1: hỗ trợ (bao gồm ôn tập linh hoạt); P2: tùy chọn. Không mở rộng Phase 2/3 hoặc UI ngoài phạm vi khi chưa có thời gian và chấp thuận.
 
-Chi tiết: [TASK_BREAKDOWN.md](TASK_BREAKDOWN.md). Nhật ký: [WORKLOG_TEMPLATE.md](WORKLOG_TEMPLATE.md).
+Chi tiết: [TASK_BREAKDOWN.md](TASK_BREAKDOWN.md). Nhật ký: [Hướng dẫn worklog](worklogs/README.md).
