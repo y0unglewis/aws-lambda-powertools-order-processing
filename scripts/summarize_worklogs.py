@@ -72,7 +72,7 @@ def render(root):
     for (task, login), minutes in sorted(per_task.items()):
         lines.append(f"| {task} | {login} | {minutes} |")
     lines += ["", f"Tổng phiên đã xác nhận: {len(seen)}.", "",
-              "Các công việc thiếu ngày/giờ xem [PENDING.md](PENDING.md), không được cộng vào tổng.", ""]
+              "Các công việc thiếu ngày/giờ xem [mục chờ xác nhận](README.md#lưu-vết-các-mục-chờ-xác-nhận), không được cộng vào tổng.", ""]
     return "\n".join(lines)
 
 

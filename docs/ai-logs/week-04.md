@@ -85,4 +85,9 @@
 | W4-03, W4-06 — Thu hồi minh chứng và kiểm tra chi phí | 007 | 60 |
 | **Tổng tuần 4** | **7 phiên** | **850 (14 giờ 10 phút)** |
 
-Hai phiên liên nhiệm vụ tổng cộng 120 phút được tính một lần theo từng phiên. Lũy kế bốn tuần là **3.185 phút (53 giờ 05 phút)**, với **4/4 tuần** đạt mốc 480 phút. [Worklog tuần 4](../worklogs/week-04-y0unglewis.md) · [SUMMARY](../worklogs/SUMMARY.md) · [PENDING](../worklogs/PENDING.md)
+Hai phiên liên nhiệm vụ tổng cộng 120 phút được tính một lần theo từng phiên. Lũy kế bốn tuần là **3.185 phút (53 giờ 05 phút)**, với **4/4 tuần** đạt mốc 480 phút. [Worklog tuần 4](../worklogs/week-04-y0unglewis.md) · [SUMMARY](../worklogs/SUMMARY.md) · [Mục chờ xác nhận](../worklogs/README.md#lưu-vết-các-mục-chờ-xác-nhận)
+
+
+### Bổ sung hậu kiểm W4-07
+
+AI disclosure: `PENDING_APPROVAL` — ChatGPT (mức Medium do sinh viên xác nhận); hỗ trợ đối chiếu và chỉnh tài liệu bàn giao, dọn bản sao evidence và xử lý liên kết. Chưa lưu hai trường cần duyệt.
