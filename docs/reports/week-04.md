@@ -8,7 +8,7 @@
 
 ## 1. Mục tiêu và công việc đã thực hiện
 
-**Mục tiêu tuần 4:** So sánh Baseline và Improved trên AWS Learner Lab, hoàn thiện các kiểm thử bổ sung theo phản hồi của GVHD, đánh giá chi phí, chuẩn hóa sơ đồ kiến trúc và chuẩn bị hồ sơ cuối kỳ. Em dùng kết quả thực nghiệm ngày 25/12 để phân tích, sau đó triển khai lại Improved ngày 31/12 để quay video demo trên cùng tài khoản Learner Lab tại `us-east-1`.
+**Mục tiêu tuần 4:** So sánh Baseline và Improved trên AWS Learner Lab, hoàn thiện các kiểm thử bổ sung theo phản hồi của thầy, đánh giá chi phí, chuẩn hóa sơ đồ kiến trúc và chuẩn bị hồ sơ cuối kỳ. Em dùng kết quả thực nghiệm ngày 25/12 để phân tích, sau đó triển khai lại Improved ngày 31/12 để quay video demo trên cùng tài khoản Learner Lab tại `us-east-1`.
 
 | Nhiệm vụ | Công việc và kết quả | Minh chứng GitHub |
 |---|---|---|
@@ -89,7 +89,7 @@ Mẫu 10 events nhạy với cold start. Improved có 5 cold starts và một re
 
 ## 3. Phân công và giờ công
 
-Em trực tiếp thực hiện các nhiệm vụ và xác nhận thời gian thực tế trong worklog. Hai phiên có nhiều nhiệm vụ được tính một lần trong nhóm `MULTI-TASK`. Khoản 90 phút chuẩn bị báo cáo tuần 3 được ghi riêng vào tuần 4 theo yêu cầu GVHD.
+Em trực tiếp thực hiện các nhiệm vụ và xác nhận thời gian thực tế trong worklog. Hai phiên có nhiều nhiệm vụ được tính một lần trong nhóm `MULTI-TASK`. Khoản 90 phút chuẩn bị báo cáo tuần 3 được ghi riêng vào tuần 4 theo yêu cầu của thầy.
 
 | Nhiệm vụ | Issue | Phút thực tế |
 |---|---:|---:|
@@ -108,7 +108,7 @@ Em trực tiếp thực hiện các nhiệm vụ và xác nhận thời gian th�
 - **Thu thập minh chứng partial batch:** Lần đầu demo bị split batch. Em giữ log của lần đầu và thử lại để có mixed invocation chứa FAULT và OK2. Trình xác minh native redrive ban đầu timeout, nên em đối chiếu kết quả Orders, queue và lịch sử redrive trước khi kết luận về recovery.
 - **Giới hạn Learner Lab và benchmark:** Em dùng LabRole có sẵn và giữ tổng reserved concurrency trong giới hạn lab. Kết quả bốn lượt benchmark cho thấy mức tăng latency và chi phí ở cấu hình đã chạy. Cỡ mẫu và sự khác biệt cấu hình giới hạn khả năng suy rộng kết quả.
 
-**Phản hồi yêu cầu bổ sung của GVHD từ tuần 3**
+**Phản hồi yêu cầu bổ sung của thầy từ tuần 3**
 
 | Yêu cầu | Kết quả và minh chứng |
 |---|---|
