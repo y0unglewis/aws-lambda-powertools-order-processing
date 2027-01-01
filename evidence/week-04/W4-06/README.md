@@ -4,12 +4,14 @@ Sinh viên trực tiếp thực nghiệm và ghi hình trên AWS ngày 31/12/202
 
 - Learner Lab account `507796976785`, `us-east-1`, demo 31/12/2026. Timestamps và múi giờ được giữ trong log. [Manifest](original/manifests/w4-06-improved-manifest.json).
 - Archive `Downloads/W4-06-demo-evidence.tar.gz` có SHA256 `88347F2035EC8D78BAA4F0FB2C1AB1C13BC9CCD0D6D30376D2C66EC5BC910016`, khớp [log CloudShell đầy đủ tải riêng](W4-06-evidence-backup_logs.txt). Có 42 tệp thường, gồm 23 log, 8 script, 4 run ID, 3 state, 3 manifest và 1 checksum index. Đối chiếu lại 42/42 tệp trong `original/` khớp nguyên byte với archive. Khớp 41/41 mục trong [checksum evidence](original/EVIDENCE-SHA256SUMS.txt). Khớp 13/13 mục trong [checksum bundle](original/manifests/SHA256SUMS.txt) với gói `Downloads/W4-06-demo-bundle.tar.gz`.
-- `original/` giữ nội dung và mtime từ archive. Các PNG và log rời đã có giữ nguyên vị trí. Rà trực quan các PNG, quét mẫu secret trong tệp text. Ảnh AWS có thể hiển thị thông tin tài khoản hoặc định danh của chính sinh viên theo chính sách evidence hiện hành.
+- `original/` giữ nội dung và mtime từ archive. Các PNG demo gốc được giữ nguyên vị trí. Đã bỏ 11 bản sao trùng byte (5 file chi phí giữ ở W4-03 và 6 log giữ trong `original/logs/`). Hai log rời khác nội dung với bản trong archive được giữ nguyên. Rà trực quan các PNG, quét mẫu secret trong tệp text. Ảnh AWS có thể hiển thị thông tin tài khoản hoặc định danh của chính sinh viên theo chính sách evidence hiện hành.
 
-## Hai bản log backup
+## Các log rời khác bản trong archive
 
 - [Bản trong archive](original/logs/W4-06-evidence-backup_logs.txt) có 30 bytes, chỉ ghi dòng bắt đầu thu gom log. File được sao chép khi backup đang chạy. Nội dung và checksum nội bộ được giữ nguyên.
 - [Bản hoàn chỉnh tải riêng từ CloudShell](W4-06-evidence-backup_logs.txt) có 2.248 bytes, ghi đủ số tệp, SHA256 archive, đường dẫn tải và kết quả `EVIDENCE BACKUP PASS`. Bản đã có ở thư mục W4-06 khớp bản tải trong Downloads, SHA256 `F700559A0051E10D2C50F35FF0D0C245520A0A5C2F277498FC979860EC94F793`.
+
+- [Normal order tải riêng](W4-06-normal-order_logs.txt) và [normal order trong archive](original/logs/W4-06-normal-order_logs.txt): cùng kích thước 850 bytes nhưng khác nội dung; giữ cả hai bản.
 
 ## Log và trạng thái demo 31/12
 
