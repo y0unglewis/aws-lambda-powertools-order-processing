@@ -1,0 +1,52 @@
+=== NATIVE SQS REDRIVE DEMO ===
+Thu Dec 31 03:26:16 PM UTC 2026
+Account: 507796976785
+Region: us-east-1
+Order ID: W304-20261231150824-FAULT
+Fault mode: off
+Target: None
+Time: 2026-12-31T15:26:20.406984+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Run ID: W304-20261231150824
+Phase: TC11
+Mode: PREFLIGHT (không redrive; có ReceiveMessage VisibilityTimeout=0 trên DLQ)
+CodeSHA256: 44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=
+Mapping: a4321c5c-791c-4696-b954-4a28614005e1 Enabled
+VisibilityTimeout: 60 maxReceiveCount: 5
+BatchSize: 5 FunctionResponseTypes: ['ReportBatchItemFailures']
+PartialBatchResponse: Enabled
+Fault mode: off; target cleared
+Orders initial {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ initial {'ApproximateNumberOfMessages': 1, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ scope verified: {"messageId": "ed4e5204-76d9-41bd-9bfb-52fdfd09433f", "orderId": "W304-20261231150824-FAULT", "dlqReceiveCount": "7"}
+TC11 PREFLIGHT PASS — đã xác minh phạm vi 1 message trong DLQ (chưa redrive; ReceiveMessage VisibilityTimeout=0 có thể làm tăng ApproximateReceiveCount trên DLQ)
+Time: 2026-12-31T15:26:21.527800+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Run ID: W304-20261231150824
+Phase: TC11
+Mode: APPLY
+CodeSHA256: 44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=
+Mapping: a4321c5c-791c-4696-b954-4a28614005e1 Enabled
+VisibilityTimeout: 60 maxReceiveCount: 5
+BatchSize: 5 FunctionResponseTypes: ['ReportBatchItemFailures']
+PartialBatchResponse: Enabled
+Fault mode: off; target cleared
+Orders initial {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ initial {'ApproximateNumberOfMessages': 1, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ scope verified: {"messageId": "ed4e5204-76d9-41bd-9bfb-52fdfd09433f", "orderId": "W304-20261231150824-FAULT", "dlqReceiveCount": "8"}
+Started native SQS redrive task: eyJ0YXNrSWQiOiIzOTE2NzdkMC0yOTM2LTQyMjItYWE2Ni00OWFjMWRjYzUxZTgiLCJzb3VyY2VBcm4iOiJhcm46YXdzOnNxczp1cy1lYXN0LTE6NTA3Nzk2OTc2Nzg1OmxhbWJkYS1wb3dlcnRvb2xzLWJhc2VsaW5lLWRscSJ9
+Redrive task status: {"Status": "RUNNING", "Moved": 0, "ToMove": null, "StartedTimestamp": 1798730782267, "MatchedByHandle": true}
+Redrive task status: {"Status": "COMPLETED", "Moved": 1, "ToMove": 1, "StartedTimestamp": 1798730782267, "MatchedByHandle": false}
+CloudWatch 2026-12-31T15:26:23.825000+00:00 {"orderId": "W304-20261231150824-FAULT", "messageId": "13ccce07-838e-4abc-8b3f-01061296ead9", "runId": "W304-20261231150824", "attempt": 1, "outcome": "EXECUTED", "errorType": null, "processingCount": 1, "requestId": "ca6ccd0b-5a52-5cf9-bd17-aebb2c0a4fc2", "batchSize": 1, "created": true}
+CloudWatch 2026-12-31T15:26:23.866000+00:00 {"orderId": "W304-20261231150824-FAULT", "messageId": "13ccce07-838e-4abc-8b3f-01061296ead9", "runId": "W304-20261231150824", "attempt": 1, "outcome": "SUCCESS", "errorType": null, "processingCount": 1, "requestId": "ca6ccd0b-5a52-5cf9-bd17-aebb2c0a4fc2", "batchSize": 1, "created": true}
+Queue counts after redrive: [{'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}, {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}]
+Queue counts after redrive: [{'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}, {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}]
+Redrive message correlation: {"preRedriveMessageId": "ed4e5204-76d9-41bd-9bfb-52fdfd09433f", "postRedriveMessageId": "13ccce07-838e-4abc-8b3f-01061296ead9", "orderId": "W304-20261231150824-FAULT", "runId": "W304-20261231150824"}
+Orders: {"orderId": {"S": "W304-20261231150824-FAULT"}, "processingCount": {"N": "1"}, "totalAmount": {"N": "300000"}, "status": {"S": "PROCESSED"}}
+TC11 PASS — xác minh native SQS redrive có kiểm soát và processingCount=1
+=== TC11 PASS ===
+Thu Dec 31 03:26:43 PM UTC 2026

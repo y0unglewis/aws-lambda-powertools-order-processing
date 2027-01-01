@@ -1,0 +1,34 @@
+=== TC12 ATTEMPT 01 DIAGNOSTICS ===
+Thu Dec 31 03:45:45 PM UTC 2026
+=== lambda-powertools-baseline-queue ===
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "1",
+        "ApproximateNumberOfMessagesDelayed": "0",
+        "VisibilityTimeout": "70"
+    }
+}
+=== lambda-powertools-baseline-dlq ===
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0",
+        "VisibilityTimeout": "60"
+    }
+}
+=== EVENT SOURCE MAPPING ===
+{
+    "State": "Enabled",
+    "BatchSize": 5,
+    "Window": 10,
+    "ResponseTypes": [
+        "ReportBatchItemFailures"
+    ]
+}
+=== FAULT CONFIGURATION ===
+{
+    "Mode": "persistent",
+    "Target": "W305-20261231154321-FAULT"
+}

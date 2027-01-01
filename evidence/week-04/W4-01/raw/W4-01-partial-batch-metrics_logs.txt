@@ -1,0 +1,164 @@
+=== TC09 EXISTING EVIDENCE ===
+evidence/retry-dlq-redrive/tc09-run_logs.txt:TC09 PASS — xác minh lỗi tạm thời, phục hồi và processingCount=1
+=== TC12 PARTIAL BATCH FAILURE ===
+Time: 2026-12-25T15:20:35.892348+00:00
+Account ID: 507796976785
+Region: us-east-1
+Run ID: W309-20261225152035
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Case: TC05
+Phase: PREFLIGHT
+Apply: False
+Queue check: {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0} {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+Queue check: {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0} {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+Queue check: {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0} {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+TC12 Run ID: W305-20261225152035
+Time: 2026-12-25T15:21:09.875112+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Run ID: W305-20261225152035
+Mode: PREFLIGHT (chỉ đọc)
+CodeSHA256: 44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=
+Fault mode: persistent; target: W305-20261225152035-FAULT
+Mapping: 10a5905f-33ef-486e-bafd-cc7f22bcb296 Disabled
+VisibilityTimeout: 70 maxReceiveCount: 5
+BatchSize: 5 FunctionResponseTypes: ['ReportBatchItemFailures']
+Orders initial {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ initial {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+TC12 PREFLIGHT PASS — đã xác minh ReportBatchItemFailures và phạm vi, chưa gửi message
+Orders initial {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ initial {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+Sent mixed batch (3 messages): {"W305-20261225152035-OK1": "1f9651ee-c123-4ef6-8624-3ba62148892d", "W305-20261225152035-FAULT": "757dba3c-9e70-4df6-80e6-1ff2c7803374", "W305-20261225152035-OK2": "07dd0d31-749b-45cd-b140-4451e28bbc0f"}
+TC12 ENQUEUE PASS — đã gửi 3 message và lưu state; bật mapping rồi chạy --phase verify --apply
+Time: 2026-12-25T15:21:23.790337+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Run ID: W305-20261225152035
+Mode: APPLY (verify)
+CodeSHA256: 44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=
+Fault mode: persistent; target: W305-20261225152035-FAULT
+Mapping: 10a5905f-33ef-486e-bafd-cc7f22bcb296 Enabled
+VisibilityTimeout: 70 maxReceiveCount: 5
+BatchSize: 5 FunctionResponseTypes: ['ReportBatchItemFailures']
+CloudWatch 2026-12-25T15:21:37.125000+00:00 {"orderId": "W305-20261225152035-OK2", "messageId": "07dd0d31-749b-45cd-b140-4451e28bbc0f", "runId": "W305-20261225152035", "attempt": 1, "requestId": "6abf272c-71e2-5ad8-99be-4484fdc96fac", "batchSize": 1, "outcome": "EXECUTED", "errorType": null, "processingCount": 1}
+CloudWatch 2026-12-25T15:21:37.164000+00:00 {"orderId": "W305-20261225152035-OK2", "messageId": "07dd0d31-749b-45cd-b140-4451e28bbc0f", "runId": "W305-20261225152035", "attempt": 1, "requestId": "6abf272c-71e2-5ad8-99be-4484fdc96fac", "batchSize": 1, "outcome": "SUCCESS", "errorType": null, "processingCount": 1}
+CloudWatch 2026-12-25T15:21:37.011000+00:00 {"orderId": "W305-20261225152035-OK1", "messageId": "1f9651ee-c123-4ef6-8624-3ba62148892d", "runId": "W305-20261225152035", "attempt": 1, "requestId": "0e856355-88b9-576e-922d-00fd04922aa5", "batchSize": 2, "outcome": "EXECUTED", "errorType": null, "processingCount": 1}
+CloudWatch 2026-12-25T15:21:37.110000+00:00 {"orderId": "W305-20261225152035-OK1", "messageId": "1f9651ee-c123-4ef6-8624-3ba62148892d", "runId": "W305-20261225152035", "attempt": 1, "requestId": "0e856355-88b9-576e-922d-00fd04922aa5", "batchSize": 2, "outcome": "SUCCESS", "errorType": null, "processingCount": 1}
+CloudWatch 2026-12-25T15:21:37.110000+00:00 {"orderId": "W305-20261225152035-FAULT", "messageId": "757dba3c-9e70-4df6-80e6-1ff2c7803374", "runId": "W305-20261225152035", "attempt": 1, "requestId": "0e856355-88b9-576e-922d-00fd04922aa5", "batchSize": 2, "outcome": "FAILED", "errorType": "SimulatedPersistentError", "processingCount": null}
+CloudWatch 2026-12-25T15:22:45.758000+00:00 {"orderId": "W305-20261225152035-FAULT", "messageId": "757dba3c-9e70-4df6-80e6-1ff2c7803374", "runId": "W305-20261225152035", "attempt": 2, "requestId": "da57c1bb-ef97-5dda-9d36-a21363f0b5f0", "batchSize": 1, "outcome": "FAILED", "errorType": "SimulatedPersistentError", "processingCount": null}
+CloudWatch 2026-12-25T15:23:55.805000+00:00 {"orderId": "W305-20261225152035-FAULT", "messageId": "757dba3c-9e70-4df6-80e6-1ff2c7803374", "runId": "W305-20261225152035", "attempt": 3, "requestId": "9ac4e9ca-1fe8-5f08-9d34-8a6293409a7c", "batchSize": 1, "outcome": "FAILED", "errorType": "SimulatedPersistentError", "processingCount": null}
+CloudWatch 2026-12-25T15:25:05.804000+00:00 {"orderId": "W305-20261225152035-FAULT", "messageId": "757dba3c-9e70-4df6-80e6-1ff2c7803374", "runId": "W305-20261225152035", "attempt": 4, "requestId": "8efe3bd4-d490-531b-9b10-587c5863914d", "batchSize": 1, "outcome": "FAILED", "errorType": "SimulatedPersistentError", "processingCount": null}
+CloudWatch 2026-12-25T15:26:15.818000+00:00 {"orderId": "W305-20261225152035-FAULT", "messageId": "757dba3c-9e70-4df6-80e6-1ff2c7803374", "runId": "W305-20261225152035", "attempt": 5, "requestId": "d050357a-9fb1-5b63-abf1-56d212899fde", "batchSize": 1, "outcome": "FAILED", "errorType": "SimulatedPersistentError", "processingCount": null}
+Queue counts: {'Orders': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 1, 'ApproximateNumberOfMessagesDelayed': 0}, 'DLQ': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}}
+Queue counts: {'Orders': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 1, 'ApproximateNumberOfMessagesDelayed': 0}, 'DLQ': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}}
+Queue counts: {'Orders': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 1, 'ApproximateNumberOfMessagesDelayed': 0}, 'DLQ': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}}
+Queue counts: {'Orders': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 1, 'ApproximateNumberOfMessagesDelayed': 0}, 'DLQ': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}}
+Queue counts: {'Orders': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}, 'DLQ': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}}
+Queue counts: {'Orders': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}, 'DLQ': {'ApproximateNumberOfMessages': 1, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}}
+Queue counts: {'Orders': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}, 'DLQ': {'ApproximateNumberOfMessages': 1, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}}
+Shared Lambda invocation: {"requestId": "0e856355-88b9-576e-922d-00fd04922aa5", "batchSize": 2}
+Fault observed receives: [1, 2, 3, 4, 5]
+Fault observed intervals (seconds): [(1, 2, 68.648), (2, 3, 70.047), (3, 4, 69.999), (4, 5, 70.014)]
+DLQ verified fault message: {"messageId": "757dba3c-9e70-4df6-80e6-1ff2c7803374", "orderId": "W305-20261225152035-FAULT", "dlqReceiveCount": "6"}
+Orders OK1: {"orderId": {"S": "W305-20261225152035-OK1"}, "processingCount": {"N": "1"}, "totalAmount": {"N": "300000"}, "status": {"S": "PROCESSED"}}
+Orders OK2: {"orderId": {"S": "W305-20261225152035-OK2"}, "processingCount": {"N": "1"}, "totalAmount": {"N": "200000"}, "status": {"S": "PROCESSED"}}
+Orders FAULT: None
+TC12 PASS — xác minh partial batch cùng Lambda invocation, chỉ record lỗi retry vào DLQ, record hợp lệ processingCount=1
+=== TC12 CONTROLLED DLQ RECOVERY ===
+Fault mode: off; target cleared
+Orders initial {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ initial {'ApproximateNumberOfMessages': 1, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ scope verified: {"messageId": "757dba3c-9e70-4df6-80e6-1ff2c7803374", "orderId": "W305-20261225152035-FAULT", "dlqReceiveCount": "7"}
+Started native SQS redrive task: eyJ0YXNrSWQiOiI2ZmQ5MzZiYy03MDc5LTQ3ZDItOTFiNi1lN2M2OGRmYzdmODQiLCJzb3VyY2VBcm4iOiJhcm46YXdzOnNxczp1cy1lYXN0LTE6NTA3Nzk2OTc2Nzg1OmxhbWJkYS1wb3dlcnRvb2xzLWJhc2VsaW5lLWRscSJ9
+Redrive task status: {"Status": "RUNNING", "Moved": 0, "ToMove": null, "StartedTimestamp": 1798212531084, "MatchedByHandle": true}
+Redrive task status: {"Status": "COMPLETED", "Moved": 1, "ToMove": 1, "StartedTimestamp": 1798212531084, "MatchedByHandle": false}
+CloudWatch 2026-12-25T15:28:52.649000+00:00 {"orderId": "W305-20261225152035-FAULT", "messageId": "3ca66900-a5f3-4e1f-b579-ba638cc2e13c", "runId": "W305-20261225152035", "attempt": 1, "outcome": "EXECUTED", "errorType": null, "processingCount": 1, "requestId": "f2d519ae-9356-5353-8001-7a061ebb3350", "batchSize": 1, "created": true}
+CloudWatch 2026-12-25T15:28:52.688000+00:00 {"orderId": "W305-20261225152035-FAULT", "messageId": "3ca66900-a5f3-4e1f-b579-ba638cc2e13c", "runId": "W305-20261225152035", "attempt": 1, "outcome": "SUCCESS", "errorType": null, "processingCount": 1, "requestId": "f2d519ae-9356-5353-8001-7a061ebb3350", "batchSize": 1, "created": true}
+Queue counts after redrive: [{'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}, {'ApproximateNumberOfMessages': 1, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}]
+Queue counts after redrive: [{'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}, {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}]
+Queue counts after redrive: [{'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}, {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}]
+Redrive message correlation: {"preRedriveMessageId": "757dba3c-9e70-4df6-80e6-1ff2c7803374", "postRedriveMessageId": "3ca66900-a5f3-4e1f-b579-ba638cc2e13c", "orderId": "W305-20261225152035-FAULT", "runId": "W305-20261225152035"}
+Orders: {"orderId": {"S": "W305-20261225152035-FAULT"}, "processingCount": {"N": "1"}, "totalAmount": {"N": "300000"}, "status": {"S": "PROCESSED"}}
+TC11 PASS — xác minh native SQS redrive có kiểm soát và processingCount=1
+Queue check: {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0} {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+Queue check: {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0} {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+Queue check: {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0} {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+Final queues (không purge): {"empty": true, "source": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "dlq": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}}
+Fault mode: off; target cleared; Mapping: Disabled
+W3-09 TC05 CLEANUP PASS
+=== TC12 AND RECOVERY COMPLETED ===
+=== TC14 CLOUDWATCH METRICS ===
+Time: 2026-12-25T15:30:06.016173+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Run ID: W307-20261225153005
+Phase: PREFLIGHT
+Apply: False
+CodeSHA256: 44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=
+FaultMode: off
+Mapping: 10a5905f-33ef-486e-bafd-cc7f22bcb296 Disabled BatchSize: 5
+Verified local ZIP SHA256: 44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=
+Orders preflight {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ preflight {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+TC14 PREFLIGHT PASS — chỉ đọc, đã xác minh toàn bộ điều kiện an toàn
+Time: 2026-12-25T15:30:08.218027+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Run ID: W307-20261225153005
+Phase: RUN
+Apply: True
+CodeSHA256: 44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=
+FaultMode: off
+Mapping: 10a5905f-33ef-486e-bafd-cc7f22bcb296 Disabled BatchSize: 5
+Orders pre-run {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ pre-run {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+Sent Wave 1 (7 unique orders): {"W307-20261225153005-OK1": "a71e6a1a-acc2-4911-b22b-1c7161f661ed", "W307-20261225153005-OK2": "cc46527b-216a-4cb9-bffd-ae6f72a8b0cf", "W307-20261225153005-OK3": "93fbce1b-0eab-4181-8cd0-1d173b48e952", "W307-20261225153005-OK4": "6ebe08a2-b8b9-4962-8796-8a6a0a7bfa39", "W307-20261225153005-OK5": "d3a2b8d9-9830-4167-a563-c0172354ee04", "W307-20261225153005-OK6": "07876543-216b-4bea-b9c5-23e8eb363055", "W307-20261225153005-FAULT": "3da0b63a-391b-4d17-a250-9ca199c1e009"}
+Sent Wave 2 (3 duplicates of W307-20261225153005-OK1): ["381b2526-0f5c-4bd2-b6d4-d2598ba552b3", "f90dc587-0ad4-4547-bf50-c1b4de17cb9c", "6cd69724-f5a1-438d-ba01-8d069b284fca"]
+Saved manifest: /home/cloudshell-user/w4-01-20261225125328/evidence/metrics/W307-20261225153005.json
+TC14 RUN PASS — đã gửi đủ 10 messages (7 unique orders) và lưu manifest
+Time: 2026-12-25T15:33:10.453958+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Run ID: W307-20261225153005
+Phase: VERIFY
+Apply: False
+CodeSHA256: 44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=
+FaultMode: transient
+Mapping: 10a5905f-33ef-486e-bafd-cc7f22bcb296 Enabled BatchSize: 5
+Orders verify {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ verify {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+Structured log counts: {"OrdersReceived": 12, "OrdersProcessed": 7, "DuplicateOrders": 3, "OrderErrors": 2, "OrderRetries": 2, "OrderConflicts": 0}
+EMF totals: {"OrdersReceived": 12, "OrdersProcessed": 7, "DuplicateOrders": 3, "OrderErrors": 2, "OrderRetries": 2, "OrderConflicts": 0}
+CloudWatch observed (None = không có datapoint): {"OrdersReceived": 12.0, "OrdersProcessed": 7.0, "DuplicateOrders": 3.0, "OrderErrors": 2.0, "OrderRetries": 2.0, "OrderConflicts": null}
+CloudWatch ProcessingDuration: {"SampleCount": 12.0, "AverageMs": 291.98289633332985}
+TC14 VERIFY PASS — khớp toàn bộ expected baseline (12/7/3/2/2/0) và dữ liệu thật
+Time: 2026-12-25T15:33:14.463188+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Run ID: W307-20261225153005
+Phase: CLEANUP
+Apply: True
+CodeSHA256: 44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=
+FaultMode: transient
+Mapping: 10a5905f-33ef-486e-bafd-cc7f22bcb296 Enabled BatchSize: 5
+Orders cleanup-final {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ cleanup-final {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+TC14 CLEANUP PASS — fault off, mapping Disabled, queues rỗng (không purge/xóa tài nguyên)
+=== FINAL SUMMARY ===
+evidence/retry-dlq-redrive/tc09-run_logs.txt:TC09 PASS — xác minh lỗi tạm thời, phục hồi và processingCount=1
+TC12 PASS — xác minh partial batch cùng Lambda invocation, chỉ record lỗi retry vào DLQ, record hợp lệ processingCount=1
+Redrive task status: {"Status": "COMPLETED", "Moved": 1, "ToMove": 1, "StartedTimestamp": 1798212531084, "MatchedByHandle": false}
+TC11 PASS — xác minh native SQS redrive có kiểm soát và processingCount=1
+W3-09 TC05 CLEANUP PASS
+=== TC12 AND RECOVERY COMPLETED ===
+evidence/metrics/cleanup_logs.txt:TC14 CLEANUP PASS — fault off, mapping Disabled, queues rỗng (không purge/xóa tài nguyên)
+evidence/metrics/preflight_logs.txt:TC14 PREFLIGHT PASS — chỉ đọc, đã xác minh toàn bộ điều kiện an toàn
+evidence/metrics/run_logs.txt:TC14 RUN PASS — đã gửi đủ 10 messages (7 unique orders) và lưu manifest
+evidence/metrics/verify_logs.txt:TC14 VERIFY PASS — khớp toàn bộ expected baseline (12/7/3/2/2/0) và dữ liệu thật
+=== TC12 AND TC14 STEPS COMPLETED ===

@@ -1,0 +1,47 @@
+=== W4-07 FINAL CLEANUP DRY-RUN ===
+2027-01-01T07:35:02Z
+Time: 2027-01-01T07:35:04.666457+00:00
+Account ID: 507796976785
+Region: us-east-1
+Prefix: lambda-powertools-baseline
+Phase: CLEANUP
+Apply: False
+CLEANUP PLAN (không purge queue, không redrive): {
+  "api": "lambda-powertools-baseline-http-api",
+  "mappings": [
+    "a4321c5c-791c-4696-b954-4a28614005e1"
+  ],
+  "consumerFn": "lambda-powertools-baseline-consumer",
+  "apiFn": "lambda-powertools-baseline-api",
+  "dashboard": "lambda-powertools-order-processing-monitoring",
+  "alarms": [
+    "lambda-powertools-order-processing-dlq-messages-alarm",
+    "lambda-powertools-order-processing-lambda-errors-alarm"
+  ],
+  "queue": "lambda-powertools-baseline-queue",
+  "dlq": "lambda-powertools-baseline-dlq",
+  "ordersTable": "lambda-powertools-baseline-orders",
+  "idempotencyTable": "lambda-powertools-improved-idempotency",
+  "logGroups": [
+    "/aws/lambda/lambda-powertools-baseline-api",
+    "/aws/lambda/lambda-powertools-baseline-consumer"
+  ],
+  "guards": {
+    "phase": "cleanup",
+    "mappings": [
+      "a4321c5c-791c-4696-b954-4a28614005e1"
+    ],
+    "sourceQueue": {
+      "ApproximateNumberOfMessages": 0,
+      "ApproximateNumberOfMessagesNotVisible": 0,
+      "ApproximateNumberOfMessagesDelayed": 0
+    },
+    "dlq": {
+      "ApproximateNumberOfMessages": 0,
+      "ApproximateNumberOfMessagesNotVisible": 0,
+      "ApproximateNumberOfMessagesDelayed": 0
+    }
+  }
+}
+W3-09 CLEANUP DRY-RUN — chưa xóa tài nguyên (cần --apply)
+=== W4-07 CLEANUP DRY-RUN COMPLETED ===

@@ -1,0 +1,14 @@
+Time: 2026-12-25T15:30:06.016173+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Run ID: W307-20261225153005
+Phase: PREFLIGHT
+Apply: False
+CodeSHA256: 44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=
+FaultMode: off
+Mapping: 10a5905f-33ef-486e-bafd-cc7f22bcb296 Disabled BatchSize: 5
+Verified local ZIP SHA256: 44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=
+Orders preflight {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ preflight {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+TC14 PREFLIGHT PASS — chỉ đọc, đã xác minh toàn bộ điều kiện an toàn

@@ -1,0 +1,57 @@
+{
+  "task": "W3-09",
+  "case": "tc08",
+  "account": "507796976785",
+  "region": "us-east-1",
+  "prefix": "lambda-powertools-baseline",
+  "runId": "W309-20261225144135",
+  "gitSha": "f7e79f463904a652095f39be14683bdca53e35b0",
+  "apiZipSha256Base64": "kAjFjFqsDTgp/p4f6E1VvB11IadQb+CsjcBAxmEVQNk=",
+  "consumerZipSha256Base64": "44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=",
+  "startedAtMs": 1798209698395,
+  "startedAtUtc": "2026-12-25T14:41:38.395000+00:00",
+  "targets": {
+    "fault": "W309-20261225144135-FAULT"
+  },
+  "results": {
+    "submitResponse": {
+      "status": 202,
+      "body": {
+        "orderId": "W309-20261225144135-FAULT",
+        "status": "ACCEPTED"
+      },
+      "signed": true,
+      "requestIdHeader": "I8kLbg_toAMEMjw="
+    },
+    "conflictCheck": {
+      "statusCode": 200,
+      "functionError": "Unhandled",
+      "errorType": "FullBatchFailureError",
+      "errorMessage": "All records failed processing. See individual errors below.",
+      "envelopeMode": "generic_full_batch_failure",
+      "validEnvelope": true,
+      "nestedRecordErrorsPresent": true,
+      "nestedRecordErrorsVerified": true,
+      "nestedRecordErrorsSource": "runtime_log",
+      "recordErrorMessages": [
+        "Order processing failed."
+      ],
+      "runtimeErrorObserved": true,
+      "runtimeErrorType": "FullBatchFailureError",
+      "runtimeRecordErrorsEmptyObjects": false,
+      "tracePresent": true,
+      "unsanitizedErrorMarkers": [],
+      "verificationMode": "nested_record_errors_verified",
+      "sanitizedBatchFailure": true,
+      "orderId": "W309-20261225144135-FAULT",
+      "runId": "W309-20261225144135",
+      "messageId": "W309-20261225144135-DIRECT-CONFLICT",
+      "requestId": "757c9296-ced5-4cf7-a141-7de6d86af07d",
+      "logSource": "tail",
+      "errorTypes": [
+        "IdempotencyValidationError"
+      ],
+      "leakedSensitiveFields": []
+    }
+  }
+}

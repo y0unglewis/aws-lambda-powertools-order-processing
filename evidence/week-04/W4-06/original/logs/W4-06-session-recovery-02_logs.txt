@@ -1,0 +1,26 @@
+=== SESSION RECOVERY CHECK ===
+Thu Dec 31 04:48:19 PM UTC 2026
+{
+    "UserId": "AROAXMOYO6SIVWBZ7RHS5:user5770366=24110070@student.hcmute.edu.vn",
+    "Account": "507796976785",
+    "Arn": "arn:aws:sts::507796976785:assumed-role/voclabs/user5770366=24110070@student.hcmute.edu.vn"
+}
+{
+    "State": "Enabled",
+    "BatchSize": 5,
+    "Window": 0,
+    "ResponseTypes": [
+        "ReportBatchItemFailures"
+    ]
+}
+{
+    "State": "Active",
+    "FaultMode": "off"
+}
+{
+    "QueueUrl": "https://sqs.us-east-1.amazonaws.com/507796976785/lambda-powertools-baseline-queue"
+}
+{
+    "QueueUrl": "https://sqs.us-east-1.amazonaws.com/507796976785/lambda-powertools-baseline-dlq"
+}
+=== SESSION RECOVERY CHECK PASS ===

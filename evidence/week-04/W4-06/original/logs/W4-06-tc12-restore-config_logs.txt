@@ -1,0 +1,32 @@
+=== TC12 RESTORE STANDARD CONFIGURATION ===
+Thu Dec 31 04:48:45 PM UTC 2026
+Account: 507796976785
+Region: us-east-1
+Queue empty: https://sqs.us-east-1.amazonaws.com/507796976785/lambda-powertools-baseline-queue
+Queue empty: https://sqs.us-east-1.amazonaws.com/507796976785/lambda-powertools-baseline-dlq
+Redrive task: COMPLETED Moved: 1
+Redrive task: COMPLETED Moved: 1
+Redrive task: COMPLETED Moved: 1
+Redrive task: COMPLETED Moved: 1
+Redrive task: COMPLETED Moved: 1
+Redrive task: COMPLETED Moved: 3
+Redrive task: COMPLETED Moved: 1
+Redrive task: COMPLETED Moved: 1
+Redrive task: COMPLETED Moved: 1
+Fault injection: off
+Restoring batching window to 0...
+Restoring visibility timeout to 60...
+=== FINAL VERIFICATION ===
+OK1 PROCESSED, processingCount = 1
+OK2 PROCESSED, processingCount = 1
+FAULT PROCESSED, processingCount = 1
+Queue empty: https://sqs.us-east-1.amazonaws.com/507796976785/lambda-powertools-baseline-queue
+Queue empty: https://sqs.us-east-1.amazonaws.com/507796976785/lambda-powertools-baseline-dlq
+Mapping: Enabled
+Batch size: 5
+Batching window: 0
+Visibility timeout: 60
+ReportBatchItemFailures: Enabled
+Fault injection: off
+Thu Dec 31 04:48:59 PM UTC 2026
+=== TC12 FINAL RECOVERY PASS ===

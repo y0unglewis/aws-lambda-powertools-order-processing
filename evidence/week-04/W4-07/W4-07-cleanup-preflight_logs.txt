@@ -1,0 +1,37 @@
+=== W4-07 FINAL CLEANUP PREFLIGHT ===
+2027-01-01T07:29:38Z
+=== AWS IDENTITY ===
+{
+    "UserId": "AROAXMOYO6SIVWBZ7RHS5:user5770366=24110070@student.hcmute.edu.vn",
+    "Account": "507796976785",
+    "Arn": "arn:aws:sts::507796976785:assumed-role/voclabs/user5770366=24110070@student.hcmute.edu.vn"
+}
+=== PROJECT CONFIGURATION ===
+Region: us-east-1
+Prefix: lambda-powertools-baseline
+Mapping UUID: a4321c5c-791c-4696-b954-4a28614005e1
+Manifest: /home/cloudshell-user/w4-06-demo/w4-06-improved-manifest.json
+=== REQUIRED FILES ===
+-rw-------. 1 cloudshell-user cloudshell-user 2.5K Dec 31 13:06 /home/cloudshell-user/w4-06-demo/w4-06-improved-manifest.json
+-rw-r--r--. 1 cloudshell-user cloudshell-user 107K Dec 23 07:10 scripts/improved_aws.py
+=== EVIDENCE BACKUP ===
+-rw-r--r--. 1 cloudshell-user cloudshell-user 20K Dec 31 18:55 /home/cloudshell-user/W4-06-demo-evidence.tar.gz
+88347f2035ec8d78baa4f0fb2c1ab1c13bc9ccd0d6d30376d2c66ec5bc910016  /home/cloudshell-user/W4-06-demo-evidence.tar.gz
+=== EVENT SOURCE MAPPING ===
+{
+    "UUID": "a4321c5c-791c-4696-b954-4a28614005e1",
+    "State": "Disabled",
+    "BatchSize": 5,
+    "FunctionResponseTypes": [
+        "ReportBatchItemFailures"
+    ]
+}
+=== RESERVED CONCURRENCY ===
+------------------------------
+|     GetAccountSettings     |
++-------------+--------------+
+| Concurrent  | Unreserved   |
++-------------+--------------+
+|  400        |  393         |
++-------------+--------------+
+=== W4-07 PREFLIGHT PASS ===

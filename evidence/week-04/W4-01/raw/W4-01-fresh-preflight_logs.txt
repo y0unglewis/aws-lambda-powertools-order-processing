@@ -1,0 +1,11 @@
+Time: 2026-12-25T12:53:37.558315+00:00
+Account ID: 507796976785
+Region: us-east-1
+Prefix: lambda-powertools-baseline
+Phase: PREFLIGHT
+Apply: False
+Existing resources: {"orders_table": false, "idempotency_table": false, "queue": false, "dlq": false, "api_fn": false, "consumer_fn": false, "http_api": false, "log_groups": [], "dashboard": false, "alarms": []}
+Untagged legacy log groups (cần migrate-logs): []
+Artifacts verified: {}
+Guards: {"phase": "deploy", "mappings": [], "concurrency": {"accountConcurrentExecutions": 400, "accountUnreservedConcurrentExecutions": 400, "totalReserved": 0, "apiReserved": null, "consumerReserved": null, "projectReserved": 0, "otherFunctionsReserved": 0, "projectedTotal": 7, "limit": 10}, "reservedConcurrencyAfterDeploy": 7}
+W3-09 PREFLIGHT PASS — chỉ đọc, không va chạm tài nguyên lạ

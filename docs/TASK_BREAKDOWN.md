@@ -56,7 +56,7 @@ Kế hoạch chi tiết, chưa phải tiến độ thực tế. Mỗi dòng là 
 
 Điều kiện nghiệm thu: Improved chạy AWS thật; kiểm thử nâng cao, security, automation, monitoring; ghi giới hạn thực tế.
 
-## Tuần 4 — Đánh giá và hoàn thiện (9 giờ dự kiến)
+## Tuần 4 — Đánh giá và hoàn thiện (8 giờ dự kiến)
 
 | Mã | Nhiệm vụ | Ưu tiên | Giờ dự kiến | Phụ thuộc | Tiêu chí nghiệm thu / minh chứng |
 |---|---|---|---:|---|---|
@@ -64,14 +64,15 @@ Kế hoạch chi tiết, chưa phải tiến độ thực tế. Mỗi dòng là 
 | W4-02 | [Tổng hợp số liệu và biểu đồ](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/28) | P0 | 1 | W4-01 | Input/unique, attempts, side effects, duplicate, errors, DLQ, latency mean/P95 |
 | W4-03 | [Đánh giá chi phí](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/29) | P0 | 0.5 | W4-01 | Cost Explorer theo service/tag, thời điểm, tối ưu chi phí, phân biệt ước tính; blocker nếu thiếu quyền |
 | W4-04 | [Viết báo cáo cuối kỳ](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/30) | P0 | 2 | W4-02,W4-03,W4-08 | PDF/DOCX 15–30 trang, sơ đồ AWS, security, implementation/test/cost, lỗi/giới hạn, references, Appendix A/B |
-| W4-05 | [Chuẩn bị slide và vấn đáp](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/31) | P0 | 1 | W4-04 | Authorship Check 15–25 phút, 5 mục ngẫu nhiên, giải thích code/config/evidence; không AI/Internet khi luyện vấn đáp |
 | W4-06 | [Quay video demo](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/32) | P0 | 1 | W4-04 | <=10 phút, demo live AWS, normal/duplicate/retry/DLQ/batch/CloudWatch, tự giải thích |
-| W4-07 | [Dọn dẹp tài nguyên, kiểm tra repository và phát hành](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/33) | P0 | 0.5 | W4-04,W4-05,W4-06,W4-08 | 8 thành phần hồ sơ, tên thư mục/chữ ký, cleanup/cost/no secrets; tag v1.0.0 khi nghiệm thu |
+| W4-07 | [Dọn dẹp tài nguyên, kiểm tra repository và phát hành](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/33) | P0 | 0.5 | W4-04,W4-06,W4-08 | 8 thành phần hồ sơ, tên thư mục/chữ ký, cleanup/cost/no secrets; tag v1.0.0 khi nghiệm thu |
 | W4-08 | [Vẽ và hoàn thiện sơ đồ kiến trúc AWS](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/44) | P0 | 1 | W3-09,W4-01 | AWS Icons, đúng cấu hình đã triển khai, file nguồn chỉnh sửa và PNG/PDF, giải thích lựa chọn dịch vụ |
 
 Điều kiện nghiệm thu: Đủ 8 thành phần hồ sơ cuối kỳ và cleanup; chuẩn bị Authorship Check.
 
-Tổng thời gian dự kiến 45 giờ; dự phòng thêm cho lỗi quyền, triển khai và báo cáo. Không phải giờ công thực tế.
+*Ghi chú điều chỉnh kế hoạch:* `W4-05` ([Issue #31](https://github.com/y0unglewis/aws-lambda-powertools-order-processing/issues/31)) đã được loại khỏi kế hoạch và đóng với trạng thái `Not planned` vì giảng viên không yêu cầu slide PowerPoint; buổi Authorship Check thực hiện dưới hình thức hỏi đáp trực tiếp dựa trên hồ sơ, mã nguồn, cấu hình và minh chứng của đồ án.
+
+Tổng thời gian dự kiến 44 giờ; dự phòng thêm cho lỗi quyền, triển khai và báo cáo. Không phải giờ công thực tế.
 
 Mỗi bước AWS lưu ảnh/log gốc có Account ID, Region, ngày giờ và kết quả; không crop/chỉnh sửa ảnh, không chứa credentials. Commit đều trong tuần và ghi Worklog theo đầu việc.
 

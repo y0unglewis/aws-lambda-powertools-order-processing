@@ -1,0 +1,70 @@
+=== CLOUDWATCH MONITORING DEMO ===
+Thu Dec 31 04:49:37 PM UTC 2026
+Account: 507796976785
+Region: us-east-1
+Run ID: W307-20261231164937
+=== STEP 1: PREFLIGHT ===
+Time: 2026-12-31T16:49:38.250779+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Run ID: W307-20261231164937
+Phase: PREFLIGHT
+Apply: False
+CodeSHA256: 44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=
+FaultMode: off
+Mapping: a4321c5c-791c-4696-b954-4a28614005e1 Enabled BatchSize: 5
+Verified local ZIP SHA256: 44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=
+Orders preflight {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ preflight {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+TC14 PREFLIGHT PASS — chỉ đọc, đã xác minh toàn bộ điều kiện an toàn
+=== STEP 2: GENERATE TEST WORKLOAD ===
+Time: 2026-12-31T16:49:40.453255+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Run ID: W307-20261231164937
+Phase: RUN
+Apply: True
+CodeSHA256: 44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=
+FaultMode: off
+Mapping: a4321c5c-791c-4696-b954-4a28614005e1 Enabled BatchSize: 5
+Orders pre-run {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ pre-run {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+Sent Wave 1 (7 unique orders): {"W307-20261231164937-OK1": "b199aa2b-2b3e-415c-aebd-84e79c75fab7", "W307-20261231164937-OK2": "532cf394-a50c-45e7-92b8-8aca02f41380", "W307-20261231164937-OK3": "ea0907a2-01de-43d7-adea-c73df52e23b4", "W307-20261231164937-OK4": "3dcb27ea-9910-46f6-b931-9b6664051782", "W307-20261231164937-OK5": "94179233-f593-40c1-9e17-430049b98748", "W307-20261231164937-OK6": "316aaf47-8af0-481b-98c1-89f16fb3fea0", "W307-20261231164937-FAULT": "48bb031d-78bc-4b3b-a709-17c6d96cb519"}
+Sent Wave 2 (3 duplicates of W307-20261231164937-OK1): ["894255b1-84ab-4635-b1f4-212269793082", "7a6406f9-b6ad-403a-ba26-4663a51c1d4d", "146517fa-017c-4eb4-851c-21d3fedf5489"]
+Saved manifest: /home/cloudshell-user/w4-06-demo/state/W307-20261231164937.json
+TC14 RUN PASS — đã gửi đủ 10 messages (7 unique orders) và lưu manifest
+=== STEP 3: VERIFY METRICS ===
+Time: 2026-12-31T16:52:54.958518+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Run ID: W307-20261231164937
+Phase: VERIFY
+Apply: False
+CodeSHA256: 44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=
+FaultMode: transient
+Mapping: a4321c5c-791c-4696-b954-4a28614005e1 Enabled BatchSize: 5
+Orders verify {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ verify {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+Structured log counts: {"OrdersReceived": 12, "OrdersProcessed": 7, "DuplicateOrders": 3, "OrderErrors": 2, "OrderRetries": 2, "OrderConflicts": 0}
+EMF totals: {"OrdersReceived": 12, "OrdersProcessed": 7, "DuplicateOrders": 3, "OrderErrors": 2, "OrderRetries": 2, "OrderConflicts": 0}
+CloudWatch observed (None = không có datapoint): {"OrdersReceived": 12.0, "OrdersProcessed": 7.0, "DuplicateOrders": 3.0, "OrderErrors": 2.0, "OrderRetries": 2.0, "OrderConflicts": null}
+CloudWatch ProcessingDuration: {"SampleCount": 12.0, "AverageMs": 373.72903558333286}
+TC14 VERIFY PASS — khớp toàn bộ expected baseline (12/7/3/2/2/0) và dữ liệu thật
+Fault mode: off
+Target: None
+=== STEP 4: VERIFY DASHBOARD AND ALARMS ===
+Time: 2026-12-31T16:53:02.782317+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Phase: VERIFY
+Apply: False
+Dashboard verified: lambda-powertools-order-processing-monitoring
+Alarm states (không dùng SetAlarmState): {"lambda-powertools-order-processing-dlq-messages-alarm": {"StateValue": "OK", "StateReason": "Threshold Crossed: 1 out of the last 1 datapoints [0.0 (31/12/26 16:18:00)] was not greater than or equal to the threshold (1.0) (minimum 1 datapoint for ALARM -> OK transition)."}, "lambda-powertools-order-processing-lambda-errors-alarm": {"StateValue": "ALARM", "StateReason": "Threshold Crossed: 1 out of the last 1 datapoints [1.0 (31/12/26 16:49:00)] was greater than or equal to the threshold (1.0) (minimum 1 datapoint for OK -> ALARM transition)."}}
+Historical datapoints (2h, None = không có datapoint): {"OrderProcessing/OrdersReceived": {"datapoints": 24, "Sum": 42.0}, "OrderProcessing/OrdersProcessed": {"datapoints": 10, "Sum": 22.0}, "OrderProcessing/DuplicateOrders": {"datapoints": 1, "Sum": 3.0}, "OrderProcessing/OrderConflicts": null, "OrderProcessing/OrderErrors": {"datapoints": 17, "Sum": 17.0}, "OrderProcessing/OrderRetries": {"datapoints": 16, "Sum": 16.0}, "OrderProcessing/ProcessingDuration": {"datapoints": 24, "SampleCount": 42.0, "Average": 362.8561920952389}, "AWS/Lambda/Errors": {"datapoints": 24, "Sum": 15.0}, "AWS/SQS/DLQVisible": {"datapoints": 119, "Maximum": 1.0}}
+W3-08 VERIFY PASS — cấu hình Dashboard và 2 Alarms hợp lệ (chưa tự cleanup)
+Thu Dec 31 04:53:04 PM UTC 2026
+=== DEMO 6 PASS - TC14 ===

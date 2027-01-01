@@ -8,7 +8,7 @@ Tính thời gian thực tế dành cho nghiên cứu, thảo luận với AI, s
 
 1. Xác định task ID và GitHub Issue; ghi ngày thực tế, UTC+7, số phút thực sự làm (trừ nghỉ và thời gian AI chạy độc lập), nội dung, dịch vụ/tài nguyên AWS, lỗi/cách xử lý nếu có, evidence (PR/commit hoặc minh chứng).
 2. Nếu thiếu thời gian hoặc ngày/tuần chính thức, ghi ngay vào PENDING.md, không cộng giờ. Khi sinh viên xác nhận, chuyển đúng một lần vào file weekly và đánh dấu pending đã chuyển.
-3. Mỗi phiên có ID duy nhất. Nếu nhiều task, chia phút thực tế, không tính trùng. 
+3. Mỗi phiên có ID duy nhất. Với phiên liên nhiệm vụ chưa có phân bổ thực tế, ghi các mã task khác nhau cách nhau bằng dấu phẩy trong cùng một ô. Script tính phiên một lần và đưa số phút vào nhóm `MULTI-TASK`. Khi có số phút thực tế theo từng task, có thể ghi riêng từng phần với mã phiên duy nhất, bảo đảm tổng phút không đổi.
 4. Ghi vào bảng Phiên làm việc của file đúng tuần thực tế, rồi chạy từ repo root:
 
 ```bash

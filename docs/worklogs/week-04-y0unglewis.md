@@ -8,17 +8,10 @@
 
 | Mã phiên | Ngày | Mã nhiệm vụ | Phút thực tế | Công việc | Minh chứng |
 |---|---|---|---:|---|---|
-
-Tính thời gian thực tế dành cho nghiên cứu, thảo luận với AI, soạn và điều chỉnh yêu cầu, đọc hiểu, rà soát, kiểm thử, sửa mã, nghiệm thu và hợp nhất PR. Chỉ loại trừ thời gian AI tự thực thi khi không trực tiếp tham gia và thời gian nghỉ. Không tính trùng, không lấy thời gian CI/commit làm giờ công; chỉ cộng số phút đã xác nhận. Chỉ ghi phút thực tế đã xác nhận (số nguyên dương). Mã phiên duy nhất, ví dụ `w01-login-001`. Ngày ISO YYYY-MM-DD; không dùng ký tự `|` trong ô. Nếu thiếu ngày/giờ, ghi tạm tại [PENDING.md](PENDING.md), không điền giả. Ghi theo **tuần thực tế thực hiện**, không mặc định theo mã nhiệm vụ. Tổng giờ tự động tính qua script; mục tiêu >=480 phút/tuần/sinh viên.
-
-## Ghi chú thực hiện
-
-Ghi rõ dịch vụ/tài nguyên AWS, lỗi gặp phải và cách xử lý trong từng phiên hoặc ghi chú tương ứng với mã phiên. Dẫn link ảnh/log, PR/commit và AI Log khi có; không lặp lại bảng kiểm thử hay khai báo AI. Minh chứng AWS có Account ID, Region, ngày giờ, kết quả; ảnh gốc không crop/chỉnh sửa; không chứa credentials.
-
-## Vướng mắc và kế hoạch tiếp theo
-
-- Vấn đề:
-- Cách xử lý:
-- Nhiệm vụ tiếp theo:
-
-Lưu nhật ký theo từng tuần tại docs/worklogs/week-01-<github-login>.md. Xem hướng dẫn docs/worklogs/README.md.
+| w04-y0unglewis-001 | 2027-01-01 | W1-01 | 90 | Chuẩn bị báo cáo tuần 3, ghi nhận tuần 4 theo yêu cầu GVHD | [Báo cáo tuần 3](../reports/week-03.md) |
+| w04-y0unglewis-002 | 2027-01-01 | W4-04 | 200 | Soạn và chỉnh sửa báo cáo Word | pending-008, Issue #30 |
+| w04-y0unglewis-003 | 2027-01-01 | W4-06 | 50 | Chuẩn bị kịch bản và môi trường demo | Issue #32 |
+| w04-y0unglewis-004 | 2026-12-31 | W4-06 | 300 | Triển khai AWS Learner Lab, kiểm thử và quay demo | [Minh chứng demo](../../evidence/week-04/W4-06/README.md) |
+| w04-y0unglewis-005 | 2027-01-01 | W4-04 | 90 | Đọc, rà soát và hoàn thiện báo cáo | Issue #30 |
+| w04-y0unglewis-006 | 2027-01-01 | W4-01, W4-02, W4-03, W4-08 | 60 | Trao đổi AI, benchmark, chi phí và kiến trúc. Chuyển từ pending-007 theo xác nhận phân tuần của sinh viên. | [Benchmark](../../evidence/week-04/W4-01/README.md) · [Sơ đồ](../architecture/W4-08-Architecture-Diagrams.md) |
+| w04-y0unglewis-007 | 2027-01-01 | W4-03, W4-06 | 60 | Thu hồi minh chứng và kiểm tra chi phí. | [Chi phí](../../evidence/week-04/W4-03/README.md) · [Demo](../../evidence/week-04/W4-06/README.md) |

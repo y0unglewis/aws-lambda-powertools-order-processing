@@ -1,0 +1,65 @@
+Time: 2026-12-25T14:39:31.879159+00:00
+Account ID: 507796976785
+Region: us-east-1
+Run ID: W309-20261225143427
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Case: TC15
+Phase: VERIFY
+Apply: False
+{
+  "checks": {
+    "ownership": "PASS",
+    "logGroupOwnership": "PASS",
+    "concurrency": {
+      "accountConcurrentExecutions": 400,
+      "accountUnreservedConcurrentExecutions": 393,
+      "totalReserved": 7,
+      "apiReserved": 2,
+      "consumerReserved": 5,
+      "projectReserved": 7,
+      "otherFunctionsReserved": 0,
+      "projectedTotal": 7,
+      "limit": 10
+    },
+    "apiGateway": {
+      "tls": true,
+      "burst": 10,
+      "rate": 5.0,
+      "routeOverrides": [],
+      "throttlingConfigStatus": "EXPLICIT_CONFIGURED",
+      "liveThrottling429Test": "NOT_RUN"
+    },
+    "secretScan": {
+      "status": "PASS",
+      "scannedFiles": 267,
+      "scannedZips": 2,
+      "scannedZipMembers": 7812,
+      "missingRequiredDirs": [],
+      "missingRequiredFiles": [],
+      "incompleteReasons": [],
+      "gitEnumeration": "UNAVAILABLE"
+    }
+  },
+  "totalReservedConcurrency": 7,
+  "labMaxConcurrency": 10,
+  "findings": [],
+  "warnings": [],
+  "secretScan": {
+    "status": "PASS",
+    "scannedFiles": 267,
+    "scannedZips": 2,
+    "scannedZipMembers": 7812,
+    "missingRequiredDirs": [],
+    "missingRequiredFiles": [],
+    "incompleteReasons": [],
+    "gitEnumeration": "UNAVAILABLE",
+    "hits": []
+  },
+  "secretScanHits": [],
+  "iamPassRoleRequirement": "Tạo/cập nhật Lambda cần quyền iam:PassRole cho arn:aws:iam::507796976785:role/LabRole; script không tạo/sửa IAM user/role/policy và chỉ xác minh thực tế khi chạy phase deploy.",
+  "labRoleLeastPrivilegeLimitation": "AWS Learner Lab chỉ cho phép sử dụng LabRole dùng chung và cấm tạo/sửa IAM user/role/policy. Do đó API Lambda và Consumer Lambda không thể tách hai execution role least-privilege riêng biệt cho từng bảng/queue; rủi ro được giảm thiểu bằng xác thực AWS_IAM trên HTTP API, chặn Function URL, validate input/config, conditional write và giới hạn concurrency.",
+  "liveThrottling429Test": "NOT_RUN"
+}
+W3-09 SECURITY AUDIT PASS — chỉ đọc; kiểm tra cấu hình throttling PASS, live 429 test NOT_RUN
+TC15 correlation: {"orderId": "W309-20261225143427-E2E", "initialMessageId": "35f122b3-52d7-471e-8763-b7feae1e2580", "initialRequestId": "1cd3b0e0-ba0f-5e31-a1d6-d3483b245f17", "duplicateMessageId": "4a08e9a2-2f6f-4598-a07c-933269327432", "duplicateRequestId": "c2e665ed-d9c5-5ed1-9991-064558fb1ed2", "conflictRequestId": "1f9b84e8-9081-490e-9f4e-918ef46badcf", "conflictLogSource": "tail", "conflictVerificationMode": "nested_record_errors_verified", "conflictNestedRecordErrorsPresent": true, "conflictNestedRecordErrorsVerified": true, "conflictNestedRecordErrorsSource": "runtime_log", "emfMetricsObserved": ["DuplicateOrders", "OrderConflicts", "OrderErrors", "OrderRetries", "OrdersProcessed", "OrdersReceived", "ProcessingDuration"], "emfLogStreams": ["2026/12/25/[$LATEST]cf8ae8aaab4f42d0ab444b33c5d7445d"], "queues": {"source": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "dlq": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}}, "throttlingConfigStatus": "EXPLICIT_CONFIGURED", "liveThrottling429Test": "NOT_RUN"}
+W3-09 TC15 VERIFY PASS — tích hợp đầy đủ, bảo mật và cấu hình cuối phiên hợp lệ (live 429 test: NOT_RUN)

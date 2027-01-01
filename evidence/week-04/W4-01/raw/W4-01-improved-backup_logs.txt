@@ -1,0 +1,81 @@
+=== HARDCRASH CLEANUP ===
+Time: 2026-12-25T16:00:48.325313+00:00
+Account ID: 507796976785
+Region: us-east-1
+Case: HARDCRASH
+Phase: CLEANUP
+Run ID: W401-20261225154257
+Git SHA: f9b8f4d05bb7ea6cd68f31b40269422f7c8fd48f
+Apply: True
+{"faultMode": "off", "mapping": "Disabled", "sourceQueue": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "dlq": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}}
+W4-01 HARDCRASH CLEANUP PASS — không purge queue, không xóa tài nguyên
+=== DYNAMODB BACKUP ===
+=== CLOUDWATCH LOGS BACKUP ===
+=== MONITORING BACKUP ===
+=== EVENT SOURCE MAPPING BACKUP ===
+=== BACKUP SUMMARY ===
+Persisted orders:
+94
+Total processingCount:
+94
+Idempotency records:
+94
+API log events:
+399
+Consumer log events:
+932
+total 932K
+-rw-r--r--. 1 cloudshell-user cloudshell-user 3.9K Dec 25 16:01 alarms.json
+-rw-r--r--. 1 cloudshell-user cloudshell-user 153K Dec 25 16:01 api-cloudwatch-full.json
+-rw-r--r--. 1 cloudshell-user cloudshell-user 547K Dec 25 16:01 consumer-cloudwatch-full.json
+-rw-r--r--. 1 cloudshell-user cloudshell-user 3.6K Dec 25 16:01 dashboard.json
+-rw-------. 1 cloudshell-user cloudshell-user 2.6K Dec 25 16:01 deployment-manifest.json
+-rw-r--r--. 1 cloudshell-user cloudshell-user  879 Dec 25 16:01 event-source-mapping.json
+-rw-r--r--. 1 cloudshell-user cloudshell-user 138K Dec 25 16:01 idempotency-full.json
+-rw-r--r--. 1 cloudshell-user cloudshell-user  71K Dec 25 16:01 orders-full.json
+=== FINAL CLEANUP DRY RUN ===
+Time: 2026-12-25T16:01:18.077207+00:00
+Account ID: 507796976785
+Region: us-east-1
+Prefix: lambda-powertools-baseline
+Phase: CLEANUP
+Apply: False
+CLEANUP PLAN (không purge queue, không redrive): {
+  "api": "lambda-powertools-baseline-http-api",
+  "mappings": [
+    "10a5905f-33ef-486e-bafd-cc7f22bcb296"
+  ],
+  "consumerFn": "lambda-powertools-baseline-consumer",
+  "apiFn": "lambda-powertools-baseline-api",
+  "dashboard": "lambda-powertools-order-processing-monitoring",
+  "alarms": [
+    "lambda-powertools-order-processing-dlq-messages-alarm",
+    "lambda-powertools-order-processing-lambda-errors-alarm"
+  ],
+  "queue": "lambda-powertools-baseline-queue",
+  "dlq": "lambda-powertools-baseline-dlq",
+  "ordersTable": "lambda-powertools-baseline-orders",
+  "idempotencyTable": "lambda-powertools-improved-idempotency",
+  "logGroups": [
+    "/aws/lambda/lambda-powertools-baseline-api",
+    "/aws/lambda/lambda-powertools-baseline-consumer"
+  ],
+  "guards": {
+    "phase": "cleanup",
+    "mappings": [
+      "10a5905f-33ef-486e-bafd-cc7f22bcb296"
+    ],
+    "sourceQueue": {
+      "ApproximateNumberOfMessages": 0,
+      "ApproximateNumberOfMessagesNotVisible": 0,
+      "ApproximateNumberOfMessagesDelayed": 0
+    },
+    "dlq": {
+      "ApproximateNumberOfMessages": 0,
+      "ApproximateNumberOfMessagesNotVisible": 0,
+      "ApproximateNumberOfMessagesDelayed": 0
+    }
+  }
+}
+W3-09 CLEANUP DRY-RUN — chưa xóa tài nguyên (cần --apply)
+=== RESOURCE BACKUP COMPLETED ===

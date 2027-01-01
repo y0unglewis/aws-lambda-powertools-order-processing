@@ -1,0 +1,10 @@
+Time: 2026-12-25T15:42:57.548540+00:00
+Account ID: 507796976785
+Region: us-east-1
+Case: HARDCRASH
+Phase: PREFLIGHT
+Run ID: W401-20261225154257
+Git SHA: f9b8f4d05bb7ea6cd68f31b40269422f7c8fd48f
+Apply: False
+{"case": "hardcrash", "consumerTimeout": 10, "mappingState": "Disabled", "dlqCounts": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "totalReservedConcurrency": 7}
+W4-01 HARDCRASH PREFLIGHT PASS — chỉ đọc

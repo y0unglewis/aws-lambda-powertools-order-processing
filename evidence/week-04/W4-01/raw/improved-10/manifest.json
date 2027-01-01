@@ -1,0 +1,307 @@
+{
+  "task": "W4-01",
+  "kind": "benchmark-run",
+  "account": "507796976785",
+  "region": "us-east-1",
+  "prefix": "lambda-powertools-baseline",
+  "variant": "improved",
+  "runId": "W401-20261225141117",
+  "gitSha": "f7e79f463904a652095f39be14683bdca53e35b0",
+  "apiCodeSha256": "kAjFjFqsDTgp/p4f6E1VvB11IadQb+CsjcBAxmEVQNk=",
+  "consumerCodeSha256": "44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=",
+  "workload": {
+    "events": 10,
+    "seed": 20261223,
+    "duplicateRatio": 0.3,
+    "uniqueCount": 7,
+    "duplicateCount": 3,
+    "fixtureDigestSha256": "043702f63ead366abe564241bb062f10a78c668324abfbd200a4022d1d64dfea",
+    "rateRps": 2.0,
+    "maxInFlight": 2,
+    "retryOnThrottle": false,
+    "maxRetries": 0,
+    "apiGetPollingUsed": false,
+    "uniqueOrders": [
+      {
+        "orderId": "W401-20261225141117-ORD-001",
+        "productId": "PROD-001",
+        "quantity": 3,
+        "unitPrice": 150000
+      },
+      {
+        "orderId": "W401-20261225141117-ORD-002",
+        "productId": "PROD-002",
+        "quantity": 3,
+        "unitPrice": 200000
+      },
+      {
+        "orderId": "W401-20261225141117-ORD-003",
+        "productId": "PROD-003",
+        "quantity": 3,
+        "unitPrice": 120000
+      },
+      {
+        "orderId": "W401-20261225141117-ORD-004",
+        "productId": "PROD-004",
+        "quantity": 3,
+        "unitPrice": 350000
+      },
+      {
+        "orderId": "W401-20261225141117-ORD-005",
+        "productId": "PROD-005",
+        "quantity": 1,
+        "unitPrice": 90000
+      },
+      {
+        "orderId": "W401-20261225141117-ORD-006",
+        "productId": "PROD-001",
+        "quantity": 3,
+        "unitPrice": 150000
+      },
+      {
+        "orderId": "W401-20261225141117-ORD-007",
+        "productId": "PROD-002",
+        "quantity": 3,
+        "unitPrice": 200000
+      }
+    ]
+  },
+  "configSnapshot": {
+    "apiRuntime": "nodejs22.x",
+    "apiTimeout": 10,
+    "apiMemoryMb": 256,
+    "consumerRuntime": "nodejs22.x",
+    "consumerTimeout": 10,
+    "consumerMemoryMb": 256,
+    "apiReservedConcurrency": 2,
+    "consumerReservedConcurrency": 5,
+    "totalReservedConcurrency": 7,
+    "esmState": "Enabled",
+    "esmBatchSize": 5,
+    "esmBatchingWindowSeconds": 0,
+    "esmMaxConcurrency": 5,
+    "esmFunctionResponseTypes": [
+      "ReportBatchItemFailures"
+    ],
+    "sqsVisibilityTimeout": 60,
+    "sqsMaxReceiveCount": 5,
+    "stageThrottleBurst": 10,
+    "stageThrottleRate": 5.0,
+    "hasIdempotencyTable": true,
+    "idempotencyTtlStatus": "ENABLED"
+  },
+  "startedAtEpochMs": 1798207916987,
+  "finishedAtEpochMs": 1798207921645,
+  "requests": [
+    {
+      "seq": 1,
+      "orderId": "W401-20261225141117-ORD-004",
+      "payload": {
+        "orderId": "W401-20261225141117-ORD-004",
+        "productId": "PROD-004",
+        "quantity": 3,
+        "unitPrice": 350000
+      },
+      "isDuplicateInput": false,
+      "sentAtEpochMs": 1798207916988,
+      "responseAtEpochMs": 1798207918068,
+      "apiLatencyMs": 1080.269,
+      "httpStatus": 202,
+      "apiRequestId": "I8fzHieyIAMEPow=",
+      "messageId": null,
+      "attempts": 1,
+      "errorTypeHeader": null,
+      "error": null,
+      "retryHistory": []
+    },
+    {
+      "seq": 2,
+      "orderId": "W401-20261225141117-ORD-001",
+      "payload": {
+        "orderId": "W401-20261225141117-ORD-001",
+        "productId": "PROD-001",
+        "quantity": 3,
+        "unitPrice": 150000
+      },
+      "isDuplicateInput": true,
+      "sentAtEpochMs": 1798207917488,
+      "responseAtEpochMs": 1798207918441,
+      "apiLatencyMs": 953.271,
+      "httpStatus": 202,
+      "apiRequestId": "I8fzLgU8IAMEPbw=",
+      "messageId": null,
+      "attempts": 1,
+      "errorTypeHeader": null,
+      "error": null,
+      "retryHistory": []
+    },
+    {
+      "seq": 3,
+      "orderId": "W401-20261225141117-ORD-007",
+      "payload": {
+        "orderId": "W401-20261225141117-ORD-007",
+        "productId": "PROD-002",
+        "quantity": 3,
+        "unitPrice": 200000
+      },
+      "isDuplicateInput": false,
+      "sentAtEpochMs": 1798207918068,
+      "responseAtEpochMs": 1798207918150,
+      "apiLatencyMs": 81.996,
+      "httpStatus": 202,
+      "apiRequestId": "I8fzRigRoAMEZXg=",
+      "messageId": null,
+      "attempts": 1,
+      "errorTypeHeader": null,
+      "error": null,
+      "retryHistory": []
+    },
+    {
+      "seq": 4,
+      "orderId": "W401-20261225141117-ORD-006",
+      "payload": {
+        "orderId": "W401-20261225141117-ORD-006",
+        "productId": "PROD-001",
+        "quantity": 3,
+        "unitPrice": 150000
+      },
+      "isDuplicateInput": false,
+      "sentAtEpochMs": 1798207918568,
+      "responseAtEpochMs": 1798207918643,
+      "apiLatencyMs": 74.528,
+      "httpStatus": 202,
+      "apiRequestId": "I8fzWj68oAMEPVg=",
+      "messageId": null,
+      "attempts": 1,
+      "errorTypeHeader": null,
+      "error": null,
+      "retryHistory": []
+    },
+    {
+      "seq": 5,
+      "orderId": "W401-20261225141117-ORD-001",
+      "payload": {
+        "orderId": "W401-20261225141117-ORD-001",
+        "productId": "PROD-001",
+        "quantity": 3,
+        "unitPrice": 150000
+      },
+      "isDuplicateInput": true,
+      "sentAtEpochMs": 1798207919068,
+      "responseAtEpochMs": 1798207919143,
+      "apiLatencyMs": 75.15,
+      "httpStatus": 202,
+      "apiRequestId": "I8fzbi3MoAMEZ7Q=",
+      "messageId": null,
+      "attempts": 1,
+      "errorTypeHeader": null,
+      "error": null,
+      "retryHistory": []
+    },
+    {
+      "seq": 6,
+      "orderId": "W401-20261225141117-ORD-001",
+      "payload": {
+        "orderId": "W401-20261225141117-ORD-001",
+        "productId": "PROD-001",
+        "quantity": 3,
+        "unitPrice": 150000
+      },
+      "isDuplicateInput": false,
+      "sentAtEpochMs": 1798207919568,
+      "responseAtEpochMs": 1798207919642,
+      "apiLatencyMs": 74.198,
+      "httpStatus": 202,
+      "apiRequestId": "I8fzgiMMIAMEPXQ=",
+      "messageId": null,
+      "attempts": 1,
+      "errorTypeHeader": null,
+      "error": null,
+      "retryHistory": []
+    },
+    {
+      "seq": 7,
+      "orderId": "W401-20261225141117-ORD-007",
+      "payload": {
+        "orderId": "W401-20261225141117-ORD-007",
+        "productId": "PROD-002",
+        "quantity": 3,
+        "unitPrice": 200000
+      },
+      "isDuplicateInput": true,
+      "sentAtEpochMs": 1798207920068,
+      "responseAtEpochMs": 1798207920155,
+      "apiLatencyMs": 87.162,
+      "httpStatus": 202,
+      "apiRequestId": "I8fzliXZIAMEZgQ=",
+      "messageId": null,
+      "attempts": 1,
+      "errorTypeHeader": null,
+      "error": null,
+      "retryHistory": []
+    },
+    {
+      "seq": 8,
+      "orderId": "W401-20261225141117-ORD-005",
+      "payload": {
+        "orderId": "W401-20261225141117-ORD-005",
+        "productId": "PROD-005",
+        "quantity": 1,
+        "unitPrice": 90000
+      },
+      "isDuplicateInput": false,
+      "sentAtEpochMs": 1798207920568,
+      "responseAtEpochMs": 1798207920645,
+      "apiLatencyMs": 76.802,
+      "httpStatus": 202,
+      "apiRequestId": "I8fzqiRMIAMEZ0w=",
+      "messageId": null,
+      "attempts": 1,
+      "errorTypeHeader": null,
+      "error": null,
+      "retryHistory": []
+    },
+    {
+      "seq": 9,
+      "orderId": "W401-20261225141117-ORD-003",
+      "payload": {
+        "orderId": "W401-20261225141117-ORD-003",
+        "productId": "PROD-003",
+        "quantity": 3,
+        "unitPrice": 120000
+      },
+      "isDuplicateInput": false,
+      "sentAtEpochMs": 1798207921068,
+      "responseAtEpochMs": 1798207921165,
+      "apiLatencyMs": 96.583,
+      "httpStatus": 202,
+      "apiRequestId": "I8fzvhnGoAMEZzg=",
+      "messageId": null,
+      "attempts": 1,
+      "errorTypeHeader": null,
+      "error": null,
+      "retryHistory": []
+    },
+    {
+      "seq": 10,
+      "orderId": "W401-20261225141117-ORD-002",
+      "payload": {
+        "orderId": "W401-20261225141117-ORD-002",
+        "productId": "PROD-002",
+        "quantity": 3,
+        "unitPrice": 200000
+      },
+      "isDuplicateInput": false,
+      "sentAtEpochMs": 1798207921568,
+      "responseAtEpochMs": 1798207921644,
+      "apiLatencyMs": 76.47,
+      "httpStatus": 202,
+      "apiRequestId": "I8fz0jpToAMEPlA=",
+      "messageId": null,
+      "attempts": 1,
+      "errorTypeHeader": null,
+      "error": null,
+      "retryHistory": []
+    }
+  ]
+}

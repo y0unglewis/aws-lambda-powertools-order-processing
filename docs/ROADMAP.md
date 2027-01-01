@@ -1,6 +1,6 @@
 # Kế hoạch — Giai đoạn 1
 
-Thời gian: 04/12/2026–01/01/2027. Xem [lịch báo cáo](REPORT_SCHEDULE.md). Tối thiểu 8 giờ mỗi tuần. Tổng kế hoạch 45 giờ (10/18/8/9), không phải giờ công thực tế; điều chỉnh theo quyền Lab và công việc phát sinh.
+Thời gian: 04/12/2026–01/01/2027. Xem [lịch báo cáo](REPORT_SCHEDULE.md). Tối thiểu 8 giờ mỗi tuần. Tổng kế hoạch 44 giờ (10/18/8/8), không phải giờ công thực tế; điều chỉnh theo quyền Lab và công việc phát sinh.
 
 | Tuần | Hạn báo cáo | Mục tiêu | Đầu ra |
 |---|---|---|---|

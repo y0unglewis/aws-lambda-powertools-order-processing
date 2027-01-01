@@ -1,0 +1,355 @@
+Time: 2026-12-25T14:24:21.069469+00:00
+Account ID: 507796976785
+Region: us-east-1
+Variant: improved
+Run ID: W401-20261225142046
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Phase: VERIFY
+Events: 100 DuplicateRatio: 0.3 Seed: 20261223
+Apply: False
+{
+  "task": "W4-01",
+  "kind": "benchmark-summary",
+  "verifiedAtUtc": "2026-12-25T14:24:37.296645+00:00",
+  "account": "507796976785",
+  "region": "us-east-1",
+  "variant": "improved",
+  "runId": "W401-20261225142046",
+  "gitSha": "f7e79f463904a652095f39be14683bdca53e35b0",
+  "apiCodeSha256": "kAjFjFqsDTgp/p4f6E1VvB11IadQb+CsjcBAxmEVQNk=",
+  "consumerCodeSha256": "44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=",
+  "workload": {
+    "events": 100,
+    "seed": 20261223,
+    "duplicateRatio": 0.3,
+    "uniqueOrdersPlanned": 70,
+    "duplicateInputsPlanned": 30,
+    "fixtureDigestSha256": "5413f047be2381ca7e0654826b1ea3ec762d6abd46555e44b5a13feb7ec1851c",
+    "acceptedPatternDigestSha256": "1c573b6644b7abd4f7d60535393d6972efed52f46b71e9554ebba54b53464b82",
+    "rateRps": 2.0,
+    "maxInFlight": 2,
+    "retryOnThrottle": false,
+    "maxRetries": 0,
+    "apiGetPollingUsedDuringBenchmark": false
+  },
+  "configSnapshot": {
+    "apiRuntime": "nodejs22.x",
+    "apiTimeout": 10,
+    "apiMemoryMb": 256,
+    "consumerRuntime": "nodejs22.x",
+    "consumerTimeout": 10,
+    "consumerMemoryMb": 256,
+    "apiReservedConcurrency": 2,
+    "consumerReservedConcurrency": 5,
+    "totalReservedConcurrency": 7,
+    "esmState": "Enabled",
+    "esmBatchSize": 5,
+    "esmBatchingWindowSeconds": 0,
+    "esmMaxConcurrency": 5,
+    "esmFunctionResponseTypes": [
+      "ReportBatchItemFailures"
+    ],
+    "sqsVisibilityTimeout": 60,
+    "sqsMaxReceiveCount": 5,
+    "stageThrottleBurst": 10,
+    "stageThrottleRate": 5.0,
+    "hasIdempotencyTable": true,
+    "idempotencyTtlStatus": "ENABLED"
+  },
+  "completeness": {
+    "allQueuesDrained": true,
+    "dlqEmpty": true,
+    "allAcceptedUniqueOrdersPersisted": true,
+    "missingAcceptedOrders": [],
+    "unprocessedOrders": [],
+    "businessFieldMismatches": [],
+    "invalidProcessingCountOrders": [],
+    "businessCompleted": true,
+    "evidenceComplete": true,
+    "missingEvidenceReasons": [],
+    "runCompleted": true
+  },
+  "counts": {
+    "totalInputRequests": 100,
+    "uniqueInputOrders": 70,
+    "acceptedRequests202": 100,
+    "uniqueAcceptedOrders": 70,
+    "failedRequests": 0,
+    "httpStatusCounts": {
+      "202": 100
+    },
+    "persistedOrders": 70,
+    "businessSideEffects": 70,
+    "duplicateSideEffects": 0,
+    "ordersWithProcessingCountGt1": 0,
+    "lambdaInvocations": 100,
+    "uncorrelatedInvocationsExcluded": 0,
+    "lambdaColdStarts": 0,
+    "distinctMessageIds": 100,
+    "successfulProcessedLogLines": null,
+    "recordAttempts": 100,
+    "recordAttemptsNote": "Lấy từ EMF OrdersReceived đã tương quan theo requestId và ranh giới START..REPORT.",
+    "baselineLogStats": null,
+    "structured": {
+      "executed": 70,
+      "success": 100,
+      "failed": 0,
+      "retries": 0,
+      "distinctMessageIds": 100
+    },
+    "emfTotals": {
+      "OrdersReceived": 100,
+      "OrdersProcessed": 70,
+      "DuplicateOrders": 30,
+      "OrderErrors": null,
+      "OrderRetries": null,
+      "OrderConflicts": null
+    },
+    "emfAttribution": {
+      "method": "requestId_and_START_REPORT_boundary",
+      "reliable": true,
+      "incompleteReasons": [],
+      "correlatedRequestIds": [
+        "0026ab3c-bd52-5c57-843b-c894c37395f1",
+        "0408e3d2-1dd8-5cc2-b097-807a63e7691e",
+        "04886c21-ab9b-5566-8da6-0f89d5a1ccc0",
+        "0819fbc4-4877-5a73-adc5-986c362fde4c",
+        "09ab550a-b261-5ec5-8de1-36a2cc2cad08",
+        "0cd249c7-5539-541a-a6b9-2a6f2b0c5303",
+        "0e7e658b-1538-5e3b-9819-06236b70edf6",
+        "135a6aad-cb59-56d0-a928-0905b513c58b",
+        "13d50d17-2aa6-52bc-b36c-6ebf54e12ea0",
+        "15235f84-c399-5248-bf0a-3c2cbdaa306b",
+        "17098eed-afe4-5fc4-b612-ed45d1b2dbfb",
+        "18a1d82d-b3c4-524b-97fd-bb85cd874d47",
+        "1a09d54d-672d-5d67-a8b8-b6e51904557c",
+        "1c3b1495-9833-5412-8eae-773de67dac09",
+        "1e5af2b2-bc7c-5845-97c3-911ac2289c7a",
+        "20e4aedc-e22c-5040-85db-cd749c6db59c",
+        "27c75058-835c-5265-a61e-33f0fd6381a8",
+        "28100a90-79f4-5807-8bc4-693807a6641b",
+        "29aea604-d185-53a2-be5f-c5acafc03b34",
+        "2dc1d9e0-29eb-55ca-a47d-ba4857b38016",
+        "2e66b199-328d-5b6e-b8b4-d2314cbdf375",
+        "2f24d314-8339-5714-8f2a-b0bcfd743818",
+        "3150f51c-2be2-5243-9ac9-96b455d1c18e",
+        "33d3cf6c-5090-5d67-83e0-acc42edf726b",
+        "398b9506-4af3-50d0-8ac3-f6ae34dc8976",
+        "39e8012f-80a4-5c88-b668-6287fe8a6eab",
+        "3a8d2aba-c9b7-5718-acdc-4912b785af03",
+        "456a1363-65d6-51d3-acb7-70cb1bf58edf",
+        "459cc00a-f09e-5b22-b473-a3a28eaf8284",
+        "45ed6d83-33a4-510a-8071-0e2b4dedf3b6",
+        "4c196179-059a-541e-8d9c-02d17ba60021",
+        "4c57d033-b805-5a95-8f5e-b39bc63fb8b6",
+        "4cab53cb-3535-5cb7-93e3-30634b77cf7a",
+        "5928ba6d-747d-5322-89e2-d9c50a4b10ef",
+        "5ad2c736-15ae-56e4-93e1-a49e6be5fb84",
+        "5d76fb39-65e1-5044-b3ba-98911bd1ef48",
+        "5f21da55-54d0-5e8b-be45-b9fd2a8ceab4",
+        "60009dc2-1db2-552e-9d45-fe6a63fdcd35",
+        "60095cf3-b788-59fa-9b17-3f5bc9df25e6",
+        "638aa276-1a02-5710-b8f7-c1de644e4f86",
+        "68c1658b-4019-59b4-b5d4-06233e2e4ead",
+        "6d760911-3105-5a37-9595-6ab94f339456",
+        "7278859b-ce8a-5292-a7dd-e633b0b3874e",
+        "742981c0-82ea-57ad-9e83-e268fcdea0b4",
+        "756c140b-b5fe-5f0e-9298-77a3cbd34817",
+        "7a47aa3a-43ce-5e8e-bbe2-c9923dfa0d43",
+        "7b390468-f1fa-5e59-a9ca-67c08fb9f6cf",
+        "7e209456-40bc-5275-ab9a-f7fe3e8481b8",
+        "84b53280-0ccb-5f1f-8baf-512872871b7f",
+        "88960627-32e1-5602-863d-658f4cade4be",
+        "8a7aafc7-7958-5ee0-9f5a-cc6f0766d676",
+        "8bd13553-3a7a-5e3a-94b3-56fb4430e35a",
+        "8e37a77f-c4de-5c66-86c5-c4d7bae2ceda",
+        "8fdf367a-9be4-5dab-88fa-55d2e5d62e66",
+        "920b3a98-dfe4-547c-aefd-5930a1b7ecea",
+        "9332f444-d45e-519b-8d4b-97ecaa14b640",
+        "93b70d05-867a-51dc-b292-6eadf8420ed0",
+        "966494b0-2ca2-56f1-bb9c-f718528eff57",
+        "97b81cc0-ce8a-53d7-b3e7-7f68b0aac1f4",
+        "98611ae8-5907-5289-9237-7940273bacf4",
+        "9ccdb4db-ac2b-5404-a691-d773d2178a79",
+        "9eaf88bc-2f19-514a-89fe-eb1451535cea",
+        "a21a8b56-3db6-5d02-8aa9-e8fe438bf363",
+        "a459a0c6-675f-5a58-864f-c36e1906fe67",
+        "a6bbaa62-9dc9-5736-bd21-c9cae3f0b83a",
+        "a9d7ce04-193b-5f9f-adc3-adac676ba844",
+        "afe169d9-2cb0-50eb-b2e0-0a715287c326",
+        "b08f4eda-7d4c-5f69-b13c-2d720367c6cf",
+        "b358d9c4-67a3-5d12-967b-ba6c19edbedf",
+        "b51d6ab8-be25-5163-b511-0910c008467a",
+        "b6c928a5-65f4-5c57-a885-4b0d1bb081f7",
+        "bb1ef633-de1d-583b-a9f2-959ba059c55b",
+        "bc325ca4-f041-5728-a925-3f0c8e031a88",
+        "bcd97e15-2ddf-58d7-88a4-1dbd538c64cb",
+        "c3f56543-6bc7-5edd-a350-06eb15f2acfe",
+        "c696963a-899f-5f08-adff-f592f7a4f169",
+        "c9040ab4-90e4-5db1-8c51-691ceea885aa",
+        "cc3a7aaf-bb70-59a3-9a83-1907c530cd9c",
+        "cd279553-0784-5e73-92d3-f6fb79aaf96a",
+        "cefb5579-4c75-5c11-a244-36d1323229cd",
+        "d06752b7-216f-5261-a8f7-311f5f59bbc7",
+        "d484877f-e059-5bb8-83be-e4d79e6295d9",
+        "d4ee58db-30d1-5936-92ef-3b734efdc12d",
+        "d5ab99f7-86f4-5442-897d-fa5ff8bc79e2",
+        "da70c5b5-8603-50c6-8552-a61df835251a",
+        "dd0cf381-27e0-5b7f-9a02-902959cfd95c",
+        "deb56f11-c444-5329-9e23-0cb9ba029d54",
+        "df538b50-12a5-539e-98c6-e8f86c875487",
+        "e570bfad-fa90-5f5a-9122-dc0584d95c97",
+        "e6acbed6-f85b-5241-854c-dd7e861e4e5d",
+        "e8733cf5-0a10-5fee-8d2a-5f5d74569a32",
+        "e9b296b5-571c-5831-b3e9-f51d2948642d",
+        "eb6aa62c-b80f-50df-87b9-c584c6314263",
+        "f3460a70-42e8-5e63-8527-69d83cb9b6f5",
+        "f3abc93f-693a-5e25-b81c-aa97177b5239",
+        "f7a46ad9-567f-535d-8dd5-0971282a7bcb",
+        "f8a18596-4b33-535a-94c1-e63e351eeafc",
+        "f97dfd19-9d3b-5e49-b812-9eb1e36e9a76",
+        "fc630b1b-1279-51b4-8d25-68b36c4869af",
+        "fc8b15cc-d565-508c-9df6-7664ab585eed"
+      ],
+      "attributedEmfEventCount": 100,
+      "excludedForeignEmfEventCount": 0,
+      "unattributedEmfOnCorrelatedStreams": 0,
+      "unattributedEmfTotal": 0,
+      "mixedInvocations": []
+    },
+    "sourceQueueRemaining": {
+      "ApproximateNumberOfMessages": 0,
+      "ApproximateNumberOfMessagesNotVisible": 0,
+      "ApproximateNumberOfMessagesDelayed": 0
+    },
+    "dlqMessages": {
+      "ApproximateNumberOfMessages": 0,
+      "ApproximateNumberOfMessagesNotVisible": 0,
+      "ApproximateNumberOfMessagesDelayed": 0
+    }
+  },
+  "cloudWatchMetrics": {
+    "namespace": "AWS/Lambda",
+    "windowStartUtc": "2026-12-25T14:21:00+00:00",
+    "windowEndUtc": "2026-12-25T14:27:00+00:00",
+    "periodSeconds": 60,
+    "apiFunctionName": "lambda-powertools-baseline-api",
+    "consumerFunctionName": "lambda-powertools-baseline-consumer",
+    "doNotSumFunctionMaxima": true,
+    "concurrencyNote": "ConcurrentExecutions (Maximum) được thu thập riêng cho API Lambda và Consumer Lambda; KHÔNG cộng hai giá trị Maximum để kết luận concurrency đồng thời toàn hệ thống.",
+    "api": {
+      "ConcurrentExecutions": {
+        "statistic": "Maximum",
+        "periodSeconds": 60,
+        "datapointCount": 2,
+        "value": 1.0
+      },
+      "Invocations": {
+        "statistic": "Sum",
+        "periodSeconds": 60,
+        "datapointCount": 2,
+        "value": 100.0
+      },
+      "Errors": {
+        "statistic": "Sum",
+        "periodSeconds": 60,
+        "datapointCount": 2,
+        "value": 0.0
+      },
+      "Throttles": {
+        "statistic": "Sum",
+        "periodSeconds": 60,
+        "datapointCount": 2,
+        "value": 0.0
+      }
+    },
+    "consumer": {
+      "ConcurrentExecutions": {
+        "statistic": "Maximum",
+        "periodSeconds": 60,
+        "datapointCount": 2,
+        "value": 2.0
+      },
+      "Invocations": {
+        "statistic": "Sum",
+        "periodSeconds": 60,
+        "datapointCount": 2,
+        "value": 100.0
+      },
+      "Errors": {
+        "statistic": "Sum",
+        "periodSeconds": 60,
+        "datapointCount": 2,
+        "value": 0.0
+      },
+      "Throttles": {
+        "statistic": "Sum",
+        "periodSeconds": 60,
+        "datapointCount": 2,
+        "value": 0.0
+      }
+    },
+    "rawFile": "cloudwatch_metrics.json"
+  },
+  "latenciesMs": {
+    "definition": "mean = arithmetic mean; p95 = linear interpolation on sorted finite samples (rank = 0.95 * (n - 1)); missing/unmeasurable = null (never substituted with 0).",
+    "apiResponseAll": {
+      "count": 100,
+      "mean": 69.637,
+      "p95": 89.93,
+      "min": 33.651,
+      "max": 324.374
+    },
+    "apiResponseAccepted202": {
+      "count": 100,
+      "mean": 69.637,
+      "p95": 89.93,
+      "min": 33.651,
+      "max": 324.374
+    },
+    "lambdaReportDuration": {
+      "count": 100,
+      "mean": 44.927,
+      "p95": 103.08,
+      "min": 7.7,
+      "max": 360.25
+    },
+    "processingDurationEmf": {
+      "count": 100,
+      "mean": 33.305,
+      "p95": 60.638,
+      "min": 5.216,
+      "max": 326.112
+    },
+    "endToEnd": {
+      "count": 70,
+      "mean": 124.929,
+      "p95": 185.0,
+      "min": 73.0,
+      "max": 675.0
+    },
+    "endToEndSampleStats": {
+      "totalUniqueAccepted": 70,
+      "validSamples": 70,
+      "missingSamples": 0,
+      "excludedNegativeSkewSamples": 0,
+      "excludedReasons": {
+        "orderNotPersisted": 0,
+        "missingOrInvalidProcessedAt": 0,
+        "negativeClockSkew": 0,
+        "noAccepted202Timestamp": 0
+      }
+    }
+  },
+  "caveats": {
+    "exactlyOnceClaimed": false,
+    "costSavingsInferredFromDuplicateRatio": false,
+    "failedRequestsRetained": true,
+    "cloudWatchConcurrencyNote": "ConcurrentExecutions (Maximum) được thu thập riêng cho API Lambda và Consumer Lambda; KHÔNG cộng hai giá trị Maximum để kết luận concurrency đồng thời toàn hệ thống.",
+    "processedAtSemantics": "Cả Baseline (v0.1.0-baseline:src/repositories/order.repository.ts:32 dùng if_not_exists(processedAt, :processedAt)) và Improved (PutCommand conditional write) đều giữ nguyên processedAt của lần ghi đầu tiên. Timestamp processedAt do ứng dụng sinh (prepareOrder dùng new Date().toISOString()) TRƯỚC khi DynamoDB xác nhận ghi thành công.",
+    "endToEndNote": "Đo từ sentAtEpochMs của request 202 đầu tiên phía client đến processedAt của ứng dụng trên Lambda; chịu ảnh hưởng lệch đồng hồ client-AWS. Xem endToEndSampleStats cho số mẫu hợp lệ/thiếu/bị loại.",
+    "baselineVsImprovedDifferences": "Xem intentionalArchitecturalDiffs và unintendedConfigDiffs trong phase compare."
+  }
+}
+Exported raw results to: /home/cloudshell-user/w4-01-20261225125328/evidence/improved-100
+W4-01 BENCHMARK VERIFY PASS — hoàn thành cả nghiệp vụ và bằng chứng, raw JSON/CSV giữ nguyên request lỗi

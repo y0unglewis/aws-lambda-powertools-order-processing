@@ -1,0 +1,126 @@
+{
+  "namespace": "AWS/Lambda",
+  "windowStartUtc": "2026-12-25T13:16:00+00:00",
+  "windowEndUtc": "2026-12-25T13:21:00+00:00",
+  "periodSeconds": 60,
+  "apiFunctionName": "lambda-powertools-baseline-api",
+  "consumerFunctionName": "lambda-powertools-baseline-consumer",
+  "doNotSumFunctionMaxima": true,
+  "concurrencyNote": "ConcurrentExecutions (Maximum) được thu thập riêng cho API Lambda và Consumer Lambda; KHÔNG cộng hai giá trị Maximum để kết luận concurrency đồng thời toàn hệ thống.",
+  "api": {
+    "ConcurrentExecutions": {
+      "metricName": "ConcurrentExecutions",
+      "statistic": "Maximum",
+      "periodSeconds": 60,
+      "datapointCount": 1,
+      "value": 2.0,
+      "rawDatapoints": [
+        {
+          "timestampUtc": "2026-12-25T13:16:00+00:00",
+          "value": 2.0,
+          "unit": "Count"
+        }
+      ]
+    },
+    "Invocations": {
+      "metricName": "Invocations",
+      "statistic": "Sum",
+      "periodSeconds": 60,
+      "datapointCount": 1,
+      "value": 10.0,
+      "rawDatapoints": [
+        {
+          "timestampUtc": "2026-12-25T13:16:00+00:00",
+          "value": 10.0,
+          "unit": "Count"
+        }
+      ]
+    },
+    "Errors": {
+      "metricName": "Errors",
+      "statistic": "Sum",
+      "periodSeconds": 60,
+      "datapointCount": 1,
+      "value": 0.0,
+      "rawDatapoints": [
+        {
+          "timestampUtc": "2026-12-25T13:16:00+00:00",
+          "value": 0.0,
+          "unit": "Count"
+        }
+      ]
+    },
+    "Throttles": {
+      "metricName": "Throttles",
+      "statistic": "Sum",
+      "periodSeconds": 60,
+      "datapointCount": 1,
+      "value": 0.0,
+      "rawDatapoints": [
+        {
+          "timestampUtc": "2026-12-25T13:16:00+00:00",
+          "value": 0.0,
+          "unit": "Count"
+        }
+      ]
+    }
+  },
+  "consumer": {
+    "ConcurrentExecutions": {
+      "metricName": "ConcurrentExecutions",
+      "statistic": "Maximum",
+      "periodSeconds": 60,
+      "datapointCount": 1,
+      "value": 4.0,
+      "rawDatapoints": [
+        {
+          "timestampUtc": "2026-12-25T13:16:00+00:00",
+          "value": 4.0,
+          "unit": "Count"
+        }
+      ]
+    },
+    "Invocations": {
+      "metricName": "Invocations",
+      "statistic": "Sum",
+      "periodSeconds": 60,
+      "datapointCount": 1,
+      "value": 10.0,
+      "rawDatapoints": [
+        {
+          "timestampUtc": "2026-12-25T13:16:00+00:00",
+          "value": 10.0,
+          "unit": "Count"
+        }
+      ]
+    },
+    "Errors": {
+      "metricName": "Errors",
+      "statistic": "Sum",
+      "periodSeconds": 60,
+      "datapointCount": 1,
+      "value": 0.0,
+      "rawDatapoints": [
+        {
+          "timestampUtc": "2026-12-25T13:16:00+00:00",
+          "value": 0.0,
+          "unit": "Count"
+        }
+      ]
+    },
+    "Throttles": {
+      "metricName": "Throttles",
+      "statistic": "Sum",
+      "periodSeconds": 60,
+      "datapointCount": 1,
+      "value": 0.0,
+      "rawDatapoints": [
+        {
+          "timestampUtc": "2026-12-25T13:16:00+00:00",
+          "value": 0.0,
+          "unit": "Count"
+        }
+      ]
+    }
+  }
+}

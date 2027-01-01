@@ -1387,6 +1387,14 @@ def run_deploy(args, ctx, sleep_fn=time.sleep):
         checkpoint()
 
     try:
+        pre_inventory = {
+            **core_snapshot(inv),
+            "log_groups": sorted(inv["log_groups"]),
+            "dashboard": inv["dashboard"] is not None,
+            "alarms": sorted(n for n, v in inv["alarms"].items() if v is not None),
+            "accountConcurrency": guards.get("concurrency"),
+        }
+        print("Pre-deploy inventory:", json.dumps(pre_inventory), flush=True)
         checkpoint()  # manifest atomic trước mutation đầu tiên
 
         for key, table_name, pk in (("orders_table", names["orders_table"], "orderId"),
@@ -1626,8 +1634,16 @@ def run_deploy(args, ctx, sleep_fn=time.sleep):
         state["step"] = "post_deploy_verify"
         live_inv = fetch_inventory(ctx, args.account, args.region)
         expected_state = "Enabled" if _opt(args, "enable_mapping") else "Disabled"
-        verify_findings, _, _, _ = evaluate_stack(args, ctx, live_inv, expected_mapping_state=expected_state)
+        verify_findings, _, verify_checks, _ = evaluate_stack(args, ctx, live_inv, expected_mapping_state=expected_state)
         require(not verify_findings, f"Post-deploy verify FAIL — không ghi COMPLETE: {verify_findings}")
+        post_inventory = {
+            **core_snapshot(live_inv),
+            "log_groups": sorted(live_inv["log_groups"]),
+            "dashboard": live_inv["dashboard"] is not None,
+            "alarms": sorted(n for n, v in live_inv["alarms"].items() if v is not None),
+            "accountConcurrency": verify_checks.get("concurrency"),
+        }
+        print("Post-deploy inventory:", json.dumps(post_inventory), flush=True)
     except Exception as exc:
         saved = save_manifest(args.manifest, build_manifest(
             args, names, "PARTIAL", deployed, artifacts_meta, failed_step=state["step"], error_type=type(exc).__name__,

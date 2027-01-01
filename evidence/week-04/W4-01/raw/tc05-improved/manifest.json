@@ -1,0 +1,501 @@
+{
+  "task": "W3-09",
+  "case": "tc05",
+  "account": "507796976785",
+  "region": "us-east-1",
+  "prefix": "lambda-powertools-baseline",
+  "runId": "W309-20261225143950",
+  "gitSha": "f7e79f463904a652095f39be14683bdca53e35b0",
+  "apiZipSha256Base64": "kAjFjFqsDTgp/p4f6E1VvB11IadQb+CsjcBAxmEVQNk=",
+  "consumerZipSha256Base64": "44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=",
+  "startedAtMs": 1798209593555,
+  "startedAtUtc": "2026-12-25T14:39:53.555000+00:00",
+  "targets": {
+    "dup": "W309-20261225143950-DUP10"
+  },
+  "results": {
+    "responses": [
+      {
+        "logicalRequestId": 1,
+        "initialStatus": 503,
+        "finalStatus": 202,
+        "status": 202,
+        "body": {
+          "orderId": "W309-20261225143950-DUP10",
+          "status": "ACCEPTED"
+        },
+        "signed": true,
+        "attemptCount": 3,
+        "retryCount": 2,
+        "startedAtMs": 1798209606220,
+        "finishedAtMs": 1798209607793,
+        "stopReason": "accepted",
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 503,
+            "body": {
+              "message": "Service Unavailable"
+            },
+            "signed": true,
+            "startedAtMs": 1798209606220,
+            "finishedAtMs": 1798209606385,
+            "retryable": true,
+            "backoffSeconds": 0.4145
+          },
+          {
+            "attempt": 2,
+            "status": 503,
+            "body": {
+              "message": "Service Unavailable"
+            },
+            "signed": true,
+            "startedAtMs": 1798209606800,
+            "finishedAtMs": 1798209606853,
+            "retryable": true,
+            "backoffSeconds": 0.7037
+          },
+          {
+            "attempt": 3,
+            "status": 202,
+            "body": {
+              "orderId": "W309-20261225143950-DUP10",
+              "status": "ACCEPTED"
+            },
+            "signed": true,
+            "startedAtMs": 1798209607556,
+            "finishedAtMs": 1798209607793,
+            "retryable": false
+          }
+        ]
+      },
+      {
+        "logicalRequestId": 2,
+        "initialStatus": 503,
+        "finalStatus": 202,
+        "status": 202,
+        "body": {
+          "orderId": "W309-20261225143950-DUP10",
+          "status": "ACCEPTED"
+        },
+        "signed": true,
+        "attemptCount": 3,
+        "retryCount": 2,
+        "startedAtMs": 1798209606221,
+        "finishedAtMs": 1798209607888,
+        "stopReason": "accepted",
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 503,
+            "body": {
+              "message": "Service Unavailable"
+            },
+            "signed": true,
+            "startedAtMs": 1798209606221,
+            "finishedAtMs": 1798209606368,
+            "retryable": true,
+            "backoffSeconds": 0.4362
+          },
+          {
+            "attempt": 2,
+            "status": 503,
+            "body": {
+              "message": "Service Unavailable"
+            },
+            "signed": true,
+            "startedAtMs": 1798209606805,
+            "finishedAtMs": 1798209606830,
+            "retryable": true,
+            "backoffSeconds": 0.9858
+          },
+          {
+            "attempt": 3,
+            "status": 202,
+            "body": {
+              "orderId": "W309-20261225143950-DUP10",
+              "status": "ACCEPTED"
+            },
+            "signed": true,
+            "startedAtMs": 1798209607816,
+            "finishedAtMs": 1798209607888,
+            "retryable": false
+          }
+        ]
+      },
+      {
+        "logicalRequestId": 3,
+        "initialStatus": 503,
+        "finalStatus": 202,
+        "status": 202,
+        "body": {
+          "orderId": "W309-20261225143950-DUP10",
+          "status": "ACCEPTED"
+        },
+        "signed": true,
+        "attemptCount": 2,
+        "retryCount": 1,
+        "startedAtMs": 1798209606222,
+        "finishedAtMs": 1798209606721,
+        "stopReason": "accepted",
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 503,
+            "body": {
+              "message": "Service Unavailable"
+            },
+            "signed": true,
+            "startedAtMs": 1798209606222,
+            "finishedAtMs": 1798209606382,
+            "retryable": true,
+            "backoffSeconds": 0.2807
+          },
+          {
+            "attempt": 2,
+            "status": 202,
+            "body": {
+              "orderId": "W309-20261225143950-DUP10",
+              "status": "ACCEPTED"
+            },
+            "signed": true,
+            "startedAtMs": 1798209606663,
+            "finishedAtMs": 1798209606721,
+            "retryable": false
+          }
+        ]
+      },
+      {
+        "logicalRequestId": 4,
+        "initialStatus": 503,
+        "finalStatus": 202,
+        "status": 202,
+        "body": {
+          "orderId": "W309-20261225143950-DUP10",
+          "status": "ACCEPTED"
+        },
+        "signed": true,
+        "attemptCount": 3,
+        "retryCount": 2,
+        "startedAtMs": 1798209606222,
+        "finishedAtMs": 1798209607607,
+        "stopReason": "accepted",
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 503,
+            "body": {
+              "message": "Service Unavailable"
+            },
+            "signed": true,
+            "startedAtMs": 1798209606222,
+            "finishedAtMs": 1798209606381,
+            "retryable": true,
+            "backoffSeconds": 0.4472
+          },
+          {
+            "attempt": 2,
+            "status": 503,
+            "body": {
+              "message": "Service Unavailable"
+            },
+            "signed": true,
+            "startedAtMs": 1798209606829,
+            "finishedAtMs": 1798209606889,
+            "retryable": true,
+            "backoffSeconds": 0.6718
+          },
+          {
+            "attempt": 3,
+            "status": 202,
+            "body": {
+              "orderId": "W309-20261225143950-DUP10",
+              "status": "ACCEPTED"
+            },
+            "signed": true,
+            "startedAtMs": 1798209607561,
+            "finishedAtMs": 1798209607607,
+            "retryable": false
+          }
+        ]
+      },
+      {
+        "logicalRequestId": 5,
+        "initialStatus": 202,
+        "finalStatus": 202,
+        "status": 202,
+        "body": {
+          "orderId": "W309-20261225143950-DUP10",
+          "status": "ACCEPTED"
+        },
+        "signed": true,
+        "attemptCount": 1,
+        "retryCount": 0,
+        "startedAtMs": 1798209606223,
+        "finishedAtMs": 1798209606594,
+        "stopReason": "accepted",
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 202,
+            "body": {
+              "orderId": "W309-20261225143950-DUP10",
+              "status": "ACCEPTED"
+            },
+            "signed": true,
+            "startedAtMs": 1798209606223,
+            "finishedAtMs": 1798209606594,
+            "retryable": false
+          }
+        ]
+      },
+      {
+        "logicalRequestId": 6,
+        "initialStatus": 503,
+        "finalStatus": 202,
+        "status": 202,
+        "body": {
+          "orderId": "W309-20261225143950-DUP10",
+          "status": "ACCEPTED"
+        },
+        "signed": true,
+        "attemptCount": 3,
+        "retryCount": 2,
+        "startedAtMs": 1798209606224,
+        "finishedAtMs": 1798209607471,
+        "stopReason": "accepted",
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 503,
+            "body": {
+              "message": "Service Unavailable"
+            },
+            "signed": true,
+            "startedAtMs": 1798209606224,
+            "finishedAtMs": 1798209606372,
+            "retryable": true,
+            "backoffSeconds": 0.3023
+          },
+          {
+            "attempt": 2,
+            "status": 503,
+            "body": {
+              "message": "Service Unavailable"
+            },
+            "signed": true,
+            "startedAtMs": 1798209606675,
+            "finishedAtMs": 1798209606717,
+            "retryable": true,
+            "backoffSeconds": 0.6719
+          },
+          {
+            "attempt": 3,
+            "status": 202,
+            "body": {
+              "orderId": "W309-20261225143950-DUP10",
+              "status": "ACCEPTED"
+            },
+            "signed": true,
+            "startedAtMs": 1798209607389,
+            "finishedAtMs": 1798209607471,
+            "retryable": false
+          }
+        ]
+      },
+      {
+        "logicalRequestId": 7,
+        "initialStatus": 503,
+        "finalStatus": 202,
+        "status": 202,
+        "body": {
+          "orderId": "W309-20261225143950-DUP10",
+          "status": "ACCEPTED"
+        },
+        "signed": true,
+        "attemptCount": 2,
+        "retryCount": 1,
+        "startedAtMs": 1798209606224,
+        "finishedAtMs": 1798209606816,
+        "stopReason": "accepted",
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 503,
+            "body": {
+              "message": "Service Unavailable"
+            },
+            "signed": true,
+            "startedAtMs": 1798209606224,
+            "finishedAtMs": 1798209606375,
+            "retryable": true,
+            "backoffSeconds": 0.3564
+          },
+          {
+            "attempt": 2,
+            "status": 202,
+            "body": {
+              "orderId": "W309-20261225143950-DUP10",
+              "status": "ACCEPTED"
+            },
+            "signed": true,
+            "startedAtMs": 1798209606731,
+            "finishedAtMs": 1798209606816,
+            "retryable": false
+          }
+        ]
+      },
+      {
+        "logicalRequestId": 8,
+        "initialStatus": 503,
+        "finalStatus": 202,
+        "status": 202,
+        "body": {
+          "orderId": "W309-20261225143950-DUP10",
+          "status": "ACCEPTED"
+        },
+        "signed": true,
+        "attemptCount": 2,
+        "retryCount": 1,
+        "startedAtMs": 1798209606228,
+        "finishedAtMs": 1798209606895,
+        "stopReason": "accepted",
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 503,
+            "body": {
+              "message": "Service Unavailable"
+            },
+            "signed": true,
+            "startedAtMs": 1798209606228,
+            "finishedAtMs": 1798209606375,
+            "retryable": true,
+            "backoffSeconds": 0.43
+          },
+          {
+            "attempt": 2,
+            "status": 202,
+            "body": {
+              "orderId": "W309-20261225143950-DUP10",
+              "status": "ACCEPTED"
+            },
+            "signed": true,
+            "startedAtMs": 1798209606806,
+            "finishedAtMs": 1798209606895,
+            "retryable": false
+          }
+        ]
+      },
+      {
+        "logicalRequestId": 9,
+        "initialStatus": 503,
+        "finalStatus": 202,
+        "status": 202,
+        "body": {
+          "orderId": "W309-20261225143950-DUP10",
+          "status": "ACCEPTED"
+        },
+        "signed": true,
+        "attemptCount": 2,
+        "retryCount": 1,
+        "startedAtMs": 1798209606231,
+        "finishedAtMs": 1798209606854,
+        "stopReason": "accepted",
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 503,
+            "body": {
+              "message": "Service Unavailable"
+            },
+            "signed": true,
+            "startedAtMs": 1798209606231,
+            "finishedAtMs": 1798209606376,
+            "retryable": true,
+            "backoffSeconds": 0.39
+          },
+          {
+            "attempt": 2,
+            "status": 202,
+            "body": {
+              "orderId": "W309-20261225143950-DUP10",
+              "status": "ACCEPTED"
+            },
+            "signed": true,
+            "startedAtMs": 1798209606766,
+            "finishedAtMs": 1798209606854,
+            "retryable": false
+          }
+        ]
+      },
+      {
+        "logicalRequestId": 10,
+        "initialStatus": 202,
+        "finalStatus": 202,
+        "status": 202,
+        "body": {
+          "orderId": "W309-20261225143950-DUP10",
+          "status": "ACCEPTED"
+        },
+        "signed": true,
+        "attemptCount": 1,
+        "retryCount": 0,
+        "startedAtMs": 1798209606219,
+        "finishedAtMs": 1798209607325,
+        "stopReason": "accepted",
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": 202,
+            "body": {
+              "orderId": "W309-20261225143950-DUP10",
+              "status": "ACCEPTED"
+            },
+            "signed": true,
+            "startedAtMs": 1798209606219,
+            "finishedAtMs": 1798209607325,
+            "retryable": false
+          }
+        ]
+      }
+    ],
+    "tc05Stats": {
+      "mode": "client-retry",
+      "logicalRequests": 10,
+      "maxRetriesPerRequest": 6,
+      "maxElapsedSeconds": 60.0,
+      "initialAccepted": 2,
+      "initialAcceptanceRate": 0.2,
+      "finalAccepted": 10,
+      "finalAcceptanceRate": 1.0,
+      "totalAttempts": 22,
+      "totalRetries": 12,
+      "initialStatuses": [
+        503,
+        503,
+        503,
+        503,
+        202,
+        503,
+        503,
+        503,
+        503,
+        202
+      ],
+      "finalStatuses": [
+        202,
+        202,
+        202,
+        202,
+        202,
+        202,
+        202,
+        202,
+        202,
+        202
+      ]
+    }
+  },
+  "tc05Mode": "client-retry"
+}

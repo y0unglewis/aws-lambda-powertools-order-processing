@@ -1,0 +1,7 @@
+# Preserve original evidence bytes across Git checkouts.
+evidence/week-04/W4-03/*.csv -text
+evidence/week-04/W4-06/*.csv -text
+evidence/week-04/W4-06/*.txt -text
+evidence/week-04/W4-06/original/** -text
+evidence/week-04/W4-07/*.txt -text
+evidence/week-04/W4-06/original/manifests/package-manifest.json whitespace=cr-at-eol

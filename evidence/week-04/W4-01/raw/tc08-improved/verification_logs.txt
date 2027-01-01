@@ -1,0 +1,10 @@
+Time: 2026-12-25T14:43:06.148342+00:00
+Account ID: 507796976785
+Region: us-east-1
+Run ID: W309-20261225144135
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Case: TC08
+Phase: VERIFY
+Apply: False
+TC08 summary: {"orderId": "W309-20261225144135-FAULT", "messageId": "da1f911a-c854-4402-b70a-0cd0b83a9827", "attempt1RequestId": "40ae5f88-8fa3-5839-8b77-3c200d4a0244", "retryRequestId": "6e9ad616-e9d8-55d1-a069-b5be6afde2cb", "retryAttempt": 2, "conflictRequestId": "757c9296-ced5-4cf7-a141-7de6d86af07d", "conflictLogSource": "tail", "conflictVerificationMode": "nested_record_errors_verified", "conflictNestedRecordErrorsPresent": true, "conflictNestedRecordErrorsVerified": true, "conflictNestedRecordErrorsSource": "runtime_log", "faultNature": "controlled post-write exception (KHÔNG phải hard runtime crash)", "processingCount": 1, "queues": {"source": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "dlq": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}}}
+W3-09 TC08 VERIFY PASS — lỗi mô phỏng sau write không lặp side effect khi retry và conflict bị chặn

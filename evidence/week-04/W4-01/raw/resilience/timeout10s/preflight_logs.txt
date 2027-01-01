@@ -1,0 +1,10 @@
+Time: 2026-12-25T15:38:43.042800+00:00
+Account ID: 507796976785
+Region: us-east-1
+Case: TIMEOUT10S
+Phase: PREFLIGHT
+Run ID: W401-20261225153842
+Git SHA: f9b8f4d05bb7ea6cd68f31b40269422f7c8fd48f
+Apply: False
+{"case": "timeout10s", "consumerTimeout": 10, "mappingState": "Disabled", "dlqCounts": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "totalReservedConcurrency": 7}
+W4-01 TIMEOUT10S PREFLIGHT PASS — chỉ đọc

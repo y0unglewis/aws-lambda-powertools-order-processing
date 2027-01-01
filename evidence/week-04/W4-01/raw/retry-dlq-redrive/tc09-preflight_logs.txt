@@ -1,0 +1,15 @@
+Time: 2026-12-25T14:54:08.004708+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Run ID: W303-20261225145353
+Mode: PREFLIGHT: chỉ đọc
+CodeSHA256: 44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=
+Fault mode: transient; target: W303-20261225145353-FAULT
+Mapping: 10a5905f-33ef-486e-bafd-cc7f22bcb296 Enabled
+VisibilityTimeout: 60 maxReceiveCount: 5
+BatchSize: 5 FunctionResponseTypes: ['ReportBatchItemFailures']
+PartialBatchResponse: Enabled
+Orders initial {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ initial {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+PREFLIGHT PASS — chưa gửi message, chưa nghiệm thu TC09

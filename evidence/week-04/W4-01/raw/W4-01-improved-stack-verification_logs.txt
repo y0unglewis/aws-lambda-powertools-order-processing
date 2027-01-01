@@ -1,0 +1,9 @@
+Time: 2026-12-25T14:09:32.472199+00:00
+Account ID: 507796976785
+Region: us-east-1
+Prefix: lambda-powertools-baseline
+Phase: VERIFY
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Apply: False
+{"checks": {"ownership": "PASS", "logGroupOwnership": "PASS", "concurrency": {"accountConcurrentExecutions": 400, "accountUnreservedConcurrentExecutions": 393, "totalReserved": 7, "apiReserved": 2, "consumerReserved": 5, "projectReserved": 7, "otherFunctionsReserved": 0, "projectedTotal": 7, "limit": 10}, "apiGateway": {"tls": true, "burst": 10, "rate": 5.0, "routeOverrides": [], "throttlingConfigStatus": "EXPLICIT_CONFIGURED", "liveThrottling429Test": "NOT_RUN"}}, "warnings": [], "findings": []}
+W3-09 VERIFY PASS — Improved stack đúng cấu hình đã nghiệm thu (live 429 test: NOT_RUN)

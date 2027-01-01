@@ -25,3 +25,12 @@ __pycache__/
 Thumbs.db
 .idea/
 .vscode/
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+~$*.docx
+~$*.doc
+~WRL*.tmp
+.w3-09-*.json
+w4-06-*-manifest.json

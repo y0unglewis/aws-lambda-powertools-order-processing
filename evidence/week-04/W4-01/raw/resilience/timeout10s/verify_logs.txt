@@ -1,0 +1,55 @@
+Time: 2026-12-25T15:39:08.735551+00:00
+Account ID: 507796976785
+Region: us-east-1
+Case: TIMEOUT10S
+Phase: VERIFY
+Run ID: W401-20261225153842
+Git SHA: f9b8f4d05bb7ea6cd68f31b40269422f7c8fd48f
+Apply: False
+{
+  "case": "timeout10s",
+  "crashMechanism": "AWS_LAMBDA_TIMEOUT_10S",
+  "oomTested": false,
+  "oomNote": "Chỉ thực hiện kiểm thử SIGKILL có kiểm soát; KHÔNG tuyên bố đã kiểm thử OOM.",
+  "runtimeTerminationVsJsError": {
+    "realRuntimeTerminationObserved": true,
+    "simulatedJsErrorObserved": false
+  },
+  "partialBatchResponseEffectOnRuntimeTermination": "NONE — khi Lambda bị timeout hoặc SIGKILL trước khi trả SQSBatchResponse, partial batch response không có tác dụng; toàn bộ batch quay lại SQS sau VisibilityTimeout.",
+  "orderId": "W401-20261225153842-FAULT",
+  "attempt1RequestId": "e36d22bb-fc30-56a9-b16a-41136c64da5a",
+  "attempt1MessageId": "e71dc960-9e3e-451e-b085-7d81fb74c52b",
+  "processingCount": 1,
+  "orderStatus": "PROCESSED",
+  "payloadFingerprintMatches": true,
+  "idempotencyKey": "order-processing#3eE52ZNvGohHTIHNLcDhzA==",
+  "idempotencyRecord": {
+    "present": true,
+    "status": "COMPLETED",
+    "orderId": "W401-20261225153842-FAULT",
+    "processingCount": 1,
+    "hasExpiration": true,
+    "valid": true
+  },
+  "sourceQueue": {
+    "ApproximateNumberOfMessages": 0,
+    "ApproximateNumberOfMessagesNotVisible": 0,
+    "ApproximateNumberOfMessagesDelayed": 0
+  },
+  "dlq": {
+    "ApproximateNumberOfMessages": 0,
+    "ApproximateNumberOfMessagesNotVisible": 0,
+    "ApproximateNumberOfMessagesDelayed": 0
+  },
+  "executedCreatedAttempt1Count": 1,
+  "retryExecCorrelatedCount": 1,
+  "retrySuccessCorrelatedCount": 1,
+  "runtimeTimeoutMatchedCount": 1,
+  "runtimeTimeoutUnmatchedCount": 0,
+  "runtimeHardCrashMatchedCount": 0,
+  "runtimeHardCrashUnmatchedCount": 0,
+  "runtimeGenericExitErrorOnlyMatchedCount": 0,
+  "simulatedPostWriteCrashOnAttempt1": false,
+  "jsTimeoutErrorOnAttempt1": false
+}
+W4-01 TIMEOUT10S VERIFY PASS — runtime timeout 10s thật, retry không lặp side effect

@@ -1,0 +1,66 @@
+=== BASELINE E2E ===
+Time: 2026-12-25 13:42:15.397088+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: 976ae65987735a91f88fc9af0faf98704e255950
+CodeSHA256: QrcIH84mZ0YU17wVE4eDcKQ7CH3zcBm0v79Kv7caTls=
+Run ID: W401-20261225134204
+API URL: https://j5ox5ta9wl.execute-api.us-east-1.amazonaws.com
+
+=== HEALTH CHECK ===
+GET /health 200 {"status":"OK"}
+HEALTH PASS
+
+=== TC01 VALID ORDER ===
+POST /orders 202 {"orderId":"W401-20261225134204-NORMAL","status":"ACCEPTED"}
+{
+  "orderId": "W401-20261225134204-NORMAL",
+  "payloadFingerprint": "92a557c7cae9061db60051512228f1798329934a35462eaf64f98cb837a4caff",
+  "processedAt": "2026-12-25T13:42:16.230Z",
+  "processingCount": "1",
+  "productId": "PROD-001",
+  "quantity": "2",
+  "status": "PROCESSED",
+  "totalAmount": "300000",
+  "unitPrice": "150000"
+}
+TC01 PASS
+
+=== TC02 INVALID ORDER ===
+POST /orders 400 {"message":"Invalid order input."}
+TC02 PASS
+
+=== TC03 GET ORDER ===
+GET /orders/W401-20261225134204-NORMAL 200 {"orderId":"W401-20261225134204-NORMAL","productId":"PROD-001","quantity":2,"unitPrice":150000,"totalAmount":300000,"status":"PROCESSED","processedAt":"2026-12-25T13:42:16.230Z"}
+GET /orders/W401-20261225134204-MISSING 404 {"message":"Order not found."}
+TC03 PASS
+
+=== DUPLICATE TEST ===
+Submission: 1
+POST /orders 202 {"orderId":"W401-20261225134204-DUP","status":"ACCEPTED"}
+Submission: 2
+POST /orders 202 {"orderId":"W401-20261225134204-DUP","status":"ACCEPTED"}
+Submission: 3
+POST /orders 202 {"orderId":"W401-20261225134204-DUP","status":"ACCEPTED"}
+{
+  "orderId": "W401-20261225134204-DUP",
+  "payloadFingerprint": "2b2b0a352f8537ccf0fab5580ed27f512a7604a9ab3775e8a6cd3ba42d90d06e",
+  "processedAt": "2026-12-25T13:42:19.129Z",
+  "processingCount": "3",
+  "productId": "PROD-001",
+  "quantity": "2",
+  "status": "PROCESSED",
+  "totalAmount": "300000",
+  "unitPrice": "150000"
+}
+Duplicate submissions: 3
+Observed processingCount: 3
+GET /orders/W401-20261225134204-DUP 200 {"orderId":"W401-20261225134204-DUP","productId":"PROD-001","quantity":2,"unitPrice":150000,"totalAmount":300000,"status":"PROCESSED","processedAt":"2026-12-25T13:42:19.129Z"}
+
+=== FINAL QUEUE STATUS ===
+lambda-powertools-baseline-queue {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '0', 'ApproximateNumberOfMessagesDelayed': '0'}
+lambda-powertools-baseline-dlq {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '0', 'ApproximateNumberOfMessagesDelayed': '0'}
+lambda-powertools-baseline-queue {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '0', 'ApproximateNumberOfMessagesDelayed': '0'}
+lambda-powertools-baseline-dlq {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '0', 'ApproximateNumberOfMessagesDelayed': '0'}
+Finished: 2026-12-25 13:42:27.410991+00:00
+=== ALL TEST STEPS COMPLETED ===

@@ -1,0 +1,57 @@
+=== COLLECT ORIGINAL LOGS ===
+=== COLLECT DEMO SCRIPTS ===
+=== COLLECT RUN IDS ===
+=== COLLECT MANIFESTS ===
+=== COLLECT TEST STATE ===
+=== GENERATE CHECKSUMS ===
+./logs/W4-06-bundle-verification_logs.txt: OK
+./logs/W4-06-duplicate-order_logs.txt: OK
+./logs/W4-06-environment-verification_logs.txt: OK
+./logs/W4-06-evidence-backup_logs.txt: OK
+./logs/W4-06-evidence-inventory_logs.txt: OK
+./logs/W4-06-fresh-deploy_logs.txt: OK
+./logs/W4-06-normal-order_logs.txt: OK
+./logs/W4-06-normal-order-retake_logs.txt: OK
+./logs/W4-06-preflight-dry-run_logs.txt: OK
+./logs/W4-06-session-recovery-02_logs.txt: OK
+./logs/W4-06-session-recovery_logs.txt: OK
+./logs/W4-06-stack-verification_logs.txt: OK
+./logs/W4-06-tc09-retry_logs.txt: OK
+./logs/W4-06-tc10-dlq_logs.txt: OK
+./logs/W4-06-tc11-redrive_logs.txt: OK
+./logs/W4-06-tc12-attempt01-diagnostics_logs.txt: OK
+./logs/W4-06-tc12-attempt01-recovery_logs.txt: OK
+./logs/W4-06-tc12-attempt02_logs.txt: OK
+./logs/W4-06-tc12-final-recovery_logs.txt: OK
+./logs/W4-06-tc12-partial-batch_logs.txt: OK
+./logs/W4-06-tc12-redrive-diagnostics_logs.txt: OK
+./logs/W4-06-tc12-restore-config_logs.txt: OK
+./logs/W4-06-tc14-monitoring_logs.txt: OK
+./manifests/package-manifest.json: OK
+./manifests/SHA256SUMS.txt: OK
+./manifests/w4-06-improved-manifest.json: OK
+./run-ids/w4-06-tc09-run-id.txt: OK
+./run-ids/w4-06-tc10-run-id.txt: OK
+./run-ids/w4-06-tc12-run-id.txt: OK
+./run-ids/w4-06-tc14-run-id.txt: OK
+./scripts/w4-06-demo-dlq.sh: OK
+./scripts/w4-06-demo-duplicate.py: OK
+./scripts/w4-06-demo-monitoring.sh: OK
+./scripts/w4-06-demo-normal.py: OK
+./scripts/w4-06-demo-partial-batch.sh: OK
+./scripts/w4-06-demo-retry.sh: OK
+./scripts/w4-06-env.sh: OK
+./scripts/w4-06-runtime.sh: OK
+./state/W305-20261231154321-tc12.json: OK
+./state/W305-20261231155222-tc12.json: OK
+./state/W307-20261231164937.json: OK
+=== CREATE ARCHIVE ===
+=== VERIFY ARCHIVE ===
+Evidence files:
+42
+Archive size:
+-rw-r--r--. 1 cloudshell-user cloudshell-user 20K Dec 31 18:55 /home/cloudshell-user/W4-06-demo-evidence.tar.gz
+Archive SHA256:
+88347f2035ec8d78baa4f0fb2c1ab1c13bc9ccd0d6d30376d2c66ec5bc910016  /home/cloudshell-user/W4-06-demo-evidence.tar.gz
+Download path: /home/cloudshell-user/W4-06-demo-evidence.tar.gz
+=== EVIDENCE BACKUP PASS ===

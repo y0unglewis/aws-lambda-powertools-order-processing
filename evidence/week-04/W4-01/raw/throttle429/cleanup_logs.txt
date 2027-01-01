@@ -1,0 +1,10 @@
+Time: 2026-12-25T14:50:22.968098+00:00
+Account ID: 507796976785
+Region: us-east-1
+Case: THROTTLE429
+Phase: CLEANUP
+Run ID: W401-20261225144810
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Apply: True
+{"faultMode": "off", "mapping": "Disabled", "sourceQueue": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "dlq": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}}
+W4-01 THROTTLE429 CLEANUP PASS — không purge queue, không xóa tài nguyên

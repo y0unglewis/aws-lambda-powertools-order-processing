@@ -1,0 +1,30 @@
+=== TC12 ATTEMPT 01 RECOVERY ===
+Thu Dec 31 03:48:15 PM UTC 2026
+Fault mode: off
+Target: None
+Orders Queue: {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '1', 'ApproximateNumberOfMessagesDelayed': '0'}
+DLQ: {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '0', 'ApproximateNumberOfMessagesDelayed': '0'}
+Orders Queue: {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '1', 'ApproximateNumberOfMessagesDelayed': '0'}
+DLQ: {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '0', 'ApproximateNumberOfMessagesDelayed': '0'}
+Orders Queue: {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '1', 'ApproximateNumberOfMessagesDelayed': '0'}
+DLQ: {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '0', 'ApproximateNumberOfMessagesDelayed': '0'}
+Orders Queue: {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '1', 'ApproximateNumberOfMessagesDelayed': '0'}
+DLQ: {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '0', 'ApproximateNumberOfMessagesDelayed': '0'}
+Orders Queue: {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '1', 'ApproximateNumberOfMessagesDelayed': '0'}
+DLQ: {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '0', 'ApproximateNumberOfMessagesDelayed': '0'}
+Orders Queue: {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '1', 'ApproximateNumberOfMessagesDelayed': '0'}
+DLQ: {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '0', 'ApproximateNumberOfMessagesDelayed': '0'}
+Orders Queue: {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '0', 'ApproximateNumberOfMessagesDelayed': '0'}
+DLQ: {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '0', 'ApproximateNumberOfMessagesDelayed': '0'}
+Orders Queue: {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '1', 'ApproximateNumberOfMessagesDelayed': '0'}
+DLQ: {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '0', 'ApproximateNumberOfMessagesDelayed': '0'}
+Orders Queue: {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '0', 'ApproximateNumberOfMessagesDelayed': '0'}
+DLQ: {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '0', 'ApproximateNumberOfMessagesDelayed': '0'}
+Orders Queue: {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '0', 'ApproximateNumberOfMessagesDelayed': '0'}
+DLQ: {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '0', 'ApproximateNumberOfMessagesDelayed': '0'}
+Orders Queue: {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '0', 'ApproximateNumberOfMessagesDelayed': '0'}
+DLQ: {'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '0', 'ApproximateNumberOfMessagesDelayed': '0'}
+Recovered order: W305-20261231154321-FAULT
+Status: PROCESSED
+processingCount: 1
+=== ATTEMPT 01 RECOVERY PASS ===
