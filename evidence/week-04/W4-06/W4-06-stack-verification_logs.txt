@@ -1,0 +1,27 @@
+=== W4-06 STACK VERIFICATION ===
+Thu Dec 31 01:08:05 PM UTC 2026
+Time: 2026-12-31T13:08:05.902487+00:00
+Account ID: 507796976785
+Region: us-east-1
+Prefix: lambda-powertools-baseline
+Phase: VERIFY
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Apply: False
+{"checks": {"ownership": "PASS", "logGroupOwnership": "PASS", "concurrency": {"accountConcurrentExecutions": 400, "accountUnreservedConcurrentExecutions": 393, "totalReserved": 7, "apiReserved": 2, "consumerReserved": 5, "projectReserved": 7, "otherFunctionsReserved": 0, "projectedTotal": 7, "limit": 10}, "apiGateway": {"tls": true, "burst": 10, "rate": 5.0, "routeOverrides": [], "throttlingConfigStatus": "EXPLICIT_CONFIGURED", "liveThrottling429Test": "NOT_RUN"}}, "warnings": [], "findings": []}
+W3-09 VERIFY PASS — Improved stack đúng cấu hình đã nghiệm thu (live 429 test: NOT_RUN)
+API_ID=62w0iylg2b
+API_URL=https://62w0iylg2b.execute-api.us-east-1.amazonaws.com
+MAPPING_UUID=a4321c5c-791c-4696-b954-4a28614005e1
+{
+    "State": "Enabled",
+    "BatchSize": 5,
+    "Window": 0,
+    "ResponseTypes": [
+        "ReportBatchItemFailures"
+    ],
+    "Scaling": {
+        "MaximumConcurrency": 5
+    }
+}
+=== W4-06 STACK VERIFICATION PASS ===
+Thu Dec 31 01:08:11 PM UTC 2026

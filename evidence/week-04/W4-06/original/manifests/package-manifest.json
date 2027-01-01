@@ -1,0 +1,32 @@
+{
+  "variant": "improved",
+  "gitRef": "v0.2.0-reliable",
+  "gitSha": "f7e79f463904a652095f39be14683bdca53e35b0",
+  "sourceMode": "git_archive",
+  "worktreeDirty": false,
+  "dirtyBuildFiles": [],
+  "sourceSnapshotSha256": "cac87e93009ab4cfc4c34604e0d5974a42dcb7c777f73e8da1c44f54d74a7cf9",
+  "capabilities": {
+    "hasPostWriteTimeout": false,
+    "hasPostWriteHardCrash": false,
+    "hasTimeoutDelayEnv": false,
+    "faultOrderIdAcceptsW4": false,
+    "usesApplyPostWriteFault": false
+  },
+  "verifiedW4FaultInjection": false,
+  "packagedAtUtc": "2026-12-25T14:04:55.748199+00:00",
+  "artifacts": {
+    "api": {
+      "path": "artifacts\\v0.2.0-reliable\\improved-api.zip",
+      "bytes": 3820209,
+      "sha256Hex": "9008c58c5aac0d3829fe9e1fe84d55bc1d7521a7506fe0ac8dc040c6611540d9",
+      "sha256Base64": "kAjFjFqsDTgp/p4f6E1VvB11IadQb+CsjcBAxmEVQNk="
+    },
+    "consumer": {
+      "path": "artifacts\\v0.2.0-reliable\\improved-consumer.zip",
+      "bytes": 3820214,
+      "sha256Hex": "e389ab33ea8b2bbdecf464caa9252a7255e17ea8f12de4e4a2d98b4dfc1c8ce0",
+      "sha256Base64": "44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA="
+    }
+  }
+}

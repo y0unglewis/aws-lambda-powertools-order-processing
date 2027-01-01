@@ -24,10 +24,12 @@
 | **CloudWatch Dashboard** | `$3.00 / dashboard-month` | [CloudWatch Pricing](https://aws.amazon.com/cloudwatch/pricing/) | Dự án dùng `1` dashboard (`$3.00/tháng`); Free Tier `3` dashboards |
 | **CloudWatch Alarms (Standard)** | `$0.10 / alarm-month` | [CloudWatch Pricing](https://aws.amazon.com/cloudwatch/pricing/) | Dự án dùng `2` alarms (`$0.20/tháng`); Free Tier `10` alarms |
 
-## 2. Chi phí thực tế đã quan sát (Observed) & Tình trạng Cost Explorer
+## 2. Số hiển thị trên Cost Explorer và ngân sách Learner Lab
 
-- **Ngân sách Learner Lab đầu phiên ([01-w4-01-lab-budget.png](../../evidence/week-04/W4-01/01-w4-01-lab-budget.png)):** hiển thị **`Used $0.1 of $50`** (số lũy kế của tài khoản Learner Lab qua nhiều phiên trước đó, không tách riêng theo từng dịch vụ hoặc từng run W4-01; ảnh gốc đã được khôi phục công khai theo xác nhận của chủ repository, `0` secrets).
-- **Trạng thái AWS Cost Explorer:** phiên AWS Learner Lab đã kết thúc sau khi hoàn tất cleanup (`2026-12-25T16:08 UTC`); **dữ liệu AWS Cost Explorer theo service/tag chưa được thu thập trong phiên này**. Không tự kết luận Cost Explorer bị từ chối quyền (`AccessDenied`) vì chưa có bằng chứng kiểm tra quyền truy cập Cost Explorer; không tự nhận đã truy xuất Cost Explorer và không khẳng định hóa đơn thực tế bằng `$0`.
+- Phiên benchmark 25/12/2026 chưa lấy Cost Explorer. Ngày 01/01/2027 sinh viên đã truy cập và lấy dữ liệu cho 01/12–31/12/2026, Monthly và Daily, nhóm theo Service, chỉ số Unblended cost. Có 10 nhóm dịch vụ, giao diện hiển thị tổng `-$0.00`. CSV gốc ghi tổng `-1.746e-7 USD`. [Ảnh và CSV](../../evidence/week-04/W4-03/README.md).
+- Learner Lab hiển thị Used $0.10 of $50, tương đương 0,2% ngân sách tích lũy của lab. [Ảnh ngân sách](../../evidence/week-04/W4-03/W4-03-learner-lab-final-budget.png).
+- Ảnh sau final cleanup ngày 01/01/2027 hiển thị **$0.10 / $50 (0,2%)** sử dụng tích lũy ở cấp Learner Lab. Chi phí riêng của đồ án chưa xác định từ billing do kỳ Cost Explorer 01–31/12/2026 được nhóm theo Service, chưa lọc theo tag. Các số benchmark và mô phỏng tháng là ước tính trước Free Tier. [Ảnh sau final cleanup](../../evidence/week-04/W4-07/W4-07-05-final-budget.png).
+- Cost Explorer chưa lọc theo tag đồ án. Số hiển thị có thể bị làm tròn và dữ liệu có thể cập nhật trễ. Chưa xác định chi phí thực tế riêng của đồ án. Mô hình ở các mục dưới là ước tính trước Free Tier.
 
 ## 3. Chi phí ước tính từ số đo thực tế 4 lượt benchmark (trước Free Tier)
 

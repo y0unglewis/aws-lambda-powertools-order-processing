@@ -10,7 +10,9 @@ Các mục 001–006 trước đây đã được đối chiếu với số phú
 | pending-004 | W1-02 | Học Serverless, Lambda và API Gateway | w01-y0unglewis-002 | MOVED |
 | pending-005 | W1-01 | Hợp nhất PR #35–38 | w01-y0unglewis-001 và 006 theo phạm vi, không cộng trùng | MOVED |
 | pending-006 | W1-01 | Hợp nhất PR #39, đóng Issue #2 | w01-y0unglewis-001 | MOVED |
-| pending-007 | W4-01, W4-02, W4-03, W4-08 | 60 phút trao đổi AI, soạn prompt và nghiệm thu các task trong khoảng 25–27/12/2026 (chưa có phân rã theo ngày và từng task; chưa cộng vào SUMMARY để tránh phân bổ tùy tiện hoặc cộng trùng) | — | PENDING |
-| pending-008 | W4-04 | 200 phút (3 giờ 20 phút, ước tính tạm thời) trực tiếp hoàn thiện, đọc và rà soát báo cáo Word cuối kỳ (chưa xác nhận thời lượng chính thức và ngày thực hiện; chưa cộng vào SUMMARY) | — | PENDING |
+| pending-007 | W4-01, W4-02, W4-03, W4-08 | 60 phút đã xác nhận vào tuần 4. Ghi một lần theo nhóm, chưa phân bổ phút theo task. | w04-y0unglewis-006 | MOVED |
+| pending-008 | W4-04 | 200 phút soạn và chỉnh sửa báo cáo Word đã xác nhận. | w04-y0unglewis-002 | MOVED |
+| pending-009 | W1-01 | Sinh viên báo đã trực tiếp rà soát báo cáo tuần 4. Chưa xác nhận ngày thực hiện và số phút. | — | PENDING |
+| pending-010 | W4-06, W4-07 | Sinh viên xác nhận hoàn thành video demo và final cleanup ngày 01/01/2027. Chưa xác nhận ngày dựng video và số phút bổ sung ngoài các phiên đã ghi. [Demo](../../evidence/week-04/W4-06/README.md) · [Cleanup](../../evidence/week-04/W4-07/README.md) | — | PENDING |
 
 Xem [nhật ký tuần 1](week-01-y0unglewis.md). Chưa có khoản giờ tuần 1 nào khác được xác nhận. Minh chứng Learner Lab đã bổ sung; AI Log đã duyệt. Tổng 550 phút đã xác nhận. Các phiên mới chỉ ghi sau khi có xác nhận thực tế.

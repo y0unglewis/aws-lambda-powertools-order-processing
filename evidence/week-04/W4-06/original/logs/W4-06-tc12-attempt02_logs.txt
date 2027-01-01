@@ -1,0 +1,78 @@
+=== PARTIAL BATCH FAILURE DEMO ===
+Thu Dec 31 03:52:23 PM UTC 2026
+Account: 507796976785
+Region: us-east-1
+Run ID: W305-20261231155222
+{'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '0', 'ApproximateNumberOfMessagesDelayed': '0'}
+{'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '0', 'ApproximateNumberOfMessagesDelayed': '0'}
+Preparing mixed batch...
+Fault mode: persistent
+Target: W305-20261231155222-FAULT
+Time: 2026-12-31T15:52:47.699511+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Run ID: W305-20261231155222
+Mode: PREFLIGHT (chỉ đọc)
+CodeSHA256: 44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=
+Fault mode: persistent; target: W305-20261231155222-FAULT
+Mapping: a4321c5c-791c-4696-b954-4a28614005e1 Disabled
+VisibilityTimeout: 70 maxReceiveCount: 5
+BatchSize: 5 FunctionResponseTypes: ['ReportBatchItemFailures']
+Orders initial {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ initial {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+TC12 PREFLIGHT PASS — đã xác minh ReportBatchItemFailures và phạm vi, chưa gửi message
+Time: 2026-12-31T15:52:49.799587+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Run ID: W305-20261231155222
+Mode: APPLY (enqueue)
+CodeSHA256: 44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=
+Fault mode: persistent; target: W305-20261231155222-FAULT
+Mapping: a4321c5c-791c-4696-b954-4a28614005e1 Disabled
+VisibilityTimeout: 70 maxReceiveCount: 5
+BatchSize: 5 FunctionResponseTypes: ['ReportBatchItemFailures']
+Orders initial {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ initial {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+Sent mixed batch (3 messages): {"W305-20261231155222-OK1": "ba1b1364-f7e6-4324-af19-4c187550a24f", "W305-20261231155222-FAULT": "e5a4e907-d3b5-4ac5-957b-98fcaa3ffc53", "W305-20261231155222-OK2": "a9976f7e-dae6-49ec-9cd0-7cae0fd5cc4e"}
+TC12 ENQUEUE PASS — đã gửi 3 message và lưu state; bật mapping rồi chạy --phase verify --apply
+Three messages submitted: OK1, FAULT, OK2
+Time: 2026-12-31T15:53:14.980357+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Run ID: W305-20261231155222
+Mode: APPLY (verify)
+CodeSHA256: 44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=
+Fault mode: persistent; target: W305-20261231155222-FAULT
+Mapping: a4321c5c-791c-4696-b954-4a28614005e1 Enabled
+VisibilityTimeout: 70 maxReceiveCount: 5
+BatchSize: 5 FunctionResponseTypes: ['ReportBatchItemFailures']
+CloudWatch 2026-12-31T15:53:04.137000+00:00 {"orderId": "W305-20261231155222-FAULT", "messageId": "e5a4e907-d3b5-4ac5-957b-98fcaa3ffc53", "runId": "W305-20261231155222", "attempt": 1, "requestId": "0a4594de-3dd6-5f28-b18e-f76e41563769", "batchSize": 2, "outcome": "FAILED", "errorType": "SimulatedPersistentError", "processingCount": null}
+CloudWatch 2026-12-31T15:53:04.941000+00:00 {"orderId": "W305-20261231155222-OK2", "messageId": "a9976f7e-dae6-49ec-9cd0-7cae0fd5cc4e", "runId": "W305-20261231155222", "attempt": 1, "requestId": "0a4594de-3dd6-5f28-b18e-f76e41563769", "batchSize": 2, "outcome": "EXECUTED", "errorType": null, "processingCount": 1}
+CloudWatch 2026-12-31T15:53:04.957000+00:00 {"orderId": "W305-20261231155222-OK2", "messageId": "a9976f7e-dae6-49ec-9cd0-7cae0fd5cc4e", "runId": "W305-20261231155222", "attempt": 1, "requestId": "0a4594de-3dd6-5f28-b18e-f76e41563769", "batchSize": 2, "outcome": "SUCCESS", "errorType": null, "processingCount": 1}
+CloudWatch 2026-12-31T15:53:05.381000+00:00 {"orderId": "W305-20261231155222-OK1", "messageId": "ba1b1364-f7e6-4324-af19-4c187550a24f", "runId": "W305-20261231155222", "attempt": 1, "requestId": "aec12af0-ed97-59c5-b2a5-49409114e466", "batchSize": 1, "outcome": "EXECUTED", "errorType": null, "processingCount": 1}
+CloudWatch 2026-12-31T15:53:05.415000+00:00 {"orderId": "W305-20261231155222-OK1", "messageId": "ba1b1364-f7e6-4324-af19-4c187550a24f", "runId": "W305-20261231155222", "attempt": 1, "requestId": "aec12af0-ed97-59c5-b2a5-49409114e466", "batchSize": 1, "outcome": "SUCCESS", "errorType": null, "processingCount": 1}
+CloudWatch 2026-12-31T15:54:21.575000+00:00 {"orderId": "W305-20261231155222-FAULT", "messageId": "e5a4e907-d3b5-4ac5-957b-98fcaa3ffc53", "runId": "W305-20261231155222", "attempt": 2, "requestId": "543d5d11-84e7-571e-9128-3ea1f82cea8c", "batchSize": 1, "outcome": "FAILED", "errorType": "SimulatedPersistentError", "processingCount": null}
+CloudWatch 2026-12-31T15:55:31.596000+00:00 {"orderId": "W305-20261231155222-FAULT", "messageId": "e5a4e907-d3b5-4ac5-957b-98fcaa3ffc53", "runId": "W305-20261231155222", "attempt": 3, "requestId": "dd106f01-f4cf-5939-8f62-0cb189d4ed7d", "batchSize": 1, "outcome": "FAILED", "errorType": "SimulatedPersistentError", "processingCount": null}
+CloudWatch 2026-12-31T15:56:41.574000+00:00 {"orderId": "W305-20261231155222-FAULT", "messageId": "e5a4e907-d3b5-4ac5-957b-98fcaa3ffc53", "runId": "W305-20261231155222", "attempt": 4, "requestId": "d8171dba-bbbe-5d51-8cf6-7e0ac6e97029", "batchSize": 1, "outcome": "FAILED", "errorType": "SimulatedPersistentError", "processingCount": null}
+CloudWatch 2026-12-31T15:57:51.656000+00:00 {"orderId": "W305-20261231155222-FAULT", "messageId": "e5a4e907-d3b5-4ac5-957b-98fcaa3ffc53", "runId": "W305-20261231155222", "attempt": 5, "requestId": "d2f8341e-66b6-5dd8-8088-57ae1b112de7", "batchSize": 1, "outcome": "FAILED", "errorType": "SimulatedPersistentError", "processingCount": null}
+Queue counts: {'Orders': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 1, 'ApproximateNumberOfMessagesDelayed': 0}, 'DLQ': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}}
+Queue counts: {'Orders': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 1, 'ApproximateNumberOfMessagesDelayed': 0}, 'DLQ': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}}
+Queue counts: {'Orders': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 1, 'ApproximateNumberOfMessagesDelayed': 0}, 'DLQ': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}}
+Queue counts: {'Orders': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 1, 'ApproximateNumberOfMessagesDelayed': 0}, 'DLQ': {'ApproximateNumberOfMessages': 1, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}}
+Queue counts: {'Orders': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 1, 'ApproximateNumberOfMessagesDelayed': 0}, 'DLQ': {'ApproximateNumberOfMessages': 1, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}}
+Queue counts: {'Orders': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}, 'DLQ': {'ApproximateNumberOfMessages': 1, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}}
+Queue counts: {'Orders': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}, 'DLQ': {'ApproximateNumberOfMessages': 1, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}}
+Shared Lambda invocation: {"requestId": "0a4594de-3dd6-5f28-b18e-f76e41563769", "batchSize": 2}
+Fault observed receives: [1, 2, 3, 4, 5]
+Fault observed intervals (seconds): [(1, 2, 77.438), (2, 3, 70.021), (3, 4, 69.978), (4, 5, 70.082)]
+DLQ verified fault message: {"messageId": "e5a4e907-d3b5-4ac5-957b-98fcaa3ffc53", "orderId": "W305-20261231155222-FAULT", "dlqReceiveCount": "6"}
+Orders OK1: {"orderId": {"S": "W305-20261231155222-OK1"}, "processingCount": {"N": "1"}, "totalAmount": {"N": "300000"}, "status": {"S": "PROCESSED"}}
+Orders OK2: {"orderId": {"S": "W305-20261231155222-OK2"}, "processingCount": {"N": "1"}, "totalAmount": {"N": "200000"}, "status": {"S": "PROCESSED"}}
+Orders FAULT: None
+TC12 PASS — xác minh partial batch cùng Lambda invocation, chỉ record lỗi retry vào DLQ, record hợp lệ processingCount=1
+=== TC12 VERIFICATION PASS ===
+Recovery pending. Preserve evidence first.
+Thu Dec 31 03:59:50 PM UTC 2026

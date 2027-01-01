@@ -23,20 +23,24 @@ def read_sessions(path, valid_tasks, seen):
     for row in rows[2:]:
         if len(row) != len(HEADER):
             raise ValueError(f"{path.name}: expected six cells")
-        sid, day, task, minutes, work, evidence = row
+        sid, day, task_cell, minutes, work, evidence = row
         if not re.fullmatch(r"[A-Za-z0-9_-]+", sid) or sid in seen:
             raise ValueError(f"{path.name}: missing or duplicate session ID {sid!r}")
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
             raise ValueError(f"{path.name}: date must be YYYY-MM-DD")
         date.fromisoformat(day)
-        if task not in valid_tasks:
-            raise ValueError(f"{path.name}: unknown task {task}")
+        tasks = tuple(task.strip() for task in task_cell.split(","))
+        for task in tasks:
+            if task not in valid_tasks:
+                raise ValueError(f"{path.name}: unknown task {task!r}")
+        if len(set(tasks)) != len(tasks):
+            raise ValueError(f"{path.name}: duplicate task in session {sid!r}")
         if not re.fullmatch(r"[1-9][0-9]*", minutes) or int(minutes) > 1440:
             raise ValueError(f"{path.name}: invalid confirmed minutes {minutes!r}")
         if not work or not evidence:
             raise ValueError(f"{path.name}: work and evidence required")
         seen.add(sid)
-        yield task, int(minutes)
+        yield tasks, int(minutes)
 
 
 def render(root):
@@ -51,8 +55,9 @@ def render(root):
             raise ValueError(f"Invalid worklog filename: {path.name}")
         week, login = int(match[1]), match[2].lower()
         totals = weekly.setdefault(login, [0, 0, 0, 0])
-        for task, minutes in read_sessions(path, tasks, seen):
+        for session_tasks, minutes in read_sessions(path, tasks, seen):
             totals[week - 1] += minutes
+            task = session_tasks[0] if len(session_tasks) == 1 else "MULTI-TASK"
             per_task[task, login] += minutes
     lines = ["# Tổng hợp giờ công", "",
              "Tự động tổng hợp từ các tệp nhật ký tuần. Chỉ tính phút thực tế đã xác nhận; 0 phút ghi nhận không có nghĩa là không làm việc. Mốc >=480 phút từng tuần.", "",
@@ -61,7 +66,9 @@ def render(root):
     for login, totals in sorted(weekly.items()):
         values = " | ".join(map(str, totals))
         lines.append(f"| {login} | {values} | {sum(totals)} | {sum(v >= 480 for v in totals)}/4 |")
-    lines += ["", "## Theo nhiệm vụ (phút)", "", "| Mã nhiệm vụ | Sinh viên | Phút |", "|---|---|---:|"]
+    lines += ["", "## Theo nhiệm vụ (phút)", "",
+              "MULTI-TASK gồm các phiên liên nhiệm vụ chưa có phân bổ phút. Mỗi phiên được tính một lần.",
+              "", "| Mã nhiệm vụ | Sinh viên | Phút |", "|---|---|---:|"]
     for (task, login), minutes in sorted(per_task.items()):
         lines.append(f"| {task} | {login} | {minutes} |")
     lines += ["", f"Tổng phiên đã xác nhận: {len(seen)}.", "",
