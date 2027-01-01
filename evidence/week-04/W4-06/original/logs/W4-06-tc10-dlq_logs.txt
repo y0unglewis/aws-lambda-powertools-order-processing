@@ -1,0 +1,59 @@
+=== PERSISTENT ERROR AND DLQ DEMO ===
+Thu Dec 31 03:08:24 PM UTC 2026
+Account: 507796976785
+Region: us-east-1
+Order ID: W304-20261231150824-FAULT
+Fault mode: persistent
+Target: W304-20261231150824-FAULT
+Time: 2026-12-31T15:08:28.642149+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Run ID: W304-20261231150824
+Phase: TC10
+Mode: PREFLIGHT (chỉ đọc)
+CodeSHA256: 44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=
+Mapping: a4321c5c-791c-4696-b954-4a28614005e1 Enabled
+VisibilityTimeout: 60 maxReceiveCount: 5
+BatchSize: 5 FunctionResponseTypes: ['ReportBatchItemFailures']
+PartialBatchResponse: Enabled
+Fault mode: persistent; target: W304-20261231150824-FAULT
+Orders initial {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ initial {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+TC10 PREFLIGHT PASS — chưa gửi message, chưa nghiệm thu TC10
+Time: 2026-12-31T15:08:29.724274+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Run ID: W304-20261231150824
+Phase: TC10
+Mode: APPLY
+CodeSHA256: 44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=
+Mapping: a4321c5c-791c-4696-b954-4a28614005e1 Enabled
+VisibilityTimeout: 60 maxReceiveCount: 5
+BatchSize: 5 FunctionResponseTypes: ['ReportBatchItemFailures']
+PartialBatchResponse: Enabled
+Fault mode: persistent; target: W304-20261231150824-FAULT
+Orders initial {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ initial {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+Sent one message: ed4e5204-76d9-41bd-9bfb-52fdfd09433f
+CloudWatch 2026-12-31T15:08:32.145000+00:00 {"orderId": "W304-20261231150824-FAULT", "messageId": "ed4e5204-76d9-41bd-9bfb-52fdfd09433f", "runId": "W304-20261231150824", "attempt": 1, "outcome": "FAILED", "errorType": "SimulatedPersistentError", "processingCount": null, "requestId": "c2ee4e98-581f-55da-a72c-2d282a0391a6", "batchSize": 1}
+CloudWatch 2026-12-31T15:09:31.546000+00:00 {"orderId": "W304-20261231150824-FAULT", "messageId": "ed4e5204-76d9-41bd-9bfb-52fdfd09433f", "runId": "W304-20261231150824", "attempt": 2, "outcome": "FAILED", "errorType": "SimulatedPersistentError", "processingCount": null, "requestId": "e3e134d2-0bb4-5f41-9bb9-576279eb73aa", "batchSize": 1}
+CloudWatch 2026-12-31T15:10:31.448000+00:00 {"orderId": "W304-20261231150824-FAULT", "messageId": "ed4e5204-76d9-41bd-9bfb-52fdfd09433f", "runId": "W304-20261231150824", "attempt": 3, "outcome": "FAILED", "errorType": "SimulatedPersistentError", "processingCount": null, "requestId": "1c497366-7ad5-55cb-8d2d-10d60843682b", "batchSize": 1}
+CloudWatch 2026-12-31T15:11:31.466000+00:00 {"orderId": "W304-20261231150824-FAULT", "messageId": "ed4e5204-76d9-41bd-9bfb-52fdfd09433f", "runId": "W304-20261231150824", "attempt": 4, "outcome": "FAILED", "errorType": "SimulatedPersistentError", "processingCount": null, "requestId": "ea4423e8-ab1f-52bb-9b85-4058d9c8c220", "batchSize": 1}
+CloudWatch 2026-12-31T15:12:31.587000+00:00 {"orderId": "W304-20261231150824-FAULT", "messageId": "ed4e5204-76d9-41bd-9bfb-52fdfd09433f", "runId": "W304-20261231150824", "attempt": 5, "outcome": "FAILED", "errorType": "SimulatedPersistentError", "processingCount": null, "requestId": "b049ae1d-40b9-52fd-9872-cdad33b74ad0", "batchSize": 1}
+Queue counts: {'Orders': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 1, 'ApproximateNumberOfMessagesDelayed': 0}, 'DLQ': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}}
+Queue counts: {'Orders': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 1, 'ApproximateNumberOfMessagesDelayed': 0}, 'DLQ': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}}
+Queue counts: {'Orders': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 1, 'ApproximateNumberOfMessagesDelayed': 0}, 'DLQ': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}}
+Queue counts: {'Orders': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}, 'DLQ': {'ApproximateNumberOfMessages': 1, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}}
+Queue counts: {'Orders': {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}, 'DLQ': {'ApproximateNumberOfMessages': 1, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}}
+Observed receives: [1, 2, 3, 4, 5]
+Observed intervals (seconds): [(1, 2, 59.401), (2, 3, 59.902), (3, 4, 60.018), (4, 5, 60.121)]
+DLQ verified message: {"messageId": "ed4e5204-76d9-41bd-9bfb-52fdfd09433f", "orderId": "W304-20261231150824-FAULT", "dlqReceiveCount": "6"}
+Orders item: None
+TC10 PASS — xác minh lỗi kéo dài, không ghi Orders và message đã chuyển vào DLQ
+Fault mode: off
+Target: None
+=== TC10 PASS ===
+Message retained in DLQ for demonstration.
+Thu Dec 31 03:13:58 PM UTC 2026

@@ -42,6 +42,7 @@ ACCESS_DENIED_CODES = frozenset({
     "UnauthorizedOperation",
     "AWS.SimpleQueueService.AccessDenied",
 })
+SUPPORTED_FUNCTION_RESPONSE_TYPES = ((), ("ReportBatchItemFailures",))
 
 
 class RedriveAccessDeniedError(RuntimeError):
@@ -55,6 +56,28 @@ def require(condition, message):
 
 def is_exact_int(value):
     return isinstance(value, int) and not isinstance(value, bool)
+
+
+def validate_function_response_types(mapping, expected_mode="any"):
+    actual = tuple(mapping.get("FunctionResponseTypes") or ())
+    if expected_mode == "report-batch-item-failures":
+        require(
+            actual == ("ReportBatchItemFailures",),
+            f"Yêu cầu FunctionResponseTypes=['ReportBatchItemFailures'] nhưng thực tế là {list(actual)}",
+        )
+    elif expected_mode == "none":
+        require(
+            actual == (),
+            f"Yêu cầu FunctionResponseTypes=[] nhưng thực tế là {list(actual)}",
+        )
+    elif expected_mode == "any":
+        require(
+            actual in SUPPORTED_FUNCTION_RESPONSE_TYPES,
+            f"FunctionResponseTypes không được hỗ trợ cho W3-04/TC10-TC11: {list(actual)}",
+        )
+    else:
+        raise RuntimeError(f"Chế độ --function-response-mode không hợp lệ: {expected_mode}")
+    return list(actual)
 
 
 def is_access_denied_error(exc):
@@ -78,6 +101,8 @@ def raise_redrive_client_error(operation, exc):
 
 
 def parse_log(raw):
+    if not isinstance(raw, str):
+        return None
     # Hỗ trợ JSON Logger thuần và JSON bọc bởi Lambda runtime.
     for candidate in (raw.strip(), raw.split("\t", 3)[-1].strip()):
         try:
@@ -214,7 +239,10 @@ def peek_single_dlq_message(sqs, dlq_url, expected_order_id, expected_message_id
 
 def check_common(args, session=None):
     require(re.fullmatch(r"\d{12}", args.account), "Account ID không hợp lệ")
-    require(re.fullmatch(r"W304-\d{14}", args.run_id), "Run ID không hợp lệ (cần dạng W304-yyyyMMddHHmmss)")
+    require(
+        re.fullmatch(r"(?:W304|W401)-\d{14}", args.run_id),
+        "Run ID không hợp lệ (cần dạng W304-yyyyMMddHHmmss hoặc W401-yyyyMMddHHmmss)",
+    )
     require(re.fullmatch(r"[0-9a-f]{40}", args.git_sha), "Git SHA không hợp lệ")
     require(re.fullmatch(r"[A-Za-z0-9+/]{43}=", args.zip_sha256_base64),
             "Code SHA256 base64 không hợp lệ")
@@ -245,6 +273,11 @@ def check_common(args, session=None):
     print("Region:", args.region)
     print("Git SHA:", args.git_sha)
     print("Run ID:", args.run_id)
+    if args.run_id.startswith("W401-"):
+        print(
+            "Lưu ý: tag đóng băng v0.2.0-reliable chỉ chấp nhận ^W3\\d{2}-\\d{14}-FAULT$ "
+            "trong readFaultConfig(); trên v0.2.0-reliable phải dùng Run ID dạng W304-yyyyMMddHHmmss."
+        )
     print("Phase:", args.phase.upper())
     print("Mode:", mode_label, flush=True)
 
@@ -265,7 +298,11 @@ def check_common(args, session=None):
     env = fn["Environment"]["Variables"]
     require(env.get("ORDERS_TABLE_NAME") == TABLE
             and env.get("IDEMPOTENCY_TABLE_NAME") == IDEMPOTENCY_TABLE, "Sai bảng dữ liệu")
-    require(env.get("POWERTOOLS_LOG_LEVEL", "INFO") == "INFO", "Sai cấu hình logger")
+    require(
+        env.get("POWERTOOLS_LOG_LEVEL", "INFO") == "INFO"
+        and not env.get("ORDER_TEST_TIMEOUT_DELAY_MS"),
+        "Sai cấu hình logger hoặc còn sót ORDER_TEST_TIMEOUT_DELAY_MS",
+    )
     print("CodeSHA256:", fn["CodeSha256"])
 
     for name in (TABLE, IDEMPOTENCY_TABLE):
@@ -297,9 +334,13 @@ def check_common(args, session=None):
         FunctionName=CONSUMER) for mapping in page["EventSourceMappings"]]
     require(len(mappings) == 1, "Số mapping không đúng")
     mapping = mappings[0]
+    fn_resp_types = validate_function_response_types(
+        mapping,
+        getattr(args, "function_response_mode", "any"),
+    )
+    partial_batch_enabled = fn_resp_types == ["ReportBatchItemFailures"]
     require(mapping["EventSourceArn"] == queue_arn
             and mapping["FunctionArn"] == fn["FunctionArn"]
-            and not mapping.get("FunctionResponseTypes")
             and mapping["BatchSize"] == 5
             and mapping["MaximumBatchingWindowInSeconds"] == 0, "Sai mapping W3-04")
     require(int(source["VisibilityTimeout"]) >= 6 * fn["Timeout"] + mapping["MaximumBatchingWindowInSeconds"],
@@ -311,12 +352,15 @@ def check_common(args, session=None):
     require(mapping["State"] in ("Enabled", "Disabled"), "Mapping đang chuyển trạng thái")
     print("Mapping:", mapping["UUID"], mapping["State"])
     print("VisibilityTimeout:", source["VisibilityTimeout"], "maxReceiveCount:", max_receive_count)
-    print("BatchSize:", mapping["BatchSize"], "FunctionResponseTypes:", mapping.get("FunctionResponseTypes", []))
+    print("BatchSize:", mapping["BatchSize"], "FunctionResponseTypes:", fn_resp_types)
+    print("PartialBatchResponse:", "Enabled" if partial_batch_enabled else "Disabled")
 
     return {
         "order_id": order_id,
         "env": env,
         "mapping": mapping,
+        "function_response_types": fn_resp_types,
+        "partial_batch_enabled": partial_batch_enabled,
         "max_receive_count": max_receive_count,
         "queue_url": queue_url,
         "dlq_url": dlq_url,
@@ -326,6 +370,17 @@ def check_common(args, session=None):
         "logs": logs,
         "ddb": ddb,
     }
+
+
+def _safe_log_row(row):
+    safe = {
+        key: row.get(key)
+        for key in ("orderId", "messageId", "runId", "attempt", "outcome", "errorType", "processingCount")
+    }
+    for extra_key in ("requestId", "batchSize", "created"):
+        if extra_key in row:
+            safe[extra_key] = row.get(extra_key)
+    return safe
 
 
 def read_order(ddb, order_id):
@@ -391,8 +446,7 @@ def run_tc10(args, ctx, sleep_fn=time.sleep, monotonic_fn=time.monotonic, time_f
                         f"Lỗi tương quan TC10: messageId không khớp ({row.get('messageId')} != {message_id})")
                 if entry["eventId"] in seen:
                     continue
-                safe = {key: row.get(key) for key in (
-                    "orderId", "messageId", "runId", "attempt", "outcome", "errorType", "processingCount")}
+                safe = _safe_log_row(row)
                 seen[entry["eventId"]] = (entry["timestamp"], safe)
                 print("CloudWatch", datetime.fromtimestamp(entry["timestamp"] / 1000, timezone.utc).isoformat(),
                       json.dumps(safe), flush=True)
@@ -594,8 +648,7 @@ def run_tc11(args, ctx, sleep_fn=time.sleep, monotonic_fn=time.monotonic, time_f
                         "Lỗi tương quan TC11: thiếu messageId trong CloudWatch Log")
                 if entry["eventId"] in seen:
                     continue
-                safe = {key: row.get(key) for key in (
-                    "orderId", "messageId", "runId", "attempt", "outcome", "errorType", "processingCount")}
+                safe = _safe_log_row(row)
                 seen[entry["eventId"]] = (entry["timestamp"], safe)
                 print("CloudWatch", datetime.fromtimestamp(entry["timestamp"] / 1000, timezone.utc).isoformat(),
                       json.dumps(safe), flush=True)
@@ -617,13 +670,17 @@ def run_tc11(args, ctx, sleep_fn=time.sleep, monotonic_fn=time.monotonic, time_f
                 else:
                     success_ids.add(row["messageId"])
 
+        executed_rows = [row for _, row in seen.values() if row["outcome"] == "EXECUTED"]
+        has_valid_created = True
+        if executed_rows and any("created" in row for row in executed_rows):
+            has_valid_created = any(row.get("created") is True for row in executed_rows)
         all_post_ids = executed_ids | success_ids
         require(len(all_post_ids) <= 1,
                 f"Lỗi tương quan TC11: EXECUTED và SUCCESS không thuộc cùng một messageId ({sorted(all_post_ids)})")
         common_ids = executed_ids & success_ids
         item = read_order(ddb, order_id)
 
-        if len(common_ids) == 1 and item:
+        if len(common_ids) == 1 and has_valid_created and item:
             post_redrive_message_id = next(iter(common_ids))
             require(item["processingCount"]["N"] == "1" and item["totalAmount"]["N"] == "300000"
                     and item["status"]["S"] == "PROCESSED", "Sai kết quả nghiệp vụ sau redrive")
@@ -659,6 +716,12 @@ def main():
     parser.add_argument("--run-id", required=True)
     parser.add_argument("--git-sha", required=True)
     parser.add_argument("--zip-sha256-base64", required=True)
+    parser.add_argument(
+        "--function-response-mode",
+        choices=["any", "none", "report-batch-item-failures"],
+        default="any",
+        help="Kiểm tra FunctionResponseTypes của Event Source Mapping (mặc định: any).",
+    )
     parser.add_argument(
         "--apply",
         action="store_true",

@@ -31,9 +31,10 @@ import { OrderInput, ProcessedOrder } from "../models/order";
 import { isValidId, isValidOrderEvent } from "../validators/order.validator";
 import { validateLabRegion } from "../config/region";
 import {
+    applyPostWriteFault,
     FaultConfig,
-    injectPostWriteFault,
     injectTestFault,
+    PostWriteFaultHooks,
     readFaultConfig
 } from "../config/fault-injection";
 
@@ -136,6 +137,7 @@ function getSafeErrorType(error: unknown): string {
         "SimulatedTransientError",
         "SimulatedPersistentError",
         "SimulatedPostWriteCrashError",
+        "SimulatedTimeoutFaultNotTerminatedError",
         "InvalidFaultMetadataError"
     ];
 
@@ -217,7 +219,8 @@ export function createIdempotentOrderProcessor(
     persistenceStore: BasePersistenceLayer,
     config: IdempotencyConfig,
     log: Pick<Logger, "info"> = logger,
-    faultConfig: FaultConfig = { mode: "off" }
+    faultConfig: FaultConfig = { mode: "off" },
+    postWriteHooks: PostWriteFaultHooks = {}
 ): OrderProcessor {
 
     const idempotentSave = makeIdempotent(
@@ -240,9 +243,14 @@ export function createIdempotentOrderProcessor(
                 outcome: "EXECUTED"
             });
 
-            // Chỉ dùng cho TC08: mô phỏng ngoại lệ có kiểm soát sau khi đã ghi Orders
-            // nhưng trước khi Powertools hoàn tất bản ghi Idempotency.
-            injectPostWriteFault(faultConfig, order.orderId, fields.attempt);
+            // Chỉ dùng cho kiểm thử sau ghi (TC08 exception, timeout 10s, SIGKILL hard crash)
+            // sau khi đã ghi Orders nhưng trước khi Powertools hoàn tất bản ghi Idempotency.
+            await applyPostWriteFault(
+                faultConfig,
+                order.orderId,
+                fields.attempt,
+                postWriteHooks
+            );
 
             return result.order;
         },

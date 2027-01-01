@@ -1,0 +1,77 @@
+=== PARTIAL BATCH FAILURE DEMO ===
+Thu Dec 31 03:43:23 PM UTC 2026
+Account: 507796976785
+Region: us-east-1
+Run ID: W305-20261231154321
+{'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '0', 'ApproximateNumberOfMessagesDelayed': '0'}
+{'ApproximateNumberOfMessages': '0', 'ApproximateNumberOfMessagesNotVisible': '0', 'ApproximateNumberOfMessagesDelayed': '0'}
+Preparing mixed batch...
+Fault mode: persistent
+Target: W305-20261231154321-FAULT
+Time: 2026-12-31T15:43:47.032589+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Run ID: W305-20261231154321
+Mode: PREFLIGHT (chỉ đọc)
+CodeSHA256: 44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=
+Fault mode: persistent; target: W305-20261231154321-FAULT
+Mapping: a4321c5c-791c-4696-b954-4a28614005e1 Disabled
+VisibilityTimeout: 70 maxReceiveCount: 5
+BatchSize: 5 FunctionResponseTypes: ['ReportBatchItemFailures']
+Orders initial {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ initial {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+TC12 PREFLIGHT PASS — đã xác minh ReportBatchItemFailures và phạm vi, chưa gửi message
+Time: 2026-12-31T15:43:49.174656+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Run ID: W305-20261231154321
+Mode: APPLY (enqueue)
+CodeSHA256: 44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=
+Fault mode: persistent; target: W305-20261231154321-FAULT
+Mapping: a4321c5c-791c-4696-b954-4a28614005e1 Disabled
+VisibilityTimeout: 70 maxReceiveCount: 5
+BatchSize: 5 FunctionResponseTypes: ['ReportBatchItemFailures']
+Orders initial {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ initial {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+Sent mixed batch (3 messages): {"W305-20261231154321-OK1": "b757e961-af48-4151-a912-91a9d8dbce50", "W305-20261231154321-FAULT": "a09d05cf-e62d-401d-b456-6094d533f1a4", "W305-20261231154321-OK2": "9b169b1b-42ff-4f51-ac1b-915244a22ef4"}
+TC12 ENQUEUE PASS — đã gửi 3 message và lưu state; bật mapping rồi chạy --phase verify --apply
+Three messages submitted: OK1, FAULT, OK2
+Time: 2026-12-31T15:43:57.806256+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Run ID: W305-20261231154321
+Mode: APPLY (verify)
+CodeSHA256: 44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=
+Fault mode: persistent; target: W305-20261231154321-FAULT
+Mapping: a4321c5c-791c-4696-b954-4a28614005e1 Enabled
+VisibilityTimeout: 70 maxReceiveCount: 5
+BatchSize: 5 FunctionResponseTypes: ['ReportBatchItemFailures']
+CloudWatch 2026-12-31T15:43:51.634000+00:00 {"orderId": "W305-20261231154321-FAULT", "messageId": "a09d05cf-e62d-401d-b456-6094d533f1a4", "runId": "W305-20261231154321", "attempt": 1, "requestId": "88481087-5608-5de1-a321-73372c65010f", "batchSize": 1, "outcome": "FAILED", "errorType": "SimulatedPersistentError", "processingCount": null}
+CloudWatch 2026-12-31T15:43:52.250000+00:00 {"orderId": "W305-20261231154321-OK2", "messageId": "9b169b1b-42ff-4f51-ac1b-915244a22ef4", "runId": "W305-20261231154321", "attempt": 1, "requestId": "7e883d01-e227-5c14-afa0-5eb1984ba928", "batchSize": 1, "outcome": "EXECUTED", "errorType": null, "processingCount": 1}
+CloudWatch 2026-12-31T15:43:52.349000+00:00 {"orderId": "W305-20261231154321-OK2", "messageId": "9b169b1b-42ff-4f51-ac1b-915244a22ef4", "runId": "W305-20261231154321", "attempt": 1, "requestId": "7e883d01-e227-5c14-afa0-5eb1984ba928", "batchSize": 1, "outcome": "SUCCESS", "errorType": null, "processingCount": 1}
+CloudWatch 2026-12-31T15:43:52.350000+00:00 {"orderId": "W305-20261231154321-OK1", "messageId": "b757e961-af48-4151-a912-91a9d8dbce50", "runId": "W305-20261231154321", "attempt": 1, "requestId": "e29c20a2-69f4-5db1-8295-431213992389", "batchSize": 1, "outcome": "EXECUTED", "errorType": null, "processingCount": 1}
+CloudWatch 2026-12-31T15:43:52.381000+00:00 {"orderId": "W305-20261231154321-OK1", "messageId": "b757e961-af48-4151-a912-91a9d8dbce50", "runId": "W305-20261231154321", "attempt": 1, "requestId": "e29c20a2-69f4-5db1-8295-431213992389", "batchSize": 1, "outcome": "SUCCESS", "errorType": null, "processingCount": 1}
+Traceback (most recent call last):
+  File "/home/cloudshell-user/w4-06-demo/scripts/test_partial_batch_tc12.py", line 556, in <module>
+    main()
+    ~~~~^^
+  File "/home/cloudshell-user/w4-06-demo/scripts/test_partial_batch_tc12.py", line 552, in main
+    run_tc12(args, ctx)
+    ~~~~~~~~^^^^^^^^^^^
+  File "/home/cloudshell-user/w4-06-demo/scripts/test_partial_batch_tc12.py", line 439, in run_tc12
+    shared_invocation = verify_same_invocation(rows, orders)
+  File "/home/cloudshell-user/w4-06-demo/scripts/test_partial_batch_tc12.py", line 186, in verify_same_invocation
+    require(
+    ~~~~~~~^
+        mixed and fault_size >= 2,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "TC12 INCONCLUSIVE: no actual mixed invocation"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/cloudshell-user/w4-06-demo/scripts/test_partial_batch_tc12.py", line 33, in require
+    raise RuntimeError(message)
+RuntimeError: TC12 INCONCLUSIVE: no actual mixed invocation

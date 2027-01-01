@@ -1,0 +1,9 @@
+Time: 2026-12-25T14:07:27.844746+00:00
+Account ID: 507796976785
+Region: us-east-1
+Prefix: lambda-powertools-baseline
+Phase: DEPLOY
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Apply: False
+DEPLOY DRY-RUN PLAN: {"core": {"orders_table": "create", "idempotency_table": "create", "queue": "create", "dlq": "create", "api_fn": "create", "consumer_fn": "create", "http_api": "create"}, "logGroups": {"/aws/lambda/lambda-powertools-baseline-api": "create", "/aws/lambda/lambda-powertools-baseline-consumer": "create"}, "monitoring": {"dashboard": "create", "alarms": {"lambda-powertools-order-processing-dlq-messages-alarm": "create", "lambda-powertools-order-processing-lambda-errors-alarm": "create"}}, "enableMapping": true, "allowExistingUpdate": false, "hasExistingResources": false, "unownedLogGroupsPreserved": [], "guards": {"phase": "deploy", "mappings": [], "concurrency": {"accountConcurrentExecutions": 400, "accountUnreservedConcurrentExecutions": 400, "totalReserved": 0, "apiReserved": null, "consumerReserved": null, "projectReserved": 0, "otherFunctionsReserved": 0, "projectedTotal": 7, "limit": 10}, "reservedConcurrencyAfterDeploy": 7}, "artifacts": {"api": {"bytes": 3820209, "sha256Hex": "9008c58c5aac0d3829fe9e1fe84d55bc1d7521a7506fe0ac8dc040c6611540d9", "sha256Base64": "kAjFjFqsDTgp/p4f6E1VvB11IadQb+CsjcBAxmEVQNk="}, "consumer": {"bytes": 3820214, "sha256Hex": "e389ab33ea8b2bbdecf464caa9252a7255e17ea8f12de4e4a2d98b4dfc1c8ce0", "sha256Base64": "44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA="}}}
+W3-09 DEPLOY DRY-RUN — chưa thay đổi AWS (cần --apply)

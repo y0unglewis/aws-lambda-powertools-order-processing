@@ -180,9 +180,17 @@ def make_http_requester(session, region):
             with urlopen(req, timeout=20) as resp:
                 status, raw = resp.status, resp.read().decode("utf-8", errors="replace")
                 err_type = resp.headers.get("x-amzn-errortype") if resp.headers else None
+                req_id_hdr = (
+                    (resp.headers.get("apigw-requestid") or resp.headers.get("x-amzn-requestid"))
+                    if resp.headers else None
+                )
         except HTTPError as err:
             status, raw = err.code, err.read().decode("utf-8", errors="replace")
             err_type = err.headers.get("x-amzn-errortype") if err.headers else None
+            req_id_hdr = (
+                (err.headers.get("apigw-requestid") or err.headers.get("x-amzn-requestid"))
+                if err.headers else None
+            )
         try:
             parsed = json.loads(raw) if raw else None
         except json.JSONDecodeError:
@@ -190,6 +198,8 @@ def make_http_requester(session, region):
         entry = {"status": status, "body": parsed, "signed": bool(signed)}
         if err_type:
             entry["errorTypeHeader"] = err_type
+        if req_id_hdr:
+            entry["requestIdHeader"] = req_id_hdr
         return entry
 
     return request

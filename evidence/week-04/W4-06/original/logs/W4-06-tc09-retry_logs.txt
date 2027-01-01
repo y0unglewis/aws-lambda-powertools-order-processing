@@ -1,0 +1,51 @@
+=== TRANSIENT ERROR AND RETRY DEMO ===
+Thu Dec 31 02:51:02 PM UTC 2026
+Account: 507796976785
+Region: us-east-1
+Order ID: W303-20261231145102-FAULT
+Fault mode: transient
+Target: W303-20261231145102-FAULT
+Time: 2026-12-31T14:51:07.513899+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Run ID: W303-20261231145102
+Mode: PREFLIGHT: chỉ đọc
+CodeSHA256: 44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=
+Fault mode: transient; target: W303-20261231145102-FAULT
+Mapping: a4321c5c-791c-4696-b954-4a28614005e1 Enabled
+VisibilityTimeout: 60 maxReceiveCount: 5
+BatchSize: 5 FunctionResponseTypes: ['ReportBatchItemFailures']
+PartialBatchResponse: Enabled
+Orders initial {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ initial {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+PREFLIGHT PASS — chưa gửi message, chưa nghiệm thu TC09
+Time: 2026-12-31T14:51:08.619591+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Run ID: W303-20261231145102
+Mode: APPLY: một message
+CodeSHA256: 44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=
+Fault mode: transient; target: W303-20261231145102-FAULT
+Mapping: a4321c5c-791c-4696-b954-4a28614005e1 Enabled
+VisibilityTimeout: 60 maxReceiveCount: 5
+BatchSize: 5 FunctionResponseTypes: ['ReportBatchItemFailures']
+PartialBatchResponse: Enabled
+Orders initial {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ initial {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+Sent one message: 697c639d-ae9a-4732-90ea-4aaa69755b99
+CloudWatch 2026-12-31T14:51:10.966000+00:00 {"orderId": "W303-20261231145102-FAULT", "messageId": "697c639d-ae9a-4732-90ea-4aaa69755b99", "runId": "W303-20261231145102", "attempt": 1, "outcome": "FAILED", "errorType": "SimulatedTransientError", "processingCount": null, "requestId": "5615606c-ce8a-5183-a7c2-03dca0907340", "batchSize": 1}
+CloudWatch 2026-12-31T14:52:10.320000+00:00 {"orderId": "W303-20261231145102-FAULT", "messageId": "697c639d-ae9a-4732-90ea-4aaa69755b99", "runId": "W303-20261231145102", "attempt": 2, "outcome": "FAILED", "errorType": "SimulatedTransientError", "processingCount": null, "requestId": "e21a4833-ca9b-5cc2-ae1c-2b83a4c31438", "batchSize": 1}
+CloudWatch 2026-12-31T14:53:10.863000+00:00 {"orderId": "W303-20261231145102-FAULT", "messageId": "697c639d-ae9a-4732-90ea-4aaa69755b99", "runId": "W303-20261231145102", "attempt": 3, "outcome": "EXECUTED", "errorType": null, "processingCount": 1, "requestId": "f53c308f-b6cb-5675-b739-533fd8585bbd", "batchSize": 1, "created": true}
+CloudWatch 2026-12-31T14:53:10.885000+00:00 {"orderId": "W303-20261231145102-FAULT", "messageId": "697c639d-ae9a-4732-90ea-4aaa69755b99", "runId": "W303-20261231145102", "attempt": 3, "outcome": "SUCCESS", "errorType": null, "processingCount": 1, "requestId": "f53c308f-b6cb-5675-b739-533fd8585bbd", "batchSize": 1, "created": true}
+Queue counts after processing: [{'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}, {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}]
+Queue counts after processing: [{'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}, {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}]
+Observed receives: [1, 2, 3]
+Observed intervals (seconds): [(1, 2, 59.354), (2, 3, 60.565)]
+Orders: {"orderId": {"S": "W303-20261231145102-FAULT"}, "processingCount": {"N": "1"}, "totalAmount": {"N": "300000"}, "status": {"S": "PROCESSED"}}
+TC09 PASS — xác minh lỗi tạm thời, phục hồi và processingCount=1
+Fault mode: off
+Target: None
+=== DEMO 3 PASS - TC09 ===
+Thu Dec 31 02:53:48 PM UTC 2026

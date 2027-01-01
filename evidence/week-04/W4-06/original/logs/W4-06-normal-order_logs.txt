@@ -1,0 +1,21 @@
+=== W4-06 DEMO 1: NORMAL ORDER ===
+Thu Dec 31 02:20:07 PM UTC 2026
+Account: 507796976785
+Region: us-east-1
+DEMO1_ID=W406-20261231142006-NORMAL
+GET /health -> 200 {'status': 'OK'}
+POST /orders -> 202 {'orderId': 'W406-20261231142006-NORMAL', 'status': 'ACCEPTED'}
+DynamoDB Orders ->
+{
+  "quantity": "2",
+  "totalAmount": "300000",
+  "orderId": "W406-20261231142006-NORMAL",
+  "processingCount": "1",
+  "status": "PROCESSED",
+  "unitPrice": "150000",
+  "processedAt": "2026-12-31T14:20:10.742Z",
+  "productId": "PROD-001",
+  "payloadFingerprint": "4c49d4403651d04d92cde9394e728545b2557bd875637384e62d6aca525e34ac"
+}
+GET /orders/{id} -> 200 {'orderId': 'W406-20261231142006-NORMAL', 'productId': 'PROD-001', 'quantity': 2, 'unitPrice': 150000, 'totalAmount': 300000, 'status': 'PROCESSED', 'processedAt': '2026-12-31T14:20:10.742Z'}
+=== DEMO 1 PASS ===

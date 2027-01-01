@@ -1,0 +1,253 @@
+{
+  "task": "W4-01",
+  "kind": "benchmark-comparison",
+  "generatedAtUtc": "2026-12-25T14:24:37.727832+00:00",
+  "workload": {
+    "events": 10,
+    "seed": 20261223,
+    "duplicateRatio": 0.3,
+    "uniqueOrdersPlanned": 7,
+    "duplicateInputsPlanned": 3,
+    "fixtureDigestSha256": "043702f63ead366abe564241bb062f10a78c668324abfbd200a4022d1d64dfea",
+    "acceptedPatternDigestSha256": "9959191b58864b4f970606573934dbb03de47f01d8ea79d7b648c19563ee007c",
+    "rateRps": 2.0,
+    "maxInFlight": 2,
+    "retryOnThrottle": false,
+    "maxRetries": 0,
+    "apiGetPollingUsedDuringBenchmark": false
+  },
+  "provenance": {
+    "baselineRunId": "W401-20261225130935",
+    "improvedRunId": "W401-20261225141117",
+    "baselineGitSha": "976ae65987735a91f88fc9af0faf98704e255950",
+    "improvedGitSha": "f7e79f463904a652095f39be14683bdca53e35b0",
+    "baselineApiCodeSha256": "UrWIrxsJLbIHA6qbxRjRsaZSPA7CsKfDxnw7EO6jjUo=",
+    "improvedApiCodeSha256": "kAjFjFqsDTgp/p4f6E1VvB11IadQb+CsjcBAxmEVQNk=",
+    "baselineConsumerCodeSha256": "QrcIH84mZ0YU17wVE4eDcKQ7CH3zcBm0v79Kv7caTls=",
+    "improvedConsumerCodeSha256": "44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA="
+  },
+  "baselineRunId": "W401-20261225130935",
+  "improvedRunId": "W401-20261225141117",
+  "baselineGitSha": "976ae65987735a91f88fc9af0faf98704e255950",
+  "improvedGitSha": "f7e79f463904a652095f39be14683bdca53e35b0",
+  "improvementRatioEligible": true,
+  "ineligibleReasons": [],
+  "duplicateSideEffectReductionPct": 100.0,
+  "intentionalArchitecturalDiffs": [
+    {
+      "variable": "esmFunctionResponseTypes",
+      "baseline": [],
+      "improved": [
+        "ReportBatchItemFailures"
+      ]
+    },
+    {
+      "variable": "hasIdempotencyTable",
+      "baseline": false,
+      "improved": true
+    },
+    {
+      "variable": "idempotencyTtlStatus",
+      "baseline": null,
+      "improved": "ENABLED"
+    },
+    {
+      "variable": "stageThrottleBurst",
+      "baseline": null,
+      "improved": 10
+    },
+    {
+      "variable": "stageThrottleRate",
+      "baseline": null,
+      "improved": 5.0
+    }
+  ],
+  "unintendedConfigDiffs": [],
+  "controlVariableDiffs": [
+    {
+      "variable": "esmFunctionResponseTypes",
+      "baseline": [],
+      "improved": [
+        "ReportBatchItemFailures"
+      ]
+    },
+    {
+      "variable": "hasIdempotencyTable",
+      "baseline": false,
+      "improved": true
+    },
+    {
+      "variable": "idempotencyTtlStatus",
+      "baseline": null,
+      "improved": "ENABLED"
+    },
+    {
+      "variable": "stageThrottleBurst",
+      "baseline": null,
+      "improved": 10
+    },
+    {
+      "variable": "stageThrottleRate",
+      "baseline": null,
+      "improved": 5.0
+    }
+  ],
+  "cloudWatchConcurrencyNote": "ConcurrentExecutions (Maximum) được thu thập riêng cho API Lambda và Consumer Lambda; KHÔNG cộng hai giá trị Maximum để kết luận concurrency đồng thời toàn hệ thống.",
+  "metrics": [
+    {
+      "metric": "totalInputRequests",
+      "baseline": 10,
+      "improved": 10
+    },
+    {
+      "metric": "uniqueInputOrders",
+      "baseline": 7,
+      "improved": 7
+    },
+    {
+      "metric": "acceptedRequests202",
+      "baseline": 10,
+      "improved": 10
+    },
+    {
+      "metric": "uniqueAcceptedOrders",
+      "baseline": 7,
+      "improved": 7
+    },
+    {
+      "metric": "failedRequests",
+      "baseline": 0,
+      "improved": 0
+    },
+    {
+      "metric": "persistedOrders",
+      "baseline": 7,
+      "improved": 7
+    },
+    {
+      "metric": "businessSideEffects",
+      "baseline": 10,
+      "improved": 7
+    },
+    {
+      "metric": "duplicateSideEffects",
+      "baseline": 3,
+      "improved": 0
+    },
+    {
+      "metric": "duplicateSideEffectReductionPct",
+      "baseline": null,
+      "improved": 100.0
+    },
+    {
+      "metric": "ordersWithProcessingCountGt1",
+      "baseline": 2,
+      "improved": 0
+    },
+    {
+      "metric": "lambdaInvocations",
+      "baseline": 10,
+      "improved": 11
+    },
+    {
+      "metric": "successfulProcessedLogLines",
+      "baseline": 10,
+      "improved": null
+    },
+    {
+      "metric": "recordAttempts",
+      "baseline": null,
+      "improved": 11
+    },
+    {
+      "metric": "dlqVisible",
+      "baseline": 0,
+      "improved": 0
+    },
+    {
+      "metric": "cwApiConcurrentExecutionsMax",
+      "baseline": 2.0,
+      "improved": 2.0
+    },
+    {
+      "metric": "cwApiInvocationsSum",
+      "baseline": 10.0,
+      "improved": 10.0
+    },
+    {
+      "metric": "cwApiErrorsSum",
+      "baseline": 0.0,
+      "improved": 0.0
+    },
+    {
+      "metric": "cwApiThrottlesSum",
+      "baseline": 0.0,
+      "improved": 0.0
+    },
+    {
+      "metric": "cwConsumerConcurrentExecutionsMax",
+      "baseline": 4.0,
+      "improved": 5.0
+    },
+    {
+      "metric": "cwConsumerInvocationsSum",
+      "baseline": 10.0,
+      "improved": 11.0
+    },
+    {
+      "metric": "cwConsumerErrorsSum",
+      "baseline": 0.0,
+      "improved": 1.0
+    },
+    {
+      "metric": "cwConsumerThrottlesSum",
+      "baseline": 0.0,
+      "improved": 0.0
+    },
+    {
+      "metric": "apiResponseAllMeanMs",
+      "baseline": 273.823,
+      "improved": 267.643
+    },
+    {
+      "metric": "apiResponseAllP95Ms",
+      "baseline": 1073.204,
+      "improved": 1023.12
+    },
+    {
+      "metric": "lambdaReportDurationMeanMs",
+      "baseline": 223.657,
+      "improved": 465.223
+    },
+    {
+      "metric": "lambdaReportDurationP95Ms",
+      "baseline": 528.584,
+      "improved": 935.32
+    },
+    {
+      "metric": "processingDurationEmfMeanMs",
+      "baseline": null,
+      "improved": 410.801
+    },
+    {
+      "metric": "processingDurationEmfP95Ms",
+      "baseline": null,
+      "improved": 858.306
+    },
+    {
+      "metric": "endToEndMeanMs",
+      "baseline": 715.286,
+      "improved": 1074.0
+    },
+    {
+      "metric": "endToEndP95Ms",
+      "baseline": 1720.5,
+      "improved": 2311.4
+    }
+  ],
+  "caveats": {
+    "exactlyOnceClaimed": false,
+    "costSavingsInferredFromDuplicateRatio": false,
+    "note": "Benchmark đối chứng chính dùng cùng workload, không bật client retry (retryOnThrottle=false), đạt 100% HTTP 202 và hoàn tất cả nghiệp vụ lẫn bằng chứng trước khi tính tỷ lệ giảm duplicate side effects."
+  }
+}

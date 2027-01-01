@@ -1,0 +1,15 @@
+Time: 2026-12-25T15:11:35.341598+00:00
+Account ID: 507796976785
+Region: us-east-1
+Run ID: W309-20261225145649
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Case: TC05
+Phase: CLEANUP
+Apply: True
+{"check": 1, "source": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "dlq": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "empty": true}
+{"check": 2, "source": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "dlq": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "empty": true}
+{"check": 3, "source": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "dlq": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "empty": true}
+Final queues (không purge): {"empty": true, "source": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "dlq": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}}
+Fault mode: off; target cleared; Mapping: Disabled
+W3-09 TC05 CLEANUP PASS
+=== POST-REDRIVE CLEANUP PASS ===

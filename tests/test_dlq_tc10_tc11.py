@@ -18,14 +18,15 @@ QUEUE_ARN = f"arn:aws:sqs:{REGION}:{ACCOUNT}:lambda-powertools-baseline-queue"
 DLQ_ARN = f"arn:aws:sqs:{REGION}:{ACCOUNT}:lambda-powertools-baseline-dlq"
 
 
-def make_args(phase="tc10", apply=True):
+def make_args(phase="tc10", apply=True, run_id=RUN_ID, function_response_mode="any"):
     return argparse.Namespace(
         phase=phase,
         account=ACCOUNT,
         region=REGION,
-        run_id=RUN_ID,
+        run_id=run_id,
         git_sha=GIT_SHA,
         zip_sha256_base64=ZIP_SHA,
+        function_response_mode=function_response_mode,
         apply=apply,
     )
 
@@ -297,6 +298,47 @@ class TC10Tests(unittest.TestCase):
                     sleep_fn=lambda _: None, monotonic_fn=clock, time_fn=lambda: 1_797_726_000.0,
                     timeout_seconds=60, check_interval_seconds=1,
                 )
+
+
+    def test_tc10_pass_with_improved_emf_and_fields(self):
+        base_ms = 1_797_726_001_000
+        events = [
+            {"eventId": "emf-1", "timestamp": base_ms, "message": json.dumps({"_aws": {"CloudWatchMetrics": []}})},
+        ] + [
+            make_log_event(
+                f"ev-imp-{idx}",
+                base_ms + idx * 60_000,
+                {
+                    "orderId": ORDER_ID,
+                    "messageId": "msg-tc10-001",
+                    "runId": RUN_ID,
+                    "requestId": f"req-{idx}",
+                    "batchSize": 1,
+                    "attempt": attempt,
+                    "outcome": "FAILED",
+                    "errorType": "SimulatedPersistentError",
+                    "processingCount": None,
+                },
+            )
+            for idx, attempt in enumerate([1, 2, 3, 4, 5], start=1)
+        ]
+        sqs = FakeSQS(
+            queue_counts_seq=[{"avail": 0}, {"avail": 0}, {"avail": 0}],
+            dlq_counts_seq=[{"avail": 0}, {"avail": 1}, {"avail": 1}],
+            dlq_messages=[self._dlq_msg()],
+        )
+        ctx = make_ctx(sqs, FakeLogs(events), FakeDynamoDB([None]))
+        clock = make_clock(1_797_726_000.0, step_s=15.0)
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            mod.run_tc10(
+                make_args("tc10", apply=True), ctx,
+                sleep_fn=lambda _: None, monotonic_fn=clock, time_fn=lambda: 1_797_726_000.0,
+                timeout_seconds=120, check_interval_seconds=1,
+            )
+        output = buf.getvalue()
+        self.assertIn("TC10 PASS", output)
+        self.assertIn('"batchSize": 1', output)
 
 
 class TC11Tests(unittest.TestCase):
@@ -668,10 +710,81 @@ class TC11Tests(unittest.TestCase):
         self.assertIn("Lỗi AWS API hoặc cấu hình", str(cm.exception))
 
 
+    def test_tc11_pass_with_improved_emf_and_created_flag(self):
+        completed = {
+            "Status": "COMPLETED",
+            "SourceArn": DLQ_ARN,
+            "DestinationArn": QUEUE_ARN,
+            "ApproximateNumberOfMessagesMoved": 1,
+            "ApproximateNumberOfMessagesToMove": 1,
+            "StartedTimestamp": 1_797_726_001_000,
+        }
+        base_ms = 1_797_726_005_000
+        events = [
+            {"eventId": "emf-1", "timestamp": base_ms, "message": json.dumps({"_aws": {"CloudWatchMetrics": []}})},
+            make_log_event("ev-exec", base_ms + 10, {
+                "orderId": ORDER_ID, "messageId": "msg-post-redrive", "runId": RUN_ID,
+                "requestId": "req-redrive", "batchSize": 1, "created": True,
+                "attempt": 1, "outcome": "EXECUTED", "errorType": None, "processingCount": 1,
+            }),
+            make_log_event("ev-succ", base_ms + 50, {
+                "orderId": ORDER_ID, "messageId": "msg-post-redrive", "runId": RUN_ID,
+                "requestId": "req-redrive", "batchSize": 1, "created": True,
+                "attempt": 1, "outcome": "SUCCESS", "errorType": None, "processingCount": 1,
+            }),
+        ]
+        sqs = FakeSQS(
+            queue_counts_seq=[{"avail": 0}, {"avail": 0}, {"avail": 0}],
+            dlq_counts_seq=[{"avail": 1}, {"avail": 0}, {"avail": 0}],
+            dlq_messages=[self._dlq_msg("msg-before-redrive")],
+            list_move_tasks_seq=[[], [completed]],
+            start_move_result={"TaskHandle": "handle-current"},
+        )
+        ctx = make_ctx(sqs, FakeLogs(events), FakeDynamoDB([None, make_order_item()]), fault_mode="off", fault_target=None)
+        clock = make_clock(1_797_726_000.0, step_s=15.0)
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            mod.run_tc11(
+                make_args("tc11", apply=True), ctx,
+                sleep_fn=lambda _: None, monotonic_fn=clock, time_fn=lambda: 1_797_726_000.0,
+                move_timeout_seconds=120, process_timeout_seconds=120, check_interval_seconds=1,
+            )
+        output = buf.getvalue()
+        self.assertIn("TC11 PASS", output)
+        self.assertIn('"created": true', output)
+
+
 class CommonSafetyCheckTests(unittest.TestCase):
-    def _make_session(self, account=ACCOUNT, consumer_tags=None, consumer_concurrency=5, max_receive_count=5):
+    def _make_session(
+        self,
+        account=ACCOUNT,
+        consumer_tags=None,
+        consumer_concurrency=5,
+        max_receive_count=5,
+        function_response_types=None,
+        extra_env=None,
+    ):
         tags = dict(mod.TAGS) if consumer_tags is None else consumer_tags
         fn_arn = f"arn:aws:lambda:{REGION}:{ACCOUNT}:function:{mod.CONSUMER}"
+        env_vars = {
+            "ORDERS_TABLE_NAME": mod.TABLE,
+            "IDEMPOTENCY_TABLE_NAME": mod.IDEMPOTENCY_TABLE,
+            "POWERTOOLS_LOG_LEVEL": "INFO",
+            "ORDER_TEST_FAULT_MODE": "off",
+        }
+        if extra_env:
+            env_vars.update(extra_env)
+        mapping = {
+            "UUID": "102e1ffb-a393-4298-a876-27c6c3d2f155",
+            "EventSourceArn": QUEUE_ARN,
+            "FunctionArn": fn_arn,
+            "BatchSize": 5,
+            "MaximumBatchingWindowInSeconds": 0,
+            "ScalingConfig": {"MaximumConcurrency": 5},
+            "State": "Disabled",
+        }
+        if function_response_types is not None:
+            mapping["FunctionResponseTypes"] = function_response_types
 
         class FakeSTS:
             def get_caller_identity(self):
@@ -687,31 +800,14 @@ class CommonSafetyCheckTests(unittest.TestCase):
                     "Role": f"arn:aws:iam::{ACCOUNT}:role/LabRole",
                     "Runtime": "nodejs22.x",
                     "Timeout": 10,
-                    "Environment": {
-                        "Variables": {
-                            "ORDERS_TABLE_NAME": mod.TABLE,
-                            "IDEMPOTENCY_TABLE_NAME": mod.IDEMPOTENCY_TABLE,
-                            "POWERTOOLS_LOG_LEVEL": "INFO",
-                            "ORDER_TEST_FAULT_MODE": "off",
-                        }
-                    },
+                    "Environment": {"Variables": env_vars},
                 }
 
             def list_tags(self, Resource):
                 return {"Tags": tags}
 
             def get_paginator(self, name):
-                return FakePaginator([{
-                    "EventSourceMappings": [{
-                        "UUID": "102e1ffb-a393-4298-a876-27c6c3d2f155",
-                        "EventSourceArn": QUEUE_ARN,
-                        "FunctionArn": fn_arn,
-                        "BatchSize": 5,
-                        "MaximumBatchingWindowInSeconds": 0,
-                        "ScalingConfig": {"MaximumConcurrency": 5},
-                        "State": "Disabled",
-                    }]
-                }])
+                return FakePaginator([{"EventSourceMappings": [mapping]}])
 
             def get_function_concurrency(self, FunctionName):
                 if FunctionName == mod.CONSUMER:
@@ -795,6 +891,67 @@ class CommonSafetyCheckTests(unittest.TestCase):
         with redirect_stdout(io.StringIO()):
             with self.assertRaisesRegex(RuntimeError, "Sai redrive policy"):
                 mod.check_common(make_args("tc10", apply=False), session=self._make_session(max_receive_count=3))
+
+    def test_check_common_supports_report_batch_item_failures_w401_and_rejects_invalid_configs(self):
+        # Chấp nhận ReportBatchItemFailures trên Improved.
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            ctx = mod.check_common(
+                make_args("tc10", apply=False, function_response_mode="report-batch-item-failures"),
+                session=self._make_session(function_response_types=["ReportBatchItemFailures"]),
+            )
+        self.assertEqual(ctx["function_response_types"], ["ReportBatchItemFailures"])
+        self.assertTrue(ctx["partial_batch_enabled"])
+        self.assertIn("PartialBatchResponse: Enabled", buf.getvalue())
+
+        # Chấp nhận [] cho W3 cũ.
+        with redirect_stdout(io.StringIO()):
+            ctx_none = mod.check_common(
+                make_args("tc10", apply=False, function_response_mode="none"),
+                session=self._make_session(function_response_types=[]),
+            )
+        self.assertEqual(ctx_none["function_response_types"], [])
+        self.assertFalse(ctx_none["partial_batch_enabled"])
+
+        # Từ chối mode mismatch.
+        with redirect_stdout(io.StringIO()):
+            with self.assertRaisesRegex(RuntimeError, "ReportBatchItemFailures"):
+                mod.check_common(
+                    make_args("tc10", apply=False, function_response_mode="report-batch-item-failures"),
+                    session=self._make_session(function_response_types=[]),
+                )
+        with redirect_stdout(io.StringIO()):
+            with self.assertRaisesRegex(RuntimeError, r"FunctionResponseTypes=\[\]"):
+                mod.check_common(
+                    make_args("tc10", apply=False, function_response_mode="none"),
+                    session=self._make_session(function_response_types=["ReportBatchItemFailures"]),
+                )
+
+        # Từ chối giá trị lạ.
+        with redirect_stdout(io.StringIO()):
+            with self.assertRaisesRegex(RuntimeError, "không được hỗ trợ"):
+                mod.check_common(
+                    make_args("tc10", apply=False, function_response_mode="any"),
+                    session=self._make_session(function_response_types=["UnsupportedType"]),
+                )
+
+        # Chấp nhận Run ID W401-* kèm ghi chú v0.2.0-reliable.
+        buf_w4 = io.StringIO()
+        with redirect_stdout(buf_w4):
+            ctx_w4 = mod.check_common(
+                make_args("tc10", apply=False, run_id="W401-20261223010101"),
+                session=self._make_session(function_response_types=["ReportBatchItemFailures"]),
+            )
+        self.assertEqual(ctx_w4["order_id"], "W401-20261223010101-FAULT")
+        self.assertIn("v0.2.0-reliable", buf_w4.getvalue())
+
+        # Từ chối nếu còn sót ORDER_TEST_TIMEOUT_DELAY_MS.
+        with redirect_stdout(io.StringIO()):
+            with self.assertRaisesRegex(RuntimeError, "ORDER_TEST_TIMEOUT_DELAY_MS"):
+                mod.check_common(
+                    make_args("tc10", apply=False),
+                    session=self._make_session(extra_env={"ORDER_TEST_TIMEOUT_DELAY_MS": "15000"}),
+                )
 
 
 if __name__ == "__main__":

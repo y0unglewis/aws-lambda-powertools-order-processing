@@ -1,0 +1,24 @@
+=== IDEMPOTENCY DEMO ===
+Account: 507796976785
+Region: us-east-1
+Order ID: W406-20261231143221-DUP
+
+Sending the same order 3 times...
+
+Request 1 -> HTTP 202 {'orderId': 'W406-20261231143221-DUP', 'status': 'ACCEPTED'}
+
+Original processingCount: 1
+Original processedAt: 2026-12-31T14:32:24.499Z
+Request 2 -> HTTP 202 {'orderId': 'W406-20261231143221-DUP', 'status': 'ACCEPTED'}
+Request 3 -> HTTP 202 {'orderId': 'W406-20261231143221-DUP', 'status': 'ACCEPTED'}
+
+Waiting for duplicate messages to be consumed...
+
+=== DYNAMODB RESULT ===
+Status: PROCESSED
+processingCount: 1
+totalAmount: 300000
+processedAt: 2026-12-31T14:32:24.499Z
+Original timestamp preserved: True
+Duplicate messages confirmed: 2
+=== DEMO 2 PASS ===

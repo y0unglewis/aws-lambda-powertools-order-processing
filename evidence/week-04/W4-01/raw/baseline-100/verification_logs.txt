@@ -1,0 +1,230 @@
+Time: 2026-12-25T13:34:41.687101+00:00
+Account ID: 507796976785
+Region: us-east-1
+Variant: baseline
+Run ID: W401-20261225132911
+Git SHA: 976ae65987735a91f88fc9af0faf98704e255950
+Phase: VERIFY
+Events: 100 DuplicateRatio: 0.3 Seed: 20261223
+Apply: False
+{
+  "task": "W4-01",
+  "kind": "benchmark-summary",
+  "verifiedAtUtc": "2026-12-25T13:34:56.867328+00:00",
+  "account": "507796976785",
+  "region": "us-east-1",
+  "variant": "baseline",
+  "runId": "W401-20261225132911",
+  "gitSha": "976ae65987735a91f88fc9af0faf98704e255950",
+  "apiCodeSha256": "UrWIrxsJLbIHA6qbxRjRsaZSPA7CsKfDxnw7EO6jjUo=",
+  "consumerCodeSha256": "QrcIH84mZ0YU17wVE4eDcKQ7CH3zcBm0v79Kv7caTls=",
+  "workload": {
+    "events": 100,
+    "seed": 20261223,
+    "duplicateRatio": 0.3,
+    "uniqueOrdersPlanned": 70,
+    "duplicateInputsPlanned": 30,
+    "fixtureDigestSha256": "5413f047be2381ca7e0654826b1ea3ec762d6abd46555e44b5a13feb7ec1851c",
+    "acceptedPatternDigestSha256": "1c573b6644b7abd4f7d60535393d6972efed52f46b71e9554ebba54b53464b82",
+    "rateRps": 2.0,
+    "maxInFlight": 2,
+    "retryOnThrottle": false,
+    "maxRetries": 0,
+    "apiGetPollingUsedDuringBenchmark": false
+  },
+  "configSnapshot": {
+    "apiRuntime": "nodejs22.x",
+    "apiTimeout": 10,
+    "apiMemoryMb": 256,
+    "consumerRuntime": "nodejs22.x",
+    "consumerTimeout": 10,
+    "consumerMemoryMb": 256,
+    "apiReservedConcurrency": 2,
+    "consumerReservedConcurrency": 5,
+    "totalReservedConcurrency": 7,
+    "esmState": "Enabled",
+    "esmBatchSize": 5,
+    "esmBatchingWindowSeconds": 0,
+    "esmMaxConcurrency": 5,
+    "esmFunctionResponseTypes": [],
+    "sqsVisibilityTimeout": 60,
+    "sqsMaxReceiveCount": 5,
+    "stageThrottleBurst": null,
+    "stageThrottleRate": null,
+    "hasIdempotencyTable": false,
+    "idempotencyTtlStatus": null
+  },
+  "completeness": {
+    "allQueuesDrained": true,
+    "dlqEmpty": true,
+    "allAcceptedUniqueOrdersPersisted": true,
+    "missingAcceptedOrders": [],
+    "unprocessedOrders": [],
+    "businessFieldMismatches": [],
+    "invalidProcessingCountOrders": [],
+    "businessCompleted": true,
+    "evidenceComplete": true,
+    "missingEvidenceReasons": [],
+    "runCompleted": true
+  },
+  "counts": {
+    "totalInputRequests": 100,
+    "uniqueInputOrders": 70,
+    "acceptedRequests202": 100,
+    "uniqueAcceptedOrders": 70,
+    "failedRequests": 0,
+    "httpStatusCounts": {
+      "202": 100
+    },
+    "persistedOrders": 70,
+    "businessSideEffects": 100,
+    "duplicateSideEffects": 30,
+    "ordersWithProcessingCountGt1": 22,
+    "lambdaInvocations": 100,
+    "uncorrelatedInvocationsExcluded": 0,
+    "lambdaColdStarts": 4,
+    "distinctMessageIds": 100,
+    "successfulProcessedLogLines": 100,
+    "recordAttempts": null,
+    "recordAttemptsNote": "Baseline không phát EMF và log lỗi `Failed to process message` không chứa orderId; không gọi successfulProcessedLogLines là tổng recordAttempts.",
+    "baselineLogStats": {
+      "successfulProcessedLogLines": 100,
+      "processedLogLines": 100,
+      "distinctMessageIds": 100,
+      "failedLogLinesInCorrelatedInvocations": 0,
+      "failedLogLinesInWindow": 0,
+      "note": "successfulProcessedLogLines chỉ đếm dòng log xử lý thành công của Baseline; không dùng làm tổng recordAttempts vì log lỗi Baseline không chứa orderId."
+    },
+    "structured": null,
+    "emfTotals": null,
+    "emfAttribution": null,
+    "sourceQueueRemaining": {
+      "ApproximateNumberOfMessages": 0,
+      "ApproximateNumberOfMessagesNotVisible": 0,
+      "ApproximateNumberOfMessagesDelayed": 0
+    },
+    "dlqMessages": {
+      "ApproximateNumberOfMessages": 0,
+      "ApproximateNumberOfMessagesNotVisible": 0,
+      "ApproximateNumberOfMessagesDelayed": 0
+    }
+  },
+  "cloudWatchMetrics": {
+    "namespace": "AWS/Lambda",
+    "windowStartUtc": "2026-12-25T13:31:00+00:00",
+    "windowEndUtc": "2026-12-25T13:37:00+00:00",
+    "periodSeconds": 60,
+    "apiFunctionName": "lambda-powertools-baseline-api",
+    "consumerFunctionName": "lambda-powertools-baseline-consumer",
+    "doNotSumFunctionMaxima": true,
+    "concurrencyNote": "ConcurrentExecutions (Maximum) được thu thập riêng cho API Lambda và Consumer Lambda; KHÔNG cộng hai giá trị Maximum để kết luận concurrency đồng thời toàn hệ thống.",
+    "api": {
+      "ConcurrentExecutions": {
+        "statistic": "Maximum",
+        "periodSeconds": 60,
+        "datapointCount": 2,
+        "value": 2.0
+      },
+      "Invocations": {
+        "statistic": "Sum",
+        "periodSeconds": 60,
+        "datapointCount": 2,
+        "value": 100.0
+      },
+      "Errors": {
+        "statistic": "Sum",
+        "periodSeconds": 60,
+        "datapointCount": 2,
+        "value": 0.0
+      },
+      "Throttles": {
+        "statistic": "Sum",
+        "periodSeconds": 60,
+        "datapointCount": 2,
+        "value": 0.0
+      }
+    },
+    "consumer": {
+      "ConcurrentExecutions": {
+        "statistic": "Maximum",
+        "periodSeconds": 60,
+        "datapointCount": 2,
+        "value": 4.0
+      },
+      "Invocations": {
+        "statistic": "Sum",
+        "periodSeconds": 60,
+        "datapointCount": 2,
+        "value": 100.0
+      },
+      "Errors": {
+        "statistic": "Sum",
+        "periodSeconds": 60,
+        "datapointCount": 2,
+        "value": 0.0
+      },
+      "Throttles": {
+        "statistic": "Sum",
+        "periodSeconds": 60,
+        "datapointCount": 2,
+        "value": 0.0
+      }
+    },
+    "rawFile": "cloudwatch_metrics.json"
+  },
+  "latenciesMs": {
+    "definition": "mean = arithmetic mean; p95 = linear interpolation on sorted finite samples (rank = 0.95 * (n - 1)); missing/unmeasurable = null (never substituted with 0).",
+    "apiResponseAll": {
+      "count": 100,
+      "mean": 89.909,
+      "p95": 145.164,
+      "min": 31.859,
+      "max": 1114.318
+    },
+    "apiResponseAccepted202": {
+      "count": 100,
+      "mean": 89.909,
+      "p95": 145.164,
+      "min": 31.859,
+      "max": 1114.318
+    },
+    "lambdaReportDuration": {
+      "count": 100,
+      "mean": 33.961,
+      "p95": 56.302,
+      "min": 6.8,
+      "max": 535.24
+    },
+    "processingDurationEmf": null,
+    "endToEnd": {
+      "count": 70,
+      "mean": 156.814,
+      "p95": 425.1,
+      "min": 61.0,
+      "max": 1611.0
+    },
+    "endToEndSampleStats": {
+      "totalUniqueAccepted": 70,
+      "validSamples": 70,
+      "missingSamples": 0,
+      "excludedNegativeSkewSamples": 0,
+      "excludedReasons": {
+        "orderNotPersisted": 0,
+        "missingOrInvalidProcessedAt": 0,
+        "negativeClockSkew": 0,
+        "noAccepted202Timestamp": 0
+      }
+    }
+  },
+  "caveats": {
+    "exactlyOnceClaimed": false,
+    "costSavingsInferredFromDuplicateRatio": false,
+    "failedRequestsRetained": true,
+    "cloudWatchConcurrencyNote": "ConcurrentExecutions (Maximum) được thu thập riêng cho API Lambda và Consumer Lambda; KHÔNG cộng hai giá trị Maximum để kết luận concurrency đồng thời toàn hệ thống.",
+    "processedAtSemantics": "Cả Baseline (v0.1.0-baseline:src/repositories/order.repository.ts:32 dùng if_not_exists(processedAt, :processedAt)) và Improved (PutCommand conditional write) đều giữ nguyên processedAt của lần ghi đầu tiên. Timestamp processedAt do ứng dụng sinh (prepareOrder dùng new Date().toISOString()) TRƯỚC khi DynamoDB xác nhận ghi thành công.",
+    "endToEndNote": "Đo từ sentAtEpochMs của request 202 đầu tiên phía client đến processedAt của ứng dụng trên Lambda; chịu ảnh hưởng lệch đồng hồ client-AWS. Xem endToEndSampleStats cho số mẫu hợp lệ/thiếu/bị loại.",
+    "baselineVsImprovedDifferences": "Xem intentionalArchitecturalDiffs và unintendedConfigDiffs trong phase compare."
+  }
+}
+Exported raw results to: /home/cloudshell-user/w4-01-20261225125328/evidence/baseline-100
+W4-01 BENCHMARK VERIFY PASS — hoàn thành cả nghiệp vụ và bằng chứng, raw JSON/CSV giữ nguyên request lỗi

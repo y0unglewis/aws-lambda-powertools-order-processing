@@ -1,0 +1,26 @@
+{
+  "task": "W4-01",
+  "case": "hardcrash",
+  "faultMode": "post_write_hard_crash",
+  "orderId": "W401-20261225154257-FAULT",
+  "apiRequestId": "I8tMIhzcoAMEZkg=",
+  "messageId": null,
+  "payloadFingerprint": "71a311cff1f9002506c2d4b3876fb887f5d626d54d7785a4a501085400d0e6f0",
+  "account": "507796976785",
+  "region": "us-east-1",
+  "prefix": "lambda-powertools-baseline",
+  "runId": "W401-20261225154257",
+  "gitSha": "f9b8f4d05bb7ea6cd68f31b40269422f7c8fd48f",
+  "apiZipSha256Base64": "r5p9jJaXSEUh48gXR+B0OrepPdc/TIctgi2q9jFLHNY=",
+  "consumerZipSha256Base64": "2ZWwYlcuCBIMoq1zr7fPkf5kTAMiizaglkUCbSzEoaQ=",
+  "startedAtEpochMs": 1798213386371,
+  "submittedResponse": {
+    "status": 202,
+    "body": {
+      "orderId": "W401-20261225154257-FAULT",
+      "status": "ACCEPTED"
+    },
+    "signed": true,
+    "requestIdHeader": "I8tMIhzcoAMEZkg="
+  }
+}

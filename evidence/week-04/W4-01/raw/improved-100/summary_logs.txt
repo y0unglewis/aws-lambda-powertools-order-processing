@@ -1,0 +1,21 @@
+{
+  "runId": "W401-20261225142046",
+  "runCompleted": true,
+  "accepted": 100,
+  "persisted": 70,
+  "businessSideEffects": 70,
+  "duplicateSideEffects": 0,
+  "apiMetrics": {
+    "ConcurrentExecutions": 1.0,
+    "Invocations": 100.0,
+    "Errors": 0.0,
+    "Throttles": 0.0
+  },
+  "consumerMetrics": {
+    "ConcurrentExecutions": 2.0,
+    "Invocations": 100.0,
+    "Errors": 0.0,
+    "Throttles": 0.0
+  },
+  "metricsWindowEnd": "2026-12-25T14:27:00+00:00"
+}

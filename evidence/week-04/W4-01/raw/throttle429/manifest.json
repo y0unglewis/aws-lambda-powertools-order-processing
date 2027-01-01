@@ -1,0 +1,210 @@
+{
+  "task": "W4-01",
+  "case": "throttle429",
+  "account": "507796976785",
+  "region": "us-east-1",
+  "prefix": "lambda-powertools-baseline",
+  "runId": "W401-20261225144810",
+  "gitSha": "f7e79f463904a652095f39be14683bdca53e35b0",
+  "apiId": "sxs5j4as4j",
+  "apiZipSha256Base64": "kAjFjFqsDTgp/p4f6E1VvB11IadQb+CsjcBAxmEVQNk=",
+  "consumerZipSha256Base64": "44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=",
+  "burstRequests": 24,
+  "concurrency": 12,
+  "startedAtEpochMs": 1798210100234,
+  "finishedAtEpochMs": 1798210100487,
+  "responses": [
+    {
+      "seq": 1,
+      "status": 503,
+      "requestIdHeader": "I8lIPiuAIAMEMmQ=",
+      "errorTypeHeader": null,
+      "latencyMs": 94.47,
+      "message": "Service Unavailable"
+    },
+    {
+      "seq": 2,
+      "status": 503,
+      "requestIdHeader": "I8lIPi5sIAMEMwA=",
+      "errorTypeHeader": null,
+      "latencyMs": 91.483,
+      "message": "Service Unavailable"
+    },
+    {
+      "seq": 3,
+      "status": 200,
+      "requestIdHeader": "I8lIPj-xoAMEMkA=",
+      "errorTypeHeader": null,
+      "latencyMs": 242.942,
+      "message": null
+    },
+    {
+      "seq": 4,
+      "status": 503,
+      "requestIdHeader": "I8lIPiuBoAMEMmQ=",
+      "errorTypeHeader": null,
+      "latencyMs": 88.781,
+      "message": "Service Unavailable"
+    },
+    {
+      "seq": 5,
+      "status": 503,
+      "requestIdHeader": "I8lIPhIcIAMEMaA=",
+      "errorTypeHeader": null,
+      "latencyMs": 91.403,
+      "message": "Service Unavailable"
+    },
+    {
+      "seq": 6,
+      "status": 200,
+      "requestIdHeader": "I8lIPhqpIAMEMBA=",
+      "errorTypeHeader": null,
+      "latencyMs": 144.069,
+      "message": null
+    },
+    {
+      "seq": 7,
+      "status": 503,
+      "requestIdHeader": "I8lIPg3HIAMEYoQ=",
+      "errorTypeHeader": null,
+      "latencyMs": 69.003,
+      "message": "Service Unavailable"
+    },
+    {
+      "seq": 8,
+      "status": 503,
+      "requestIdHeader": "I8lIPj8soAMEYnw=",
+      "errorTypeHeader": null,
+      "latencyMs": 61.183,
+      "message": "Service Unavailable"
+    },
+    {
+      "seq": 9,
+      "status": 503,
+      "requestIdHeader": "I8lIPiajIAMEMog=",
+      "errorTypeHeader": null,
+      "latencyMs": 62.444,
+      "message": "Service Unavailable"
+    },
+    {
+      "seq": 10,
+      "status": 503,
+      "requestIdHeader": "I8lIPhjbIAMEYIg=",
+      "errorTypeHeader": null,
+      "latencyMs": 50.22,
+      "message": "Service Unavailable"
+    },
+    {
+      "seq": 11,
+      "status": 503,
+      "requestIdHeader": "I8lIPjluoAMEYQA=",
+      "errorTypeHeader": null,
+      "latencyMs": 50.53,
+      "message": "Service Unavailable"
+    },
+    {
+      "seq": 12,
+      "status": 503,
+      "requestIdHeader": "I8lIPjyDoAMEMbw=",
+      "errorTypeHeader": null,
+      "latencyMs": 60.193,
+      "message": "Service Unavailable"
+    },
+    {
+      "seq": 13,
+      "status": 503,
+      "requestIdHeader": "I8lIQg-aoAMEYqg=",
+      "errorTypeHeader": null,
+      "latencyMs": 60.372,
+      "message": "Service Unavailable"
+    },
+    {
+      "seq": 14,
+      "status": 503,
+      "requestIdHeader": "I8lIQi82oAMEYQg=",
+      "errorTypeHeader": null,
+      "latencyMs": 65.538,
+      "message": "Service Unavailable"
+    },
+    {
+      "seq": 15,
+      "status": 503,
+      "requestIdHeader": "I8lIQjcuIAMEYoA=",
+      "errorTypeHeader": null,
+      "latencyMs": 45.017,
+      "message": "Service Unavailable"
+    },
+    {
+      "seq": 16,
+      "status": 429,
+      "requestIdHeader": "I8lIQiFeIAMEMdA=",
+      "errorTypeHeader": null,
+      "latencyMs": 44.805,
+      "message": "Too Many Requests"
+    },
+    {
+      "seq": 17,
+      "status": 503,
+      "requestIdHeader": "I8lIQi_7oAMEM0Q=",
+      "errorTypeHeader": null,
+      "latencyMs": 46.69,
+      "message": "Service Unavailable"
+    },
+    {
+      "seq": 18,
+      "status": 429,
+      "requestIdHeader": "I8lIQioGIAMEMzg=",
+      "errorTypeHeader": null,
+      "latencyMs": 42.78,
+      "message": "Too Many Requests"
+    },
+    {
+      "seq": 19,
+      "status": 503,
+      "requestIdHeader": "I8lIQio4IAMEM3g=",
+      "errorTypeHeader": null,
+      "latencyMs": 55.969,
+      "message": "Service Unavailable"
+    },
+    {
+      "seq": 20,
+      "status": 429,
+      "requestIdHeader": "I8lIQgqdoAMEMWQ=",
+      "errorTypeHeader": null,
+      "latencyMs": 31.507,
+      "message": "Too Many Requests"
+    },
+    {
+      "seq": 21,
+      "status": 429,
+      "requestIdHeader": "I8lIQiJ3IAMEY5A=",
+      "errorTypeHeader": null,
+      "latencyMs": 42.477,
+      "message": "Too Many Requests"
+    },
+    {
+      "seq": 22,
+      "status": 429,
+      "requestIdHeader": "I8lIQhyeoAMEMjQ=",
+      "errorTypeHeader": null,
+      "latencyMs": 31.844,
+      "message": "Too Many Requests"
+    },
+    {
+      "seq": 23,
+      "status": 429,
+      "requestIdHeader": "I8lIQgCGoAMEYVg=",
+      "errorTypeHeader": null,
+      "latencyMs": 33.553,
+      "message": "Too Many Requests"
+    },
+    {
+      "seq": 24,
+      "status": 429,
+      "requestIdHeader": "I8lIQioKoAMEMzg=",
+      "errorTypeHeader": null,
+      "latencyMs": 8.415,
+      "message": "Too Many Requests"
+    }
+  ]
+}

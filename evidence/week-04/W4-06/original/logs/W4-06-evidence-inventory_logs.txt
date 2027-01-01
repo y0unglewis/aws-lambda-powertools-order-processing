@@ -1,0 +1,67 @@
+=== SESSION VERIFICATION ===
+Thu Dec 31 06:51:51 PM UTC 2026
+{
+    "UserId": "AROAXMOYO6SIVWBZ7RHS5:user5770366=24110070@student.hcmute.edu.vn",
+    "Account": "507796976785",
+    "Arn": "arn:aws:sts::507796976785:assumed-role/voclabs/user5770366=24110070@student.hcmute.edu.vn"
+}
+Region: us-east-1
+
+=== DEMO LOG FILES ===
+W4-06-bundle-verification_logs.txt | 607 bytes
+W4-06-demo-bundle.tar.gz | 6042068 bytes
+W4-06-duplicate-order_logs.txt | 717 bytes
+W4-06-environment-verification_logs.txt | 520 bytes
+W4-06-evidence-inventory_logs.txt | 323 bytes
+W4-06-fresh-deploy_logs.txt | 1621 bytes
+W4-06-normal-order_logs.txt | 850 bytes
+W4-06-normal-order-retake_logs.txt | 659 bytes
+W4-06-preflight-dry-run_logs.txt | 2958 bytes
+W4-06-session-recovery-02_logs.txt | 703 bytes
+W4-06-session-recovery_logs.txt | 612 bytes
+W4-06-stack-verification_logs.txt | 1245 bytes
+W4-06-tc09-retry_logs.txt | 4140 bytes
+W4-06-tc10-dlq_logs.txt | 5430 bytes
+W4-06-tc11-redrive_logs.txt | 4337 bytes
+W4-06-tc12-attempt01-diagnostics_logs.txt | 832 bytes
+W4-06-tc12-attempt01-recovery_logs.txt | 3188 bytes
+W4-06-tc12-attempt02_logs.txt | 8686 bytes
+W4-06-tc12-final-recovery_logs.txt | 699 bytes
+W4-06-tc12-partial-batch_logs.txt | 5449 bytes
+W4-06-tc12-redrive-diagnostics_logs.txt | 5492 bytes
+W4-06-tc12-restore-config_logs.txt | 1208 bytes
+W4-06-tc14-monitoring_logs.txt | 5366 bytes
+
+=== ENVIRONMENT AND RUNTIME FILES ===
+w4-06-demo-dlq.sh | 1025 bytes
+w4-06-demo-duplicate.py | 3483 bytes
+w4-06-demo-monitoring.sh | 1367 bytes
+w4-06-demo-normal.py | 2089 bytes
+w4-06-demo-partial-batch.sh | 2541 bytes
+w4-06-demo-retry.sh | 1769 bytes
+w4-06-env.sh | 554 bytes
+w4-06-runtime.sh | 152 bytes
+w4-06-tc09-run-id.txt | 20 bytes
+w4-06-tc10-run-id.txt | 20 bytes
+w4-06-tc12-run-id.txt | 20 bytes
+w4-06-tc14-run-id.txt | 20 bytes
+
+=== DEMO MANIFEST AND STATE FILES ===
+artifacts/v0.2.0-reliable/package-manifest.json | 1171 bytes
+SHA256SUMS.txt | 1285 bytes
+state/W305-20261231154321-tc12.json | 298 bytes
+state/W305-20261231155222-tc12.json | 298 bytes
+state/W307-20261231164937.json | 1545 bytes
+w4-06-improved-manifest.json | 2488 bytes
+
+=== CURRENT LAMBDA FUNCTIONS ===
+----------------------------------------------------------------
+|                         ListFunctions                        |
++--------------------------------------+-------------+---------+
+|                 Name                 |   Runtime   |  State  |
++--------------------------------------+-------------+---------+
+|  lambda-powertools-baseline-api      |  nodejs22.x |  None   |
+|  lambda-powertools-baseline-consumer |  nodejs22.x |  None   |
++--------------------------------------+-------------+---------+
+
+=== INVENTORY COMPLETED ===

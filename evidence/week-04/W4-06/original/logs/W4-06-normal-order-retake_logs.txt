@@ -1,0 +1,36 @@
+=== NORMAL ORDER DEMO ===
+Account: 507796976785
+Region: us-east-1
+Order ID: W406-20261231142402-NORMAL
+
+GET /health -> 200
+
+Request payload:
+{
+  "orderId": "W406-20261231142402-NORMAL",
+  "productId": "PROD-001",
+  "quantity": 2,
+  "unitPrice": 150000
+}
+
+POST /orders -> 202
+{
+  "orderId": "W406-20261231142402-NORMAL",
+  "status": "ACCEPTED"
+}
+
+Waiting for Consumer Lambda...
+
+GET /orders/{id} -> 200
+{
+  "orderId": "W406-20261231142402-NORMAL",
+  "productId": "PROD-001",
+  "quantity": 2,
+  "unitPrice": 150000,
+  "totalAmount": 300000,
+  "status": "PROCESSED",
+  "processedAt": "2026-12-31T14:24:08.223Z"
+}
+
+DynamoDB processingCount: 1
+=== DEMO 1 PASS ===

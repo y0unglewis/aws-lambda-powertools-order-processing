@@ -1,0 +1,11 @@
+Persisted orders:
+79
+Total processingCount:
+114
+Successful consumer log lines:
+114
+total 392K
+-rw-r--r--. 1 cloudshell-user cloudshell-user 138K Dec 25 13:51 api-cloudwatch-full.json
+-rw-r--r--. 1 cloudshell-user cloudshell-user 189K Dec 25 13:51 consumer-cloudwatch-full.json
+-rw-r--r--. 1 cloudshell-user cloudshell-user  60K Dec 25 13:51 orders-full.json
+BASELINE RESOURCE BACKUP EXPORTED

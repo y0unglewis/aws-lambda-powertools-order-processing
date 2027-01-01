@@ -1,0 +1,15 @@
+=== TC12 FINAL RECOVERY ===
+Thu Dec 31 04:18:08 PM UTC 2026
+Account: 507796976785
+Region: us-east-1
+=== STEP 1: DISABLE FAULT INJECTION ===
+Fault mode: off
+Target: None
+=== STEP 2: NATIVE SQS REDRIVE ===
+Waiting for DLQ message to become visible...
+DLQ: {'ApproximateNumberOfMessages': '1', 'ApproximateNumberOfMessagesNotVisible': '0', 'ApproximateNumberOfMessagesDelayed': '0'}
+Redrive started: eyJ0YXNrSWQiOiJjZjVhMjhmYi0wMTM1LTRmYWMtOTgwYy00NmM4MWUzNTEwMzkiLCJzb3VyY2VBcm4iOiJhcm46YXdzOnNxczp1cy1lYXN0LTE6NTA3Nzk2OTc2Nzg1OmxhbWJkYS1wb3dlcnRvb2xzLWJhc2VsaW5lLWRscSJ9
+Redrive status: RUNNING
+Traceback (most recent call last):
+  File "<stdin>", line 135, in <module>
+RuntimeError: Redrive timeout

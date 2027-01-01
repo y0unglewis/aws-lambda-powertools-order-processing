@@ -1,0 +1,196 @@
+da8104c177b681e300c1a83362988a964ef62e4d0a7c930f3181ee945fa19917  /home/cloudshell-user/W4-01-audit-source.tar.gz
+=== AUDIT SOURCE READY ===
+=== TC15 VERIFY RETRY ===
+Time: 2026-12-25T14:39:31.879159+00:00
+Account ID: 507796976785
+Region: us-east-1
+Run ID: W309-20261225143427
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Case: TC15
+Phase: VERIFY
+Apply: False
+{
+  "checks": {
+    "ownership": "PASS",
+    "logGroupOwnership": "PASS",
+    "concurrency": {
+      "accountConcurrentExecutions": 400,
+      "accountUnreservedConcurrentExecutions": 393,
+      "totalReserved": 7,
+      "apiReserved": 2,
+      "consumerReserved": 5,
+      "projectReserved": 7,
+      "otherFunctionsReserved": 0,
+      "projectedTotal": 7,
+      "limit": 10
+    },
+    "apiGateway": {
+      "tls": true,
+      "burst": 10,
+      "rate": 5.0,
+      "routeOverrides": [],
+      "throttlingConfigStatus": "EXPLICIT_CONFIGURED",
+      "liveThrottling429Test": "NOT_RUN"
+    },
+    "secretScan": {
+      "status": "PASS",
+      "scannedFiles": 267,
+      "scannedZips": 2,
+      "scannedZipMembers": 7812,
+      "missingRequiredDirs": [],
+      "missingRequiredFiles": [],
+      "incompleteReasons": [],
+      "gitEnumeration": "UNAVAILABLE"
+    }
+  },
+  "totalReservedConcurrency": 7,
+  "labMaxConcurrency": 10,
+  "findings": [],
+  "warnings": [],
+  "secretScan": {
+    "status": "PASS",
+    "scannedFiles": 267,
+    "scannedZips": 2,
+    "scannedZipMembers": 7812,
+    "missingRequiredDirs": [],
+    "missingRequiredFiles": [],
+    "incompleteReasons": [],
+    "gitEnumeration": "UNAVAILABLE",
+    "hits": []
+  },
+  "secretScanHits": [],
+  "iamPassRoleRequirement": "Tạo/cập nhật Lambda cần quyền iam:PassRole cho arn:aws:iam::507796976785:role/LabRole; script không tạo/sửa IAM user/role/policy và chỉ xác minh thực tế khi chạy phase deploy.",
+  "labRoleLeastPrivilegeLimitation": "AWS Learner Lab chỉ cho phép sử dụng LabRole dùng chung và cấm tạo/sửa IAM user/role/policy. Do đó API Lambda và Consumer Lambda không thể tách hai execution role least-privilege riêng biệt cho từng bảng/queue; rủi ro được giảm thiểu bằng xác thực AWS_IAM trên HTTP API, chặn Function URL, validate input/config, conditional write và giới hạn concurrency.",
+  "liveThrottling429Test": "NOT_RUN"
+}
+W3-09 SECURITY AUDIT PASS — chỉ đọc; kiểm tra cấu hình throttling PASS, live 429 test NOT_RUN
+TC15 correlation: {"orderId": "W309-20261225143427-E2E", "initialMessageId": "35f122b3-52d7-471e-8763-b7feae1e2580", "initialRequestId": "1cd3b0e0-ba0f-5e31-a1d6-d3483b245f17", "duplicateMessageId": "4a08e9a2-2f6f-4598-a07c-933269327432", "duplicateRequestId": "c2e665ed-d9c5-5ed1-9991-064558fb1ed2", "conflictRequestId": "1f9b84e8-9081-490e-9f4e-918ef46badcf", "conflictLogSource": "tail", "conflictVerificationMode": "nested_record_errors_verified", "conflictNestedRecordErrorsPresent": true, "conflictNestedRecordErrorsVerified": true, "conflictNestedRecordErrorsSource": "runtime_log", "emfMetricsObserved": ["DuplicateOrders", "OrderConflicts", "OrderErrors", "OrderRetries", "OrdersProcessed", "OrdersReceived", "ProcessingDuration"], "emfLogStreams": ["2026/12/25/[$LATEST]cf8ae8aaab4f42d0ab444b33c5d7445d"], "queues": {"source": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "dlq": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}}, "throttlingConfigStatus": "EXPLICIT_CONFIGURED", "liveThrottling429Test": "NOT_RUN"}
+W3-09 TC15 VERIFY PASS — tích hợp đầy đủ, bảo mật và cấu hình cuối phiên hợp lệ (live 429 test: NOT_RUN)
+Time: 2026-12-25T14:39:41.128756+00:00
+Account ID: 507796976785
+Region: us-east-1
+Run ID: W309-20261225143427
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Case: TC15
+Phase: CLEANUP
+Apply: True
+Final queues (không purge): {"empty": true, "source": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "dlq": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}}
+Fault mode: off; target cleared; Mapping: Disabled
+W3-09 TC15 CLEANUP PASS
+Time: 2026-12-25T14:39:51.074261+00:00
+Account ID: 507796976785
+Region: us-east-1
+Run ID: W309-20261225143950
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Case: TC05
+Phase: PREFLIGHT
+Apply: False
+Targets: {"dup": "W309-20261225143950-DUP10"}
+Queues: {"source": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "dlq": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}}
+Consumer FaultMode: off
+API Endpoint: https://sxs5j4as4j.execute-api.us-east-1.amazonaws.com
+W3-09 TC05 PREFLIGHT PASS — chỉ đọc, chưa gửi message
+Time: 2026-12-25T14:39:52.604563+00:00
+Account ID: 507796976785
+Region: us-east-1
+Run ID: W309-20261225143950
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Case: TC05
+Phase: RUN
+Apply: True
+TC05 (client-retry) stats: {"mode": "client-retry", "logicalRequests": 10, "maxRetriesPerRequest": 6, "maxElapsedSeconds": 60.0, "initialAccepted": 2, "initialAcceptanceRate": 0.2, "finalAccepted": 10, "finalAcceptanceRate": 1.0, "totalAttempts": 22, "totalRetries": 12, "initialStatuses": [503, 503, 503, 503, 202, 503, 503, 503, 503, 202], "finalStatuses": [202, 202, 202, 202, 202, 202, 202, 202, 202, 202]}
+Saved manifest: /home/cloudshell-user/w4-01-20261225125328/evidence/tc05-improved/manifest.json
+W3-09 TC05 RUN PASS — tiếp tục chạy --phase verify để đối chiếu
+Time: 2026-12-25T14:40:08.419564+00:00
+Account ID: 507796976785
+Region: us-east-1
+Run ID: W309-20261225143950
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Case: TC05
+Phase: VERIFY
+Apply: False
+TC05 summary: {"orderId": "W309-20261225143950-DUP10", "mode": "client-retry", "httpAccepted": 10, "initialAccepted": 2, "initialAcceptanceRate": 0.2, "finalAccepted": 10, "finalAcceptanceRate": 1.0, "totalRetries": 12, "initialStatuses": [503, 503, 503, 503, 202, 503, 503, 503, 503, 202], "finalStatuses": [202, 202, 202, 202, 202, 202, 202, 202, 202, 202], "distinctSuccessMessageIds": 10, "processingCount": 1, "executedCreated": 1, "inProgressRetriesObserved": 3, "queues": {"source": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "dlq": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}}}
+W3-09 TC05 (CLIENT-RETRY) VERIFY PASS — initialAccepted=2/10, finalAccepted=10/10, totalRetries=12 (không đánh đồng với 10/10 chấp nhận ngay lần đầu; chỉ tạo 1 side effect)
+Time: 2026-12-25T14:41:19.033894+00:00
+Account ID: 507796976785
+Region: us-east-1
+Run ID: W309-20261225143950
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Case: TC05
+Phase: CLEANUP
+Apply: True
+Final queues (không purge): {"empty": true, "source": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "dlq": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}}
+Fault mode: off; target cleared; Mapping: Disabled
+W3-09 TC05 CLEANUP PASS
+Time: 2026-12-25T14:41:35.709296+00:00
+Account ID: 507796976785
+Region: us-east-1
+Run ID: W309-20261225144135
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Case: TC08
+Phase: PREFLIGHT
+Apply: False
+Targets: {"fault": "W309-20261225144135-FAULT"}
+Queues: {"source": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "dlq": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}}
+Consumer FaultMode: off
+API Endpoint: https://sxs5j4as4j.execute-api.us-east-1.amazonaws.com
+W3-09 TC08 PREFLIGHT PASS — chỉ đọc, chưa gửi message
+Time: 2026-12-25T14:41:37.351997+00:00
+Account ID: 507796976785
+Region: us-east-1
+Run ID: W309-20261225144135
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Case: TC08
+Phase: RUN
+Apply: True
+TC08 submitted order and executed mandatory post-retry conflict check
+Saved manifest: /home/cloudshell-user/w4-01-20261225125328/evidence/tc08-improved/manifest.json
+W3-09 TC08 RUN PASS — tiếp tục chạy --phase verify để đối chiếu
+Time: 2026-12-25T14:43:06.148342+00:00
+Account ID: 507796976785
+Region: us-east-1
+Run ID: W309-20261225144135
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Case: TC08
+Phase: VERIFY
+Apply: False
+TC08 summary: {"orderId": "W309-20261225144135-FAULT", "messageId": "da1f911a-c854-4402-b70a-0cd0b83a9827", "attempt1RequestId": "40ae5f88-8fa3-5839-8b77-3c200d4a0244", "retryRequestId": "6e9ad616-e9d8-55d1-a069-b5be6afde2cb", "retryAttempt": 2, "conflictRequestId": "757c9296-ced5-4cf7-a141-7de6d86af07d", "conflictLogSource": "tail", "conflictVerificationMode": "nested_record_errors_verified", "conflictNestedRecordErrorsPresent": true, "conflictNestedRecordErrorsVerified": true, "conflictNestedRecordErrorsSource": "runtime_log", "faultNature": "controlled post-write exception (KHÔNG phải hard runtime crash)", "processingCount": 1, "queues": {"source": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "dlq": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}}}
+W3-09 TC08 VERIFY PASS — lỗi mô phỏng sau write không lặp side effect khi retry và conflict bị chặn
+Time: 2026-12-25T14:43:17.190296+00:00
+Account ID: 507796976785
+Region: us-east-1
+Run ID: W309-20261225144135
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Case: TC08
+Phase: CLEANUP
+Apply: True
+Final queues (không purge): {"empty": true, "source": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "dlq": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}}
+Fault mode: off; target cleared; Mapping: Disabled
+W3-09 TC08 CLEANUP PASS
+[H[J=== W4-01 INTEGRATION SUMMARY ===
+========== tc15 ==========
+W3-09 TC15 CLEANUP PASS
+W3-09 TC15 PREFLIGHT PASS — chỉ đọc, chưa gửi message
+W3-09 TC15 RUN PASS — tiếp tục chạy --phase verify để đối chiếu
+    "ownership": "PASS",
+    "logGroupOwnership": "PASS",
+      "status": "PASS",
+    "status": "PASS",
+W3-09 SECURITY AUDIT PASS — chỉ đọc; kiểm tra cấu hình throttling PASS, live 429 test NOT_RUN
+W3-09 TC15 VERIFY PASS — tích hợp đầy đủ, bảo mật và cấu hình cuối phiên hợp lệ (live 429 test: NOT_RUN)
+    "ownership": "PASS",
+    "logGroupOwnership": "PASS",
+    "Secret scan INCOMPLETE (không được báo PASS): [\"thiếu thư mục bắt buộc: ['src', 'docs', '.github', 'tests']\", \"thiếu file root bắt buộc: ['package.json']\"]"
+========== tc05 ==========
+W3-09 TC05 CLEANUP PASS
+W3-09 TC05 PREFLIGHT PASS — chỉ đọc, chưa gửi message
+W3-09 TC05 RUN PASS — tiếp tục chạy --phase verify để đối chiếu
+W3-09 TC05 (CLIENT-RETRY) VERIFY PASS — initialAccepted=2/10, finalAccepted=10/10, totalRetries=12 (không đánh đồng với 10/10 chấp nhận ngay lần đầu; chỉ tạo 1 side effect)
+========== tc08 ==========
+W3-09 TC08 CLEANUP PASS
+W3-09 TC08 PREFLIGHT PASS — chỉ đọc, chưa gửi message
+W3-09 TC08 RUN PASS — tiếp tục chạy --phase verify để đối chiếu
+W3-09 TC08 VERIFY PASS — lỗi mô phỏng sau write không lặp side effect khi retry và conflict bị chặn
+=== INTEGRATION STEPS COMPLETED ===
+scripts/test_baseline_e2e.py
+scripts/test_w3_09_integration.py

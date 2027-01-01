@@ -1,0 +1,148 @@
+=== TC12 REDRIVE DIAGNOSTICS ===
+Thu Dec 31 04:25:35 PM UTC 2026
+=== REDRIVE TASKS ===
+{
+    "Results": [
+        {
+            "Status": "COMPLETED",
+            "SourceArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-dlq",
+            "DestinationArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-queue",
+            "MaxNumberOfMessagesPerSecond": 1,
+            "ApproximateNumberOfMessagesMoved": 1,
+            "ApproximateNumberOfMessagesToMove": 1,
+            "StartedTimestamp": 1798733898160
+        },
+        {
+            "Status": "COMPLETED",
+            "SourceArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-dlq",
+            "DestinationArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-queue",
+            "MaxNumberOfMessagesPerSecond": 1,
+            "ApproximateNumberOfMessagesMoved": 1,
+            "ApproximateNumberOfMessagesToMove": 1,
+            "StartedTimestamp": 1798730782267
+        },
+        {
+            "Status": "COMPLETED",
+            "SourceArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-dlq",
+            "DestinationArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-queue",
+            "MaxNumberOfMessagesPerSecond": 1,
+            "ApproximateNumberOfMessagesMoved": 1,
+            "ApproximateNumberOfMessagesToMove": 1,
+            "StartedTimestamp": 1798212531084
+        },
+        {
+            "Status": "COMPLETED",
+            "SourceArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-dlq",
+            "DestinationArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-queue",
+            "MaxNumberOfMessagesPerSecond": 1,
+            "ApproximateNumberOfMessagesMoved": 1,
+            "ApproximateNumberOfMessagesToMove": 1,
+            "StartedTimestamp": 1798211033648
+        },
+        {
+            "Status": "COMPLETED",
+            "SourceArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-dlq",
+            "DestinationArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-queue",
+            "MaxNumberOfMessagesPerSecond": 1,
+            "ApproximateNumberOfMessagesMoved": 1,
+            "ApproximateNumberOfMessagesToMove": 1,
+            "StartedTimestamp": 1797781842871
+        },
+        {
+            "Status": "COMPLETED",
+            "SourceArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-dlq",
+            "DestinationArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-queue",
+            "MaxNumberOfMessagesPerSecond": 1,
+            "ApproximateNumberOfMessagesMoved": 3,
+            "ApproximateNumberOfMessagesToMove": 3,
+            "StartedTimestamp": 1797737471553
+        },
+        {
+            "Status": "COMPLETED",
+            "SourceArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-dlq",
+            "DestinationArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-queue",
+            "MaxNumberOfMessagesPerSecond": 1,
+            "ApproximateNumberOfMessagesMoved": 1,
+            "ApproximateNumberOfMessagesToMove": 1,
+            "StartedTimestamp": 1797734044487
+        },
+        {
+            "Status": "COMPLETED",
+            "SourceArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-dlq",
+            "DestinationArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-queue",
+            "MaxNumberOfMessagesPerSecond": 1,
+            "ApproximateNumberOfMessagesMoved": 1,
+            "ApproximateNumberOfMessagesToMove": 1,
+            "StartedTimestamp": 1797732148798
+        },
+        {
+            "Status": "COMPLETED",
+            "SourceArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-dlq",
+            "DestinationArn": "arn:aws:sqs:us-east-1:507796976785:lambda-powertools-baseline-queue",
+            "MaxNumberOfMessagesPerSecond": 1,
+            "ApproximateNumberOfMessagesMoved": 1,
+            "ApproximateNumberOfMessagesToMove": 1,
+            "StartedTimestamp": 1797726047545
+        }
+    ]
+}
+=== QUEUE STATUS ===
+lambda-powertools-baseline-queue
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0",
+        "VisibilityTimeout": "70"
+    }
+}
+lambda-powertools-baseline-dlq
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0",
+        "ApproximateNumberOfMessagesDelayed": "0",
+        "VisibilityTimeout": "60"
+    }
+}
+=== FAULT ORDER STATUS ===
+{
+    "Item": {
+        "quantity": {
+            "N": "2"
+        },
+        "totalAmount": {
+            "N": "300000"
+        },
+        "processingCount": {
+            "N": "1"
+        },
+        "orderId": {
+            "S": "W305-20261231155222-FAULT"
+        },
+        "status": {
+            "S": "PROCESSED"
+        },
+        "unitPrice": {
+            "N": "150000"
+        },
+        "processedAt": {
+            "S": "2026-12-31T16:18:39.442Z"
+        },
+        "productId": {
+            "S": "PROD-001"
+        },
+        "payloadFingerprint": {
+            "S": "bda6d86f3cdca9884cad18654b136d0e7c56aa8fa2b4e8848df453f933c832c6"
+        }
+    }
+}
+=== MAPPING STATUS ===
+{
+    "State": "Enabled",
+    "BatchSize": 5,
+    "Window": 10,
+    "ResponseTypes": [
+        "ReportBatchItemFailures"
+    ]
+}

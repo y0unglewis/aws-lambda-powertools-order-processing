@@ -1,0 +1,17 @@
+Time: 2026-12-25T15:33:10.453958+00:00
+Account ID: 507796976785
+Region: us-east-1
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Run ID: W307-20261225153005
+Phase: VERIFY
+Apply: False
+CodeSHA256: 44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=
+FaultMode: transient
+Mapping: 10a5905f-33ef-486e-bafd-cc7f22bcb296 Enabled BatchSize: 5
+Orders verify {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+DLQ verify {'ApproximateNumberOfMessages': 0, 'ApproximateNumberOfMessagesNotVisible': 0, 'ApproximateNumberOfMessagesDelayed': 0}
+Structured log counts: {"OrdersReceived": 12, "OrdersProcessed": 7, "DuplicateOrders": 3, "OrderErrors": 2, "OrderRetries": 2, "OrderConflicts": 0}
+EMF totals: {"OrdersReceived": 12, "OrdersProcessed": 7, "DuplicateOrders": 3, "OrderErrors": 2, "OrderRetries": 2, "OrderConflicts": 0}
+CloudWatch observed (None = không có datapoint): {"OrdersReceived": 12.0, "OrdersProcessed": 7.0, "DuplicateOrders": 3.0, "OrderErrors": 2.0, "OrderRetries": 2.0, "OrderConflicts": null}
+CloudWatch ProcessingDuration: {"SampleCount": 12.0, "AverageMs": 291.98289633332985}
+TC14 VERIFY PASS — khớp toàn bộ expected baseline (12/7/3/2/2/0) và dữ liệu thật

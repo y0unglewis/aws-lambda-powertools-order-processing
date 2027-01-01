@@ -1,0 +1,84 @@
+{
+  "task": "W3-09",
+  "status": "COMPLETE",
+  "account": "507796976785",
+  "region": "us-east-1",
+  "prefix": "lambda-powertools-baseline",
+  "gitSha": "f7e79f463904a652095f39be14683bdca53e35b0",
+  "updatedAtUtc": "2026-12-31T13:06:00.340064+00:00",
+  "tags": {
+    "Project": "lambda-powertools-order-processing",
+    "Owner": "y0unglewis",
+    "Environment": "lab",
+    "Variant": "improved"
+  },
+  "deployedResources": {
+    "orders_table": true,
+    "idempotency_table": true,
+    "queue": true,
+    "dlq": true,
+    "api_fn": true,
+    "consumer_fn": true,
+    "http_api": true,
+    "log_groups": [
+      "/aws/lambda/lambda-powertools-baseline-api",
+      "/aws/lambda/lambda-powertools-baseline-consumer"
+    ],
+    "dashboard": true,
+    "alarms": [
+      "lambda-powertools-order-processing-dlq-messages-alarm",
+      "lambda-powertools-order-processing-lambda-errors-alarm"
+    ],
+    "esm_uuid": "a4321c5c-791c-4696-b954-4a28614005e1"
+  },
+  "createdResources": {
+    "orders_table": true,
+    "idempotency_table": true,
+    "queue": true,
+    "dlq": true,
+    "api_fn": true,
+    "consumer_fn": true,
+    "http_api": true,
+    "log_groups": [
+      "/aws/lambda/lambda-powertools-baseline-api",
+      "/aws/lambda/lambda-powertools-baseline-consumer"
+    ],
+    "dashboard": true,
+    "alarms": [
+      "lambda-powertools-order-processing-dlq-messages-alarm",
+      "lambda-powertools-order-processing-lambda-errors-alarm"
+    ],
+    "esm_uuid": "a4321c5c-791c-4696-b954-4a28614005e1"
+  },
+  "existingResourcesAdopted": {
+    "orders_table": false,
+    "idempotency_table": false,
+    "queue": false,
+    "dlq": false,
+    "api_fn": false,
+    "consumer_fn": false,
+    "http_api": false,
+    "log_groups": []
+  },
+  "artifacts": {
+    "api": {
+      "bytes": 3820209,
+      "sha256Hex": "9008c58c5aac0d3829fe9e1fe84d55bc1d7521a7506fe0ac8dc040c6611540d9",
+      "sha256Base64": "kAjFjFqsDTgp/p4f6E1VvB11IadQb+CsjcBAxmEVQNk="
+    },
+    "consumer": {
+      "bytes": 3820214,
+      "sha256Hex": "e389ab33ea8b2bbdecf464caa9252a7255e17ea8f12de4e4a2d98b4dfc1c8ce0",
+      "sha256Base64": "44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA="
+    }
+  },
+  "preservedUnownedLogGroups": [],
+  "externalMonitoring": {
+    "dashboard": false,
+    "alarms": [],
+    "managedBy": null
+  },
+  "apiZipSha256Base64": "kAjFjFqsDTgp/p4f6E1VvB11IadQb+CsjcBAxmEVQNk=",
+  "consumerZipSha256Base64": "44mrM+qLK73s9GTKqSUqclXhfqjxLeTkotmLTfwcjOA=",
+  "deployedAtUtc": "2026-12-31T13:06:00.340064+00:00"
+}

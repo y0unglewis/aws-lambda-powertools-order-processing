@@ -6,7 +6,7 @@
 - **Ngày nghiệm thu AWS Learner Lab:** `2026-12-21` (UTC `02:21–04:00`)
 - **Minh chứng công khai (sạch PII):** [Chỉ mục minh chứng W3-09](../../evidence/week-03/W3-09/README.md) (`2` PNG + `52` TXT + `4` JSON = **`58` tệp công khai**, `0` tệp rỗng, `0` secrets, `0` PII). **46 tệp nguyên bản chứa email phiên Lab** (`45` ảnh AWS Console/CloudShell `02`–`29` hiển thị `voclabs/<user>=<email>` ở thanh tài khoản góc trên bên phải và `W3-09-preflight-attempt01-failed_logs.txt`) được giữ nguyên không crop/sửa trong gói backup riêng tư, không đưa lên GitHub public.
 - **Gói sao lưu trước cleanup (lưu ngoại tuyến, không đưa lên public repo):** `W3-09-evidence-before-cleanup.tar.gz` (`SHA256: 4EDEED2A50DD42714A0A0819BBA51B0E3DCA775B952E6A38164961D868335D5F`, 68 tệp; gồm 198 API log events, 613 Consumer log events, 30 Orders records và 14 Idempotency records).
-- **Tag phát hành `v0.2.0-reliable`:** **Chưa tạo** — thực hiện theo quy trình `CONTRIBUTING.md` (`feature` → `develop` → release PR `develop` → `main` → tạo annotated tag trên commit phát hành đã nghiệm thu).
+- **Phiên bản bàn giao:** `v0.2.0-reliable` — annotated tag trên commit phát hành thuộc `main`, theo quy trình `CONTRIBUTING.md`.
 
 ## 1. Mục tiêu, phạm vi và Provenance
 
@@ -112,4 +112,4 @@
 | TC08 — Crash sau write không lặp side effect khi retry | **PASS (controlled post-write exception)**; hard crash: **`NOT_RUN`** | `W3-09-TC08-attempt02-verification_logs.txt`, `W3-09-TC08-attempt01-conflict-diagnostics_logs.txt` |
 | TC15 — Tích hợp toàn hệ thống & bảo mật | **PASS** | `W3-09-TC15-verification_logs.txt` |
 | Evidence, worklog và AI disclosure | **PASS** (`180` phút, `58` tệp công khai sạch PII + `46` tệp giữ riêng tư; AI disclosure `AI-11`/`AI-12`: **`APPROVED`**, 21/12/2026) | `evidence/week-03/W3-09/README.md`, `docs/worklogs/week-03-y0unglewis.md`, `docs/ai-logs/week-03.md` |
-| Cố định tag `v0.2.0-reliable` | **PENDING** (sau PR `feature` → `develop` → release PR `develop` → `main` theo `CONTRIBUTING.md`) | Chờ sinh viên hoàn tất PR và quy trình release lên `main` |
+| Cố định tag `v0.2.0-reliable` | **Điều kiện bàn giao:** annotated tag trỏ đến commit phát hành trên `main` | Kiểm chứng trên GitHub Tags hoặc bằng `git show v0.2.0-reliable` |

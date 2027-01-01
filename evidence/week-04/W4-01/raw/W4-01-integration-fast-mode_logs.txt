@@ -1,0 +1,126 @@
+========== tc15 PREFLIGHT ==========
+Time: 2026-12-25T14:34:27.778918+00:00
+Account ID: 507796976785
+Region: us-east-1
+Run ID: W309-20261225143427
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Case: TC15
+Phase: PREFLIGHT
+Apply: False
+Targets: {"valid": "W309-20261225143427-E2E", "invalid": "W309-20261225143427-INVALID", "missing": "W309-20261225143427-MISSING"}
+Queues: {"source": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}, "dlq": {"ApproximateNumberOfMessages": 0, "ApproximateNumberOfMessagesNotVisible": 0, "ApproximateNumberOfMessagesDelayed": 0}}
+Consumer FaultMode: off
+API Endpoint: https://sxs5j4as4j.execute-api.us-east-1.amazonaws.com
+W3-09 TC15 PREFLIGHT PASS — chỉ đọc, chưa gửi message
+========== tc15 RUN ==========
+Time: 2026-12-25T14:34:29.485353+00:00
+Account ID: 507796976785
+Region: us-east-1
+Run ID: W309-20261225143427
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Case: TC15
+Phase: RUN
+Apply: True
+TC15 integration workload completed
+Saved manifest: /home/cloudshell-user/w4-01-20261225125328/evidence/tc15-improved/manifest.json
+W3-09 TC15 RUN PASS — tiếp tục chạy --phase verify để đối chiếu
+========== tc15 VERIFY ==========
+Time: 2026-12-25T14:34:43.674723+00:00
+Account ID: 507796976785
+Region: us-east-1
+Run ID: W309-20261225143427
+Git SHA: f7e79f463904a652095f39be14683bdca53e35b0
+Case: TC15
+Phase: VERIFY
+Apply: False
+{
+  "checks": {
+    "ownership": "PASS",
+    "logGroupOwnership": "PASS",
+    "concurrency": {
+      "accountConcurrentExecutions": 400,
+      "accountUnreservedConcurrentExecutions": 393,
+      "totalReserved": 7,
+      "apiReserved": 2,
+      "consumerReserved": 5,
+      "projectReserved": 7,
+      "otherFunctionsReserved": 0,
+      "projectedTotal": 7,
+      "limit": 10
+    },
+    "apiGateway": {
+      "tls": true,
+      "burst": 10,
+      "rate": 5.0,
+      "routeOverrides": [],
+      "throttlingConfigStatus": "EXPLICIT_CONFIGURED",
+      "liveThrottling429Test": "NOT_RUN"
+    },
+    "secretScan": {
+      "status": "INCOMPLETE",
+      "scannedFiles": 75,
+      "scannedZips": 2,
+      "scannedZipMembers": 7812,
+      "missingRequiredDirs": [
+        "src",
+        "docs",
+        ".github",
+        "tests"
+      ],
+      "missingRequiredFiles": [
+        "package.json"
+      ],
+      "incompleteReasons": [
+        "thiếu thư mục bắt buộc: ['src', 'docs', '.github', 'tests']",
+        "thiếu file root bắt buộc: ['package.json']"
+      ],
+      "gitEnumeration": "UNAVAILABLE"
+    }
+  },
+  "totalReservedConcurrency": 7,
+  "labMaxConcurrency": 10,
+  "findings": [
+    "Secret scan INCOMPLETE (không được báo PASS): [\"thiếu thư mục bắt buộc: ['src', 'docs', '.github', 'tests']\", \"thiếu file root bắt buộc: ['package.json']\"]"
+  ],
+  "warnings": [],
+  "secretScan": {
+    "status": "INCOMPLETE",
+    "scannedFiles": 75,
+    "scannedZips": 2,
+    "scannedZipMembers": 7812,
+    "missingRequiredDirs": [
+      "src",
+      "docs",
+      ".github",
+      "tests"
+    ],
+    "missingRequiredFiles": [
+      "package.json"
+    ],
+    "incompleteReasons": [
+      "thiếu thư mục bắt buộc: ['src', 'docs', '.github', 'tests']",
+      "thiếu file root bắt buộc: ['package.json']"
+    ],
+    "gitEnumeration": "UNAVAILABLE",
+    "hits": []
+  },
+  "secretScanHits": [],
+  "iamPassRoleRequirement": "Tạo/cập nhật Lambda cần quyền iam:PassRole cho arn:aws:iam::507796976785:role/LabRole; script không tạo/sửa IAM user/role/policy và chỉ xác minh thực tế khi chạy phase deploy.",
+  "labRoleLeastPrivilegeLimitation": "AWS Learner Lab chỉ cho phép sử dụng LabRole dùng chung và cấm tạo/sửa IAM user/role/policy. Do đó API Lambda và Consumer Lambda không thể tách hai execution role least-privilege riêng biệt cho từng bảng/queue; rủi ro được giảm thiểu bằng xác thực AWS_IAM trên HTTP API, chặn Function URL, validate input/config, conditional write và giới hạn concurrency.",
+  "liveThrottling429Test": "NOT_RUN"
+}
+Traceback (most recent call last):
+  File "/home/cloudshell-user/w4-01-20261225125328/scripts/test_w3_09_integration.py", line 1658, in <module>
+    main()
+    ~~~~^^
+  File "/home/cloudshell-user/w4-01-20261225125328/scripts/test_w3_09_integration.py", line 1649, in main
+    run_verify(args, ctx)
+    ~~~~~~~~~~^^^^^^^^^^^
+  File "/home/cloudshell-user/w4-01-20261225125328/scripts/test_w3_09_integration.py", line 1543, in run_verify
+    audit_report = infra.run_security_audit(audit_args, ctx)
+  File "/home/cloudshell-user/w4-01-20261225125328/scripts/improved_aws.py", line 1159, in run_security_audit
+    require(not findings, f"W3-09 SECURITY AUDIT FAIL — phát hiện {len(findings)} lỗi bảo mật/cấu hình")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cloudshell-user/w4-01-20261225125328/scripts/improved_aws.py", line 131, in require
+    raise RuntimeError(message)
+RuntimeError: W3-09 SECURITY AUDIT FAIL — phát hiện 1 lỗi bảo mật/cấu hình
